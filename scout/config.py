@@ -1,6 +1,19 @@
 """Environment-driven configuration. No secrets in code."""
 import os
 
+def _load_dotenv(path=".env"):
+    """Minimal .env loader: real environment variables always win."""
+    if not os.path.exists(path):
+        return
+    for line in open(path, encoding="utf-8"):
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip())
+
+_load_dotenv()
+
 COINGECKO_API_KEY = os.environ.get("COINGECKO_API_KEY", "")
 SOLANA_RPC_URL = os.environ.get("SOLANA_RPC_URL", "https://api.mainnet-beta.solana.com")
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")

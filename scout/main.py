@@ -164,7 +164,15 @@ def movers_panel(cg, valid_markets):
 
 def run(render_site=True, template="web/template.html", out="dist/index.html"):
     cg = CoinGecko()
-    scanned, passed = scan_pools(cg)
+    if not config.COINGECKO_API_KEY:
+        raise SystemExit("COINGECKO_API_KEY is not set. Copy .env.example to .env and add your key.")
+    try:
+        scanned, passed = scan_pools(cg)
+    except Exception as e:
+        import requests
+        if isinstance(e, requests.HTTPError) and e.response is not None and e.response.status_code in (401, 403):
+            raise SystemExit(f"CoinGecko rejected the API key ({e.response.status_code}). Check COINGECKO_API_KEY in .env.")
+        raise
     valid, gainers, losers = market_panels(cg)
     mvrs = movers_panel(cg, valid)
     now = dt.datetime.now(dt.timezone.utc)
