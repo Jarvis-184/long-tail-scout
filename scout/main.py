@@ -1,0 +1,202 @@
+"""Long Tail Scout - one scan run: pools, risk grades, movers, brief, site data."""
+import argparse
+import datetime as dt
+import json
+import os
+
+from . import brief, config, movers, render, risk, solana_rpc
+from .coingecko import CoinGecko
+
+SCAN_PAGES = 10          # 10 x 20 = 200 newest pools scanned per run
+MAX_CANDIDATES = 8       # deep-checked pools per run
+MOVER_THRESHOLD = 15.0   # |1h| % for the why-did-it-move panel
+
+
+def _age_hours(iso):
+    created = dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    return (dt.datetime.now(dt.timezone.utc) - created).total_seconds() / 3600
+
+
+def scan_pools(cg):
+    """Scan newest Solana pools, prefilter, deep-check candidates."""
+    scanned = 0
+    pref = []
+    for page in range(1, SCAN_PAGES + 1):
+        resp = cg.megafilter_pools(networks="solana", sort="pool_created_at_desc",
+                                   page=page, include="base_token")
+        data = resp.get("data") or []
+        if not data:
+            break
+        scanned += len(data)
+        tokens = {t["id"]: t for t in resp.get("included", []) if t["type"] == "token"}
+        for p in data:
+            a = p["attributes"]
+            age = _age_hours(a["pool_created_at"])
+            if age > config.MAX_POOL_AGE_HOURS:
+                continue
+            liq = float(a.get("reserve_in_usd") or 0)
+            vol = float((a.get("volume_usd") or {}).get("h24") or 0)
+            if liq < config.MIN_LIQUIDITY_USD or vol < config.MIN_VOLUME_USD:
+                continue
+            tid = p["relationships"]["base_token"]["data"]["id"]
+            pref.append((p, tokens.get(tid, {}).get("attributes", {}).get("address")))
+        if len(pref) >= MAX_CANDIDATES:
+            break
+
+    passed = []
+    for p, token_addr in pref[:MAX_CANDIDATES]:
+        if not token_addr:
+            continue
+        a = p["attributes"]
+        try:
+            info = cg.token_info(token_addr).get("data", {}).get("attributes", {})
+        except Exception:
+            info = {}
+        top10 = None
+        try:
+            th = cg.top_holders(token_addr, holders=10)["data"]["attributes"]["holders"]
+            if th:
+                top10 = sum(float(h["percentage"]) for h in th)
+        except Exception:
+            pass
+        if top10 is None:
+            dist = (info.get("holders") or {}).get("distribution_percentage")
+            if dist:
+                top10 = float(dist.get("top_10", 0) or 0) or None
+        if top10 is None:
+            # fresh tokens are not indexed yet; read the largest accounts on-chain
+            top10 = solana_rpc.top10_pct_from_chain(token_addr)
+        ev = risk.evaluate_pool(a, info, top10)
+        if ev["blocked"]:
+            continue
+        pool_addr = p["address"] if "address" in p else p.get("id", "").split("_")[-1]
+        pair = a.get("name", "?")
+        symbol = pair.split(" / ")[0]
+        chg24 = (a.get("price_change_percentage") or {}).get("h24")
+        tx = (a.get("transactions") or {}).get("h24") or {}
+        age = _age_hours(a["pool_created_at"])
+        vol_wow = None
+        try:
+            ohlcv = cg._get(f"/onchain/networks/solana/pools/{pool_addr}/ohlcv/day",
+                            aggregate=1, limit=8, currency="usd")
+            attrs = ohlcv.get("data", {}).get("attributes", {})
+            candles = attrs.get("ohlcv_list", [])
+            if len(candles) >= 2:
+                this_w = sum(c[4] for c in candles[-4:])   # last 4 days volume
+                prev_w = sum(c[4] for c in candles[-8:-4]) # prior 4 days
+                if prev_w > 0:
+                    vol_wow = (this_w - prev_w) / prev_w * 100
+        except Exception:
+            pass
+        verdict = risk.verdict_for_grade(ev["grade"])
+        passed.append({
+            "pair": pair.replace(" / ", "/"),
+            "token_symbol": symbol,
+            "token_address": token_addr,
+            "pool_address": pool_addr,
+            "age_hours": round(age, 1),
+            "pool_age_days": round(age / 24),
+            "holders": (info.get("holders") or {}).get("count"),
+            "top10_holders_pct": round(top10, 1) if top10 is not None else None,
+            "volume_vs_last_week_pct": round(vol_wow) if vol_wow is not None else None,
+            "coingecko_score": round(info.get("gt_score"), 1) if info.get("gt_score") else None,
+            "health": {"verdict": verdict,
+                       "sentence": risk.health_sentence(verdict, vol_wow, top10)},
+            "liquidity_usd": round(float(a.get("reserve_in_usd") or 0)),
+            "volume_24h_usd": round(float((a.get("volume_usd") or {}).get("h24") or 0)),
+            "price_change_24h_pct": round(float(chg24), 1) if chg24 is not None else 0,
+            "txns_24h": int(tx.get("buys", 0) + tx.get("sells", 0)),
+            "risk": {"grade": ev["grade"], "score": ev["score"],
+                     "flags": ev["flags"], "reasons": ev["reasons"]},
+            "links": {"dexscreener": f"https://dexscreener.com/solana/{pool_addr}",
+                      "explorer": f"https://solscan.io/token/{token_addr}"},
+        })
+    return scanned, passed
+
+
+def market_panels(cg):
+    mkts = cg.solana_market_page()
+    def panel(items):
+        out = []
+        for i, c in enumerate(items, 1):
+            spark = (c.get("sparkline_in_7d") or {}).get("price") or []
+            out.append({
+                "rank": i, "symbol": (c.get("symbol") or "").upper(),
+                "name": c.get("name"), "address": c.get("id"),
+                "price_usd": c.get("current_price"),
+                "change_24h_pct": round(c.get("price_change_percentage_24h") or 0, 1),
+                "volume_24h_usd": round(c.get("total_volume") or 0),
+                "market_cap_usd": round(c.get("market_cap") or 0),
+                "sparkline": [round(x, 6) for x in spark[-24:]],
+            })
+        return out
+    valid = [c for c in mkts if c.get("price_change_percentage_24h") is not None]
+    gainers = panel(sorted(valid, key=lambda c: -c["price_change_percentage_24h"])[:5])
+    losers = panel(sorted(valid, key=lambda c: c["price_change_percentage_24h"])[:5])
+    return valid, gainers, losers
+
+
+def movers_panel(cg, valid_markets):
+    cats = cg.coin_categories()
+    sol_chg = movers.category_change(cats)
+    picked = movers.find_movers(valid_markets, MOVER_THRESHOLD, limit=2)
+    new_syms = set()
+    try:
+        np = cg.new_pools()
+        for p in np.get("data", [])[:50]:
+            new_syms.add(p["attributes"].get("name", "").split(" / ")[0].upper())
+    except Exception:
+        pass
+    out = []
+    for c in picked:
+        chg1h = None
+        out.append({
+            "symbol": (c.get("symbol") or "").upper(),
+            "address": c.get("id"),
+            "change_1h_pct": round(c.get("price_change_percentage_1h_in_currency")
+                                   or c.get("price_change_percentage_24h") or 0, 1),
+            "explanation": movers.explain_mover(c, sol_chg, new_syms),
+            "sources": [{"label": "CoinGecko market data",
+                         "url": f"https://www.coingecko.com/en/coins/{c.get('id')}"}],
+        })
+    return out
+
+
+def run(render_site=True, template="web/template.html", out="dist/index.html"):
+    cg = CoinGecko()
+    scanned, passed = scan_pools(cg)
+    valid, gainers, losers = market_panels(cg)
+    mvrs = movers_panel(cg, valid)
+    now = dt.datetime.now(dt.timezone.utc)
+    stats = {"status": "OK", "last_run": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
+             "pools_scanned": scanned, "pools_passed": len(passed)}
+    brief_text = brief.build_brief(stats, passed, mvrs)
+    data = {
+        "generated_at": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "agent": stats,
+        "filters": {"max_pool_age_hours": config.MAX_POOL_AGE_HOURS,
+                    "min_liquidity_usd": config.MIN_LIQUIDITY_USD,
+                    "min_volume_usd": config.MIN_VOLUME_USD,
+                    "blocked_flags": config.BLOCKED_FLAGS},
+        "top_gainers_24h": gainers,
+        "top_losers_24h": losers,
+        "pools": passed,
+        "movers": mvrs,
+        "brief": {"date": now.date().isoformat(), "text": brief_text},
+    }
+    if render_site and os.path.exists(template):
+        render.render(template, out, data)
+        print(f"site written: {out}")
+    sent = brief.send_telegram(brief_text)
+    print(f"brief {'sent to Telegram' if sent else '(Telegram not configured)'}:")
+    print(brief_text)
+    return data
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--no-render", action="store_true")
+    ap.add_argument("--template", default="web/template.html")
+    ap.add_argument("--out", default="dist/index.html")
+    args = ap.parse_args()
+    run(render_site=not args.no_render, template=args.template, out=args.out)

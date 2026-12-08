@@ -1,0 +1,17 @@
+"""Environment-driven configuration. No secrets in code."""
+import os
+
+COINGECKO_API_KEY = os.environ.get("COINGECKO_API_KEY", "")
+SOLANA_RPC_URL = os.environ.get("SOLANA_RPC_URL", "https://api.mainnet-beta.solana.com")
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
+
+CG_BASE = "https://pro-api.coingecko.com/api/v3"
+
+# Scout filter rules (beginner-safe defaults)
+MAX_POOL_AGE_HOURS = 48
+MIN_LIQUIDITY_USD = 5_000
+MIN_VOLUME_USD = 1_000
+TOP10_HOLDERS_WARN_PCT = 40.0
+GT_SCORE_GOOD = 75.0
+BLOCKED_FLAGS = ["MINT_AUTHORITY_ACTIVE", "FREEZE_AUTHORITY_ACTIVE"]
