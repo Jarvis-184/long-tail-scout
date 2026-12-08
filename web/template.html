@@ -2857,19 +2857,32 @@
       }
 
       function wireInteractions(data) {
-        // Connect Wallet (visual-only preview feedback)
+        // Connect Wallet: real read-only Phantom connect; preview fallback when no wallet
         const walletBtn = document.getElementById('connect-wallet-btn');
         const walletLabel = document.getElementById('wallet-btn-label');
         let walletConnected = false;
         if (walletBtn && walletLabel) {
-          walletBtn.addEventListener('click', () => {
+          walletBtn.addEventListener('click', async () => {
+            const provider = window.solana;
+            if (provider && provider.isPhantom && !walletConnected) {
+              try {
+                const resp = await provider.connect({ onlyIfTrusted: false });
+                const pk = resp.publicKey.toString();
+                walletConnected = true;
+                walletLabel.textContent = pk.slice(0, 4) + '...' + pk.slice(-4);
+                showToast('Wallet connected (read-only): ' + pk.slice(0, 8) + '...');
+              } catch (err) {
+                showToast('Wallet connection declined');
+              }
+              return;
+            }
             walletConnected = !walletConnected;
             if (walletConnected) {
               walletLabel.textContent = 'Phantom (Preview)';
-              showToast('Wallet preview connected (read-only mode)');
+              showToast('No wallet found - preview mode (read-only)');
             } else {
               walletLabel.textContent = 'Connect Wallet';
-              showToast('Wallet preview disconnected');
+              showToast('Wallet disconnected');
             }
           });
         }
