@@ -2544,7 +2544,7 @@
                   <p class="text-xs sm:text-sm text-slate-600">Plain-English reasons behind sharp 1-hour price swings.</p>
                 </div>
                 <div class="space-y-3.5" id="movers-list">
-                  ${movers.map((mover) => renderMoverCard(mover)).join('')}
+                  ${movers.length ? movers.map((mover) => renderMoverCard(mover)).join('') : '<p class="text-xs text-slate-500">No sharp 1-hour movers right now. This panel updates on the next scan.</p>'}
                 </div>
               </section>
 
