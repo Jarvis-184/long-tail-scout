@@ -114,27 +114,43 @@ def scan_pools(cg):
     return scanned, passed
 
 
+def _panel(items):
+    out = []
+    for i, c in enumerate(items, 1):
+        spark = (c.get("sparkline_in_7d") or {}).get("price") or []
+        out.append({
+            "rank": i, "symbol": (c.get("symbol") or "").upper(),
+            "name": c.get("name"), "address": c.get("id"),
+            "price_usd": c.get("current_price"),
+            "change_24h_pct": round(c.get("price_change_percentage_24h") or 0, 1),
+            "volume_24h_usd": round(c.get("total_volume") or 0),
+            "market_cap_usd": round(c.get("market_cap") or 0),
+            "image": c.get("image"),
+            "sparkline": [round(x, 6) for x in spark[-24:]],
+        })
+    return out
+
+
 def market_panels(cg):
     mkts = cg.solana_market_page()
-    def panel(items):
-        out = []
-        for i, c in enumerate(items, 1):
-            spark = (c.get("sparkline_in_7d") or {}).get("price") or []
-            out.append({
-                "rank": i, "symbol": (c.get("symbol") or "").upper(),
-                "name": c.get("name"), "address": c.get("id"),
-                "price_usd": c.get("current_price"),
-                "change_24h_pct": round(c.get("price_change_percentage_24h") or 0, 1),
-                "volume_24h_usd": round(c.get("total_volume") or 0),
-                "market_cap_usd": round(c.get("market_cap") or 0),
-                "image": c.get("image"),
-                "sparkline": [round(x, 6) for x in spark[-24:]],
-            })
-        return out
     valid = [c for c in mkts if c.get("price_change_percentage_24h") is not None]
-    gainers = panel(sorted(valid, key=lambda c: -c["price_change_percentage_24h"])[:5])
-    losers = panel(sorted(valid, key=lambda c: c["price_change_percentage_24h"])[:5])
+    gainers = _panel(sorted(valid, key=lambda c: -c["price_change_percentage_24h"])[:5])
+    losers = _panel(sorted(valid, key=lambda c: c["price_change_percentage_24h"])[:5])
     return valid, gainers, losers
+
+
+def category_panels(cg, limit=5):
+    """Tokenized stocks (xStocks) and RWA categories, top by market cap."""
+    out = {}
+    for key, category in (("tokenized_stocks", "tokenized-stock"),
+                          ("rwa_assets", "real-world-assets-rwa")):
+        try:
+            mkts = cg.markets_by_category(category)
+            valid = [c for c in mkts if c.get("price_change_percentage_24h") is not None]
+            out[key] = _panel(sorted(valid, key=lambda c: -(c.get("market_cap") or 0))[:limit])
+        except Exception:
+            out[key] = []
+    return out
 
 
 def movers_panel(cg, valid_markets):
@@ -175,6 +191,7 @@ def run(render_site=True, template="web/template.html", out="dist/index.html"):
             raise SystemExit(f"CoinGecko rejected the API key ({e.response.status_code}). Check COINGECKO_API_KEY in .env.")
         raise
     valid, gainers, losers = market_panels(cg)
+    categories = category_panels(cg)
     mvrs = movers_panel(cg, valid)
     now = dt.datetime.now(dt.timezone.utc)
     stats = {"status": "OK", "last_run": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
@@ -189,6 +206,8 @@ def run(render_site=True, template="web/template.html", out="dist/index.html"):
                     "blocked_flags": config.BLOCKED_FLAGS},
         "top_gainers_24h": gainers,
         "top_losers_24h": losers,
+        "tokenized_stocks": categories["tokenized_stocks"],
+        "rwa_assets": categories["rwa_assets"],
         "pools": passed,
         "movers": mvrs,
         "brief": {"date": now.date().isoformat(), "text": brief_text},

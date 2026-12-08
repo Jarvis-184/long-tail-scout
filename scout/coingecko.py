@@ -60,3 +60,10 @@ class CoinGecko:
 
     def coin_categories(self):
         return self._get("/coins/categories")
+
+    def markets_by_category(self, category, per_page=50):
+        """Top coins of a CoinGecko category by market cap, with 24h change + sparkline."""
+        return self._get("/coins/markets", vs_currency="usd",
+                         category=category, order="market_cap_desc",
+                         per_page=per_page, page=1,
+                         price_change_percentage="1h,24h", sparkline="true")

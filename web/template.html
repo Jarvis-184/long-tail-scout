@@ -2317,6 +2317,78 @@
         `;
       }
 
+      function renderCategorySection(title, subtitle, items) {
+        const list = Array.isArray(items) ? items : [];
+        const body = list.length ? list.map((item) => {
+          const chg = Number(item.change_24h_pct) || 0;
+          const up = chg >= 0;
+          const changeColor = up ? 'text-emerald-600' : 'text-rose-600';
+          const changeBg = up ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200';
+          const arrow = up ? '&#9650;' : '&#9660;';
+          const logo = item.image
+            ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.symbol)} logo" loading="lazy" onerror="this.style.display='none'" class="w-7 h-7 rounded-full border border-slate-200 bg-white shrink-0">`
+            : '';
+          return `
+            <div class="rounded-2xl bg-slate-50/85 hover:bg-purple-50/60 border border-slate-200/80 p-3 transition-colors">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="num w-7 h-7 rounded-xl bg-white border border-purple-200 text-xs font-bold text-purple-700 inline-flex items-center justify-center shrink-0 shadow-sm">
+                    #${escapeHtml(item.rank)}
+                  </span>
+                  ${logo}
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="font-bold text-sm text-slate-900">${escapeHtml(item.symbol)}</span>
+                      <span class="text-xs text-slate-500 truncate">${escapeHtml(item.name)}</span>
+                    </div>
+                    <div class="num text-[11px] text-slate-500 mt-0.5">
+                      Price <span class="font-semibold text-slate-800">${formatTokenPrice(item.price_usd)}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <div class="hidden sm:block">
+                    ${renderSparklineSVG(item.sparkline, up)}
+                  </div>
+                  <div class="px-2.5 py-1 rounded-xl border ${changeBg} text-right">
+                    <span class="num text-sm sm:text-base font-bold ${changeColor} inline-flex items-center gap-1">
+                      <span class="text-[10px]">${arrow}</span>
+                      <span>${formatPct(chg)}</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-2 pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2 text-[11px] text-slate-600">
+                <div class="flex items-center gap-3 flex-wrap">
+                  <span>Vol: <span class="num font-semibold text-slate-800">${formatCompactUSD(item.volume_24h_usd)}</span></span>
+                  <span class="inline-flex items-center">MCap: <span class="num font-semibold text-slate-800 ml-1">${formatCompactUSD(item.market_cap_usd)}</span> ${makeTooltipIcon(TERM_TOOLTIPS.marketCap)}</span>
+                </div>
+                <div class="sm:hidden">
+                  ${renderSparklineSVG(item.sparkline, up)}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('') : '<p class="text-xs text-slate-500">No data for this category right now. This panel updates on the next scan.</p>';
+
+        return `
+          <section class="glass-card rounded-3xl p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                  <span>${escapeHtml(title)}</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-purple-100 text-purple-800 border-purple-200">Category</span>
+                </h2>
+                <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(subtitle)}</p>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              ${body}
+            </div>
+          </section>
+        `;
+      }
+
       function renderLeaderboardSection(title, subtitle, items, isGainer) {
         const list = Array.isArray(items) ? items : [];
         const headerBadgeClass = isGainer
@@ -2408,6 +2480,8 @@
         const movers = Array.isArray(data.movers) ? data.movers : [];
         const gainers = Array.isArray(data.top_gainers_24h) ? data.top_gainers_24h : [];
         const losers = Array.isArray(data.top_losers_24h) ? data.top_losers_24h : [];
+        const tokenizedStocks = Array.isArray(data.tokenized_stocks) ? data.tokenized_stocks : [];
+        const rwaAssets = Array.isArray(data.rwa_assets) ? data.rwa_assets : [];
         const brief = data.brief || {};
 
         const isOk = String(agent.status || '').toUpperCase() === 'OK';
@@ -2474,6 +2548,12 @@
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
             ${renderLeaderboardSection('Top 5 Gainers (24h)', 'Biggest 24-hour price climbers on Solana', gainers, true)}
             ${renderLeaderboardSection('Top 5 Losers (24h)', 'Biggest 24-hour price pullbacks on Solana', losers, false)}
+          </div>
+
+          <!-- TOKENIZED STOCKS & RWA CATEGORY PANELS -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+            ${renderCategorySection('Tokenized Stocks (xStocks)', 'Top tokenized equities by market cap, via the CoinGecko Tokenized Stocks category', tokenizedStocks)}
+            ${renderCategorySection('Real-World Assets (RWA)', 'Top RWA tokens by market cap, via the CoinGecko RWA category', rwaAssets)}
           </div>
 
           <!-- BEGINNER-FRIENDLY "HOW TO READ THIS" INTRO -->
