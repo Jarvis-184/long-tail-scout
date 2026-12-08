@@ -127,6 +127,7 @@ def market_panels(cg):
                 "change_24h_pct": round(c.get("price_change_percentage_24h") or 0, 1),
                 "volume_24h_usd": round(c.get("total_volume") or 0),
                 "market_cap_usd": round(c.get("market_cap") or 0),
+                "image": c.get("image"),
                 "sparkline": [round(x, 6) for x in spark[-24:]],
             })
         return out
