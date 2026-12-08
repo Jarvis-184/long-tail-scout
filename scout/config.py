@@ -10,7 +10,9 @@ def _load_dotenv(path=".env"):
         if not line or line.startswith("#") or "=" not in line:
             continue
         k, v = line.split("=", 1)
-        os.environ.setdefault(k.strip(), v.strip())
+        k, v = k.strip(), v.strip()
+        if v:
+            os.environ.setdefault(k, v)
 
 _load_dotenv()
 
