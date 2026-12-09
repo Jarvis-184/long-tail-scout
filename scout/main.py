@@ -236,13 +236,30 @@ def fx_rates():
         return {"base": "USD", "rates": {"USD": 1.0}, "updated": None, "source": None}
 
 
-def top_market_panel(cg, limit=10):
-    """Top crypto by market cap (BTC, ETH, ...) with 24h change + sparkline."""
+def tokenized_category_ids(cg):
+    """Coin ids in the tokenized-stock / RWA categories (excluded from Top 10)."""
+    ids = set()
+    for category in ("tokenized-stock", "real-world-assets-rwa"):
+        try:
+            for c in cg.markets_by_category(category):
+                if c.get("id"):
+                    ids.add(c["id"])
+        except Exception:
+            pass
+    return ids
+
+
+def top_market_panel(cg, limit=10, exclude_ids=()):
+    """Top crypto by market cap (BTC, ETH, ...) with 24h change + sparkline.
+    Tokenized/RWA-category coins are excluded - they have their own tab."""
+    ex = set(exclude_ids)
     try:
         mkts = cg._get("/coins/markets", vs_currency="usd", order="market_cap_desc",
-                       per_page=limit, page=1, price_change_percentage="24h",
+                       per_page=limit + 15, page=1, price_change_percentage="24h",
                        sparkline="true")
-        valid = [c for c in mkts if c.get("price_change_percentage_24h") is not None]
+        valid = [c for c in mkts
+                 if c.get("price_change_percentage_24h") is not None
+                 and c.get("id") not in ex]
         return _panel(valid[:limit])
     except Exception:
         return []
@@ -305,7 +322,7 @@ def run(render_site=True, template="web/template.html", out="dist/index.html"):
     categories = category_panels(cg)
     mvrs = movers_panel(cg, valid)
     trending = trending_panel(cg)
-    topmkt = top_market_panel(cg)
+    topmkt = top_market_panel(cg, exclude_ids=tokenized_category_ids(cg))
     now = dt.datetime.now(dt.timezone.utc)
     stats = {"status": "OK", "last_run": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
              "pools_scanned": scanned, "pools_passed": len(passed)}
