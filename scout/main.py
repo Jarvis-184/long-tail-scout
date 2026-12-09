@@ -6,7 +6,7 @@ import os
 
 import requests
 
-from . import brief, config, movers, render, risk, solana_rpc
+from . import brief, config, live, movers, render, risk, solana_rpc
 from .coingecko import CoinGecko
 
 SCAN_PAGES = 10          # 10 x 20 = 200 newest pools scanned per run
@@ -323,6 +323,12 @@ def run(render_site=True, template="web/template.html", out="dist/index.html"):
     mvrs = movers_panel(cg, valid)
     trending = trending_panel(cg)
     topmkt = top_market_panel(cg, exclude_ids=tokenized_category_ids(cg))
+    try:
+        live_rows, live_total = live.annotate_all(
+            [topmkt, gainers, losers, categories["tokenized_stocks"], categories["rwa_assets"]], cg)
+        print(f"live prices: {live_rows}/{live_total} rows backed by a keyless feed")
+    except Exception as e:
+        print(f"live price tagging skipped: {e}")
     now = dt.datetime.now(dt.timezone.utc)
     stats = {"status": "OK", "last_run": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
              "pools_scanned": scanned, "pools_passed": len(passed)}
@@ -344,6 +350,7 @@ def run(render_site=True, template="web/template.html", out="dist/index.html"):
         "trending_pools": trending,
         "movers": mvrs,
         "brief": {"date": now.date().isoformat(), "text": brief_text},
+        "live": {"interval_ms": 1000, "sources": ["DexScreener", "Coinbase"]},
     }
     if render_site and os.path.exists(template):
         render.render(template, out, data)

@@ -653,6 +653,12 @@
         return ccySym() + num.toFixed(4);
       }
 
+      function liveAttr(item) {
+        const lv = (item && item.live) || {};
+        if (!lv.k || !lv.id) return '';
+        return ` data-live-price data-lk="${escapeHtml(String(lv.k))}" data-li="${escapeHtml(String(lv.id))}"`;
+      }
+
       function formatPct(n) {
         const num = Number(n) || 0;
         const sign = num > 0 ? '+' : '';
@@ -843,7 +849,7 @@
               <div class="shrink-0 hidden min-[420px]:block">${renderSparklineSVG(it.sparkline, up, 40, 16)}</div>
               <div class="text-right shrink-0 leading-tight">
                 <div class="num text-[11px] font-bold ${changeColor}">${formatPct(chg)}</div>
-                <div class="num text-[9px] text-slate-400">${escapeHtml(formatTokenPrice(it.price_usd))}</div>
+                <div class="num text-[9px] text-slate-400"${liveAttr(it)}>${escapeHtml(formatTokenPrice(it.price_usd))}</div>
               </div>
             </div>
           `;
@@ -887,7 +893,7 @@
                 </div>
                 <div class="text-right shrink-0 leading-tight">
                   <div class="num text-[11px] font-bold ${changeColor}">${formatPct(chg)}</div>
-                  <div class="num text-[9px] text-slate-400">${escapeHtml(formatTokenPrice(item.price_usd))}</div>
+                  <div class="num text-[9px] text-slate-400"${liveAttr(item)}>${escapeHtml(formatTokenPrice(item.price_usd))}</div>
                 </div>
               </div>
             `;
@@ -1003,7 +1009,7 @@
                 </div>
                 <div class="text-right shrink-0 leading-tight">
                   <div class="num text-[11px] font-bold ${changeColor}">${formatPct(chg)}</div>
-                  <div class="num text-[9px] text-slate-400">${escapeHtml(formatTokenPrice(item.price_usd))}</div>
+                  <div class="num text-[9px] text-slate-400"${liveAttr(item)}>${escapeHtml(formatTokenPrice(item.price_usd))}</div>
                 </div>
               </div>
             `;
@@ -1195,9 +1201,16 @@
               <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
                 <div class="grid grid-cols-2 gap-2.5 sm:flex sm:items-center sm:gap-3">
                   <div class="rounded-2xl bg-purple-50/70 border border-purple-200/70 px-3.5 py-2">
-                    <div class="text-[11px] uppercase tracking-wider text-slate-500 font-medium">Last Run</div>
+                    <div class="text-[11px] uppercase tracking-wider text-slate-500 font-medium">Last Scan</div>
                     <div class="num text-xs sm:text-sm font-semibold text-slate-800 mt-0.5">${escapeHtml(formatTimeUTC(agent.last_run))}</div>
                     <div id="updated-ago" class="text-[11px] text-teal-600 font-medium mt-0.5"></div>
+                  </div>
+                  <div id="live-badge" class="rounded-2xl bg-slate-50/85 border border-slate-200/80 px-3.5 py-2">
+                    <div class="text-[11px] uppercase tracking-wider text-slate-500 font-medium">Live price</div>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                      <span data-live-dot class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                      <span data-live-text class="num text-xs sm:text-sm font-semibold text-slate-800">connecting</span>
+                    </div>
                   </div>
                   <div class="rounded-2xl bg-purple-50/70 border border-purple-200/70 px-3.5 py-2">
                     <div class="text-[11px] uppercase tracking-wider text-slate-500 font-medium">Scanned &rarr; Passed</div>
@@ -1467,10 +1480,14 @@
             <div>
               Snapshot generated: <span class="num text-slate-700 font-medium">${escapeHtml(formatTimeUTC(data.generated_at))}</span>
             </div>
+            <div class="mt-1">
+              Token prices in the panels above refresh live every second from DexScreener &amp; Coinbase while this page is open. Pool safety data comes from the last scan.
+            </div>
           </footer>
         `;
 
         wireInteractions(data);
+        startLive();
       }
 
       function renderPoolCard(pool, idx) {
@@ -2056,6 +2073,111 @@
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') closeShareModal();
         });
+      }
+
+      // ---------- Live prices: keyless public feeds, polled every second ----------
+      const LIVE = { timer: null, age: null, last: {}, lastOk: 0, fails: 0 };
+
+      function fetchJson(url, ms) {
+        const ctrl = new AbortController();
+        const to = setTimeout(() => ctrl.abort(), ms || 5000);
+        return fetch(url, { signal: ctrl.signal, cache: 'no-store' })
+          .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .finally(() => clearTimeout(to));
+      }
+
+      function liveBadge(state, ageMs) {
+        const el = document.getElementById('live-badge');
+        if (!el) return;
+        const dot = el.querySelector('[data-live-dot]');
+        const txt = el.querySelector('[data-live-text]');
+        if (!dot || !txt) return;
+        if (state === 'ok') {
+          el.className = 'rounded-2xl bg-emerald-50/80 border border-emerald-200/80 px-3.5 py-2';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse';
+          txt.textContent = ageMs < 1500 ? 'every 1s' : Math.round(ageMs / 1000) + 's ago';
+        } else if (state === 'wait') {
+          el.className = 'rounded-2xl bg-amber-50/80 border border-amber-200/80 px-3.5 py-2';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse';
+          txt.textContent = 'connecting';
+        } else {
+          el.className = 'rounded-2xl bg-slate-50/85 border border-slate-200/80 px-3.5 py-2';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400';
+          txt.textContent = 'paused';
+        }
+      }
+
+      function livePaint() {
+        document.querySelectorAll('[data-live-price]').forEach((node) => {
+          const px = LIVE.last[node.dataset.lk + ':' + node.dataset.li];
+          if (px == null) return;
+          const txt = formatTokenPrice(px);
+          if (node.textContent !== txt) node.textContent = txt;
+        });
+      }
+
+      async function liveTick() {
+        const nodes = Array.from(document.querySelectorAll('[data-live-price]'));
+        if (!nodes.length) { LIVE.timer = setTimeout(liveTick, 5000); return; }
+        if (document.hidden) { LIVE.timer = setTimeout(liveTick, 1000); return; }
+        const dex = [...new Set(nodes.filter((n) => n.dataset.lk === 'dex').map((n) => n.dataset.li))];
+        const cb = [...new Set(nodes.filter((n) => n.dataset.lk === 'cb').map((n) => n.dataset.li))];
+        const jobs = [];
+        if (dex.length) {
+          jobs.push(fetchJson('https://api.dexscreener.com/latest/dex/tokens/' + dex.slice(0, 30).join(','))
+            .then((j) => {
+              const best = {};
+              for (const p of (j.pairs || [])) {
+                const a = (p.baseToken || {}).address;
+                const pr = parseFloat(p.priceUsd);
+                if (!a || !isFinite(pr)) continue;
+                const liq = (p.liquidity || {}).usd || 0;
+                if (!best[a] || liq > best[a].liq) best[a] = { pr, liq };
+              }
+              return ['dex', best];
+            }));
+        }
+        if (cb.length) {
+          jobs.push(fetchJson('https://api.coinbase.com/v2/exchange-rates?currency=USD')
+            .then((j) => {
+              const rates = ((j || {}).data || {}).rates || {};
+              const m = {};
+              for (const s of cb) {
+                const v = parseFloat(rates[s]);
+                if (isFinite(v) && v > 0) m[s] = { pr: 1 / v };
+              }
+              return ['cb', m];
+            }));
+        }
+        try {
+          const res = await Promise.all(jobs);
+          for (const pair of res) {
+            const kind = pair[0];
+            const map = pair[1];
+            for (const id in map) LIVE.last[kind + ':' + id] = map[id].pr;
+          }
+          livePaint();
+          LIVE.fails = 0;
+          LIVE.lastOk = Date.now();
+          liveBadge('ok', 0);
+        } catch (err) {
+          LIVE.fails += 1;
+          liveBadge(LIVE.lastOk ? 'paused' : 'wait');
+        }
+        const delay = LIVE.fails ? Math.min(1000 * Math.pow(2, LIVE.fails), 20000) : 1000;
+        LIVE.timer = setTimeout(liveTick, delay);
+      }
+
+      function startLive() {
+        if (LIVE.timer) { clearTimeout(LIVE.timer); LIVE.timer = null; }
+        LIVE.fails = 0;
+        livePaint();
+        if (!LIVE.age) {
+          LIVE.age = setInterval(() => {
+            if (LIVE.lastOk) liveBadge('ok', Date.now() - LIVE.lastOk);
+          }, 1000);
+        }
+        liveTick();
       }
 
       document.addEventListener('DOMContentLoaded', renderDashboard);
