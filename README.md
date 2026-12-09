@@ -19,8 +19,11 @@ Built for the CoinGecko Long Tail Hackathon — *AI Agents with CoinGecko Data* 
 1. **Scans the newest Solana pools** (last 48 hours) via the GeckoTerminal
    megafilter endpoint, including blocked quote tokens (pools that aggregators
    already refuse to list).
-2. **Filters out the junk**: pool age under 48h, liquidity >= $5,000,
-   24h volume >= $1,000, quote token in a known-safe set (SOL/USDC/USDT/PUMP).
+2. **Filters out the junk**: pool age under 48h, liquidity >= $10,000,
+   24h volume >= $2,500, quote token in a known-safe set (SOL/USDC/USDT/PUMP).
+   Missing data costs points instead of passing silently: unknown top-10 holder
+   concentration -10, unknown token-quality (GT) score -10, fewer than 100
+   trades in 24h -10. Letter bands: A >= 88, B >= 75, C >= 55, else D.
 3. **Deep-checks each survivor** with the CoinGecko Onchain token-info endpoint:
    mint authority, freeze authority, GT score, honeypot flag, holder stats.
 4. **Grades risk 0-100 with an A-D letter** from transparent rules
@@ -34,6 +37,29 @@ Built for the CoinGecko Long Tail Hackathon — *AI Agents with CoinGecko Data* 
    `window.SCOUT_DATA`) and a daily brief (printed, or sent to Telegram when a
    bot token is configured).
 
+## Dashboard features
+
+- **Top 10 Crypto by Market Cap** (BTC, ETH, ...; tokenized/RWA-category coins
+  are excluded here and shown in their own tab), two-column, tap any row for a
+  detail sheet with chart, stats and sources.
+- **Top 5 Movers (24h)** on Solana, **Tokenized Stocks & RWA** (10 each),
+  **Why Did It Move?** 1-hour mover explanations with cited sources.
+- **New Pools Passed**: full safety cards with score, flags, reasons, holder
+  stats and DexScreener/Solscan links.
+- **Trending on Solana (24h)**: the 3 most traded pools, clearly labeled "by
+  activity, not safety", each with a live risk grade and a "Lolos filter"
+  badge when it also meets the safety numbers.
+- **LP Helper**: liquidity, 24h volume, volume/liquidity ratio (fee-yield
+  hint), price swing, impermanent-loss warning and a verified DEX link per
+  pool. Display only - no wallet connection, no custody, no transactions.
+- **Currency selector** (USD/EUR/GBP/IDR/JPY): every price, liquidity, volume
+  and market cap figure converts using free daily reference rates
+  (Frankfurter/ECB, fallback open.er-api.com); choice persists in localStorage.
+- **Token search, watchlist stars (localStorage), tap-to-open detail sheets,
+  "Updated X min ago" indicator, mobile bottom tab bar** (6 tabs).
+- **Honest empty states**: when no new pool clears the safety bar, the
+  dashboard says so and explains that the filter is doing its job.
+
 Honest by design: when CoinGecko has not indexed a brand-new token's holder data
 yet, the dashboard shows "—" instead of inventing a number. An on-chain fallback
 (Solana RPC `getTokenLargestAccounts`) fills top-10 holder concentration when the
@@ -44,7 +70,11 @@ public RPC allows it.
 - **CoinGecko API (Analyst plan)** — `/onchain/networks/solana/pools/megafilter`,
   `/onchain/networks/solana/tokens/{address}/info`,
   `/onchain/networks/solana/tokens/{address}/top_holders`,
-  `/coins/markets` (Solana ecosystem), `/coins/categories`, `/search/trending`.
+  `/onchain/networks/solana/trending_pools`,
+  `/coins/markets` (global top-10, Solana ecosystem, tokenized-stock and
+  real-world-assets-rwa categories), `/search/trending`.
+- **Frankfurter (ECB reference rates, no key)** — daily FX for the currency
+  selector, with open.er-api.com as fallback.
 - **Solana JSON-RPC** — optional on-chain fallback for holder concentration.
 - No trade execution, no wallet keys, read-only everywhere.
 

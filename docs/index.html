@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS via CDN -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%239333ea'/%3E%3Ccircle cx='11' cy='11' r='5' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M15 15l4 4' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
@@ -137,6 +138,23 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+    .tooltip-box.tooltip-edge-right {
+      left: auto;
+      right: -4px;
+      transform: translateY(4px);
+    }
+    .tooltip-wrapper:hover .tooltip-box.tooltip-edge-right,
+    .tooltip-wrapper.active .tooltip-box.tooltip-edge-right {
+      transform: translateY(0);
+    }
+    .tooltip-box.tooltip-edge-left {
+      left: -4px;
+      transform: translateY(4px);
+    }
+    .tooltip-wrapper:hover .tooltip-box.tooltip-edge-left,
+    .tooltip-wrapper.active .tooltip-box.tooltip-edge-left {
+      transform: translateY(0);
+    }
 
 
     /* Horizontal overflow guard (mobile browsers incl. desktop-site mode) */
@@ -191,12 +209,12 @@
        ======================================================================= -->
   <script>
     window.SCOUT_DATA = {
-      "generated_at": "2026-12-09T01:28:42Z",
+      "generated_at": "2026-12-09T01:41:13Z",
       "agent": {
             "status": "OK",
-            "last_run": "2026-12-09T01:28:42Z",
-            "pools_scanned": 200,
-            "pools_passed": 4
+            "last_run": "2026-12-09T01:41:13Z",
+            "pools_scanned": 80,
+            "pools_passed": 8
       },
       "filters": {
             "max_pool_age_hours": 48,
@@ -213,10 +231,10 @@
                   "symbol": "QUBIT",
                   "name": "QUBIT",
                   "address": "qubit-4",
-                  "price_usd": 0.000164,
-                  "change_24h_pct": 2147.1,
-                  "volume_24h_usd": 805210,
-                  "market_cap_usd": 156011,
+                  "price_usd": 0.00016373,
+                  "change_24h_pct": 2137.8,
+                  "volume_24h_usd": 805333,
+                  "market_cap_usd": 155752,
                   "image": "https://coin-images.coingecko.com/coins/images/102179373/large/uyhqyxrsqtjlde2gy7uqkfiv2jg4.?1791614357",
                   "sparkline": [
                         8e-06,
@@ -250,10 +268,10 @@
                   "symbol": "STAR",
                   "name": "Starpower",
                   "address": "starpower",
-                  "price_usd": 0.03665079,
-                  "change_24h_pct": 56.3,
-                  "volume_24h_usd": 8939134,
-                  "market_cap_usd": 14788461,
+                  "price_usd": 0.03658551,
+                  "change_24h_pct": 56.1,
+                  "volume_24h_usd": 9022765,
+                  "market_cap_usd": 14756359,
                   "image": "https://coin-images.coingecko.com/coins/images/102173394/large/starpower.png?1779343117",
                   "sparkline": [
                         0.023391,
@@ -287,10 +305,10 @@
                   "symbol": "PORTAL",
                   "name": "Portal",
                   "address": "portal-2",
-                  "price_usd": 0.01693763,
-                  "change_24h_pct": 52.0,
-                  "volume_24h_usd": 54009600,
-                  "market_cap_usd": 15067686,
+                  "price_usd": 0.01694463,
+                  "change_24h_pct": 50.5,
+                  "volume_24h_usd": 54804079,
+                  "market_cap_usd": 15098478,
                   "image": "https://coin-images.coingecko.com/coins/images/35436/large/portal.jpeg?1708590254",
                   "sparkline": [
                         0.011131,
@@ -324,10 +342,10 @@
                   "symbol": "BAN",
                   "name": "Comedian",
                   "address": "comedian",
-                  "price_usd": 0.04796818,
-                  "change_24h_pct": 29.9,
-                  "volume_24h_usd": 10040643,
-                  "market_cap_usd": 47880609,
+                  "price_usd": 0.0479659,
+                  "change_24h_pct": 29.6,
+                  "volume_24h_usd": 10064811,
+                  "market_cap_usd": 47964067,
                   "image": "https://coin-images.coingecko.com/coins/images/51100/large/ban.jpg?1730085215",
                   "sparkline": [
                         0.037177,
@@ -361,10 +379,10 @@
                   "symbol": "ENA",
                   "name": "Ethena",
                   "address": "ethena",
-                  "price_usd": 0.1108,
-                  "change_24h_pct": 25.8,
-                  "volume_24h_usd": 724969747,
-                  "market_cap_usd": 1506314905,
+                  "price_usd": 0.110041,
+                  "change_24h_pct": 24.6,
+                  "volume_24h_usd": 724131529,
+                  "market_cap_usd": 1495868234,
                   "image": "https://coin-images.coingecko.com/coins/images/36530/large/ethena.png?1711701436",
                   "sparkline": [
                         0.088222,
@@ -400,10 +418,10 @@
                   "symbol": "JOB",
                   "name": "DogWifJob",
                   "address": "dogwifjob",
-                  "price_usd": 0.00323856,
-                  "change_24h_pct": -22.7,
-                  "volume_24h_usd": 948988,
-                  "market_cap_usd": 3154700,
+                  "price_usd": 0.00321778,
+                  "change_24h_pct": -23.7,
+                  "volume_24h_usd": 939663,
+                  "market_cap_usd": 3134448,
                   "image": "https://coin-images.coingecko.com/coins/images/102179816/large/dogwifjob.jpg?1793164905",
                   "sparkline": [
                         0.004224,
@@ -434,50 +452,13 @@
             },
             {
                   "rank": 2,
-                  "symbol": "STRK",
-                  "name": "Starknet",
-                  "address": "starknet",
-                  "price_usd": 0.04633946,
-                  "change_24h_pct": -15.4,
-                  "volume_24h_usd": 297779120,
-                  "market_cap_usd": 366883527,
-                  "image": "https://coin-images.coingecko.com/coins/images/26433/large/starknet.png?1696525507",
-                  "sparkline": [
-                        0.052299,
-                        0.054707,
-                        0.059272,
-                        0.06062,
-                        0.060816,
-                        0.061173,
-                        0.059569,
-                        0.056057,
-                        0.054666,
-                        0.054116,
-                        0.053705,
-                        0.053895,
-                        0.05255,
-                        0.051716,
-                        0.052752,
-                        0.052,
-                        0.050711,
-                        0.050059,
-                        0.049017,
-                        0.048436,
-                        0.049362,
-                        0.048745,
-                        0.048964,
-                        0.048901
-                  ]
-            },
-            {
-                  "rank": 3,
                   "symbol": "POIS",
                   "name": "Pois",
                   "address": "pois",
-                  "price_usd": 0.00160628,
-                  "change_24h_pct": -15.3,
-                  "volume_24h_usd": 650838,
-                  "market_cap_usd": 1603209,
+                  "price_usd": 0.00159352,
+                  "change_24h_pct": -18.1,
+                  "volume_24h_usd": 653075,
+                  "market_cap_usd": 1590926,
                   "image": "https://coin-images.coingecko.com/coins/images/102180479/large/18vhobd3fdm3lqkc24j7aardr33i.?1795935813",
                   "sparkline": [
                         0.001886,
@@ -507,14 +488,51 @@
                   ]
             },
             {
+                  "rank": 3,
+                  "symbol": "STRK",
+                  "name": "Starknet",
+                  "address": "starknet",
+                  "price_usd": 0.0464424,
+                  "change_24h_pct": -16.5,
+                  "volume_24h_usd": 297273704,
+                  "market_cap_usd": 367166462,
+                  "image": "https://coin-images.coingecko.com/coins/images/26433/large/starknet.png?1696525507",
+                  "sparkline": [
+                        0.052299,
+                        0.054707,
+                        0.059272,
+                        0.06062,
+                        0.060816,
+                        0.061173,
+                        0.059569,
+                        0.056057,
+                        0.054666,
+                        0.054116,
+                        0.053705,
+                        0.053895,
+                        0.05255,
+                        0.051716,
+                        0.052752,
+                        0.052,
+                        0.050711,
+                        0.050059,
+                        0.049017,
+                        0.048436,
+                        0.049362,
+                        0.048745,
+                        0.048964,
+                        0.048901
+                  ]
+            },
+            {
                   "rank": 4,
                   "symbol": "BLESS",
                   "name": "Bless",
                   "address": "bless-2",
-                  "price_usd": 0.01587957,
-                  "change_24h_pct": -14.1,
-                  "volume_24h_usd": 8611047,
-                  "market_cap_usd": 29254856,
+                  "price_usd": 0.01565119,
+                  "change_24h_pct": -16.2,
+                  "volume_24h_usd": 8329730,
+                  "market_cap_usd": 28824281,
                   "image": "https://coin-images.coingecko.com/coins/images/69339/large/Layer_1_%284%29.png?1758523043",
                   "sparkline": [
                         0.018548,
@@ -545,39 +563,39 @@
             },
             {
                   "rank": 5,
-                  "symbol": "ARC",
-                  "name": "AI Rig Complex",
-                  "address": "ai-rig-complex",
-                  "price_usd": 0.02926609,
-                  "change_24h_pct": -13.2,
-                  "volume_24h_usd": 2156885,
-                  "market_cap_usd": 29267070,
-                  "image": "https://coin-images.coingecko.com/coins/images/52701/large/u312bPNA_400x400.jpg?1734044765",
+                  "symbol": "FLOAT",
+                  "name": "FLOAT",
+                  "address": "float",
+                  "price_usd": 0.00101826,
+                  "change_24h_pct": -14.0,
+                  "volume_24h_usd": 1153493,
+                  "market_cap_usd": 839641,
+                  "image": "https://coin-images.coingecko.com/coins/images/102179914/large/b8o2ikjsmltstd4cpe8dd88pfdk1.?1793346521",
                   "sparkline": [
-                        0.03372,
-                        0.033259,
-                        0.033098,
-                        0.032474,
-                        0.031615,
-                        0.031431,
-                        0.031726,
-                        0.031363,
-                        0.031463,
-                        0.031263,
-                        0.031207,
-                        0.030804,
-                        0.031082,
-                        0.030808,
-                        0.030277,
-                        0.029761,
-                        0.029343,
-                        0.029675,
-                        0.029574,
-                        0.029609,
-                        0.029995,
-                        0.030061,
-                        0.030024,
-                        0.029993
+                        0.001248,
+                        0.001206,
+                        0.001244,
+                        0.001177,
+                        0.001137,
+                        0.001173,
+                        0.001096,
+                        0.001135,
+                        0.001128,
+                        0.001138,
+                        0.001131,
+                        0.001191,
+                        0.001166,
+                        0.001165,
+                        0.001076,
+                        0.001073,
+                        0.00106,
+                        0.00106,
+                        0.001057,
+                        0.001086,
+                        0.001077,
+                        0.001078,
+                        0.001065,
+                        0.001049
                   ]
             }
       ],
@@ -599,10 +617,10 @@
                   "symbol": "BTC",
                   "name": "Bitcoin",
                   "address": "bitcoin",
-                  "price_usd": 47412,
+                  "price_usd": 47405,
                   "change_24h_pct": 1.3,
-                  "volume_24h_usd": 30084602306,
-                  "market_cap_usd": 954171541311,
+                  "volume_24h_usd": 29101098341,
+                  "market_cap_usd": 953925075590,
                   "image": "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png?1696501400",
                   "sparkline": [
                         46936.002354,
@@ -636,10 +654,10 @@
                   "symbol": "ETH",
                   "name": "Ethereum",
                   "address": "ethereum",
-                  "price_usd": 1427.93,
-                  "change_24h_pct": -0.3,
-                  "volume_24h_usd": 10075750241,
-                  "market_cap_usd": 174643036109,
+                  "price_usd": 1426.13,
+                  "change_24h_pct": -0.4,
+                  "volume_24h_usd": 9593223478,
+                  "market_cap_usd": 174394572432,
                   "image": "https://coin-images.coingecko.com/coins/images/279/large/ethereum.png?1696501628",
                   "sparkline": [
                         1433.802541,
@@ -673,10 +691,10 @@
                   "symbol": "USDT",
                   "name": "Tether",
                   "address": "tether",
-                  "price_usd": 0.999513,
+                  "price_usd": 0.999521,
                   "change_24h_pct": 0.0,
-                  "volume_24h_usd": 42058009184,
-                  "market_cap_usd": 171811362871,
+                  "volume_24h_usd": 42043489068,
+                  "market_cap_usd": 171810991201,
                   "image": "https://coin-images.coingecko.com/coins/images/325/large/Tether.png?1696501661",
                   "sparkline": [
                         0.999345,
@@ -710,10 +728,10 @@
                   "symbol": "USDC",
                   "name": "USDC",
                   "address": "usd-coin",
-                  "price_usd": 0.999729,
-                  "change_24h_pct": -0.0,
-                  "volume_24h_usd": 13073285891,
-                  "market_cap_usd": 69270372560,
+                  "price_usd": 0.999736,
+                  "change_24h_pct": 0.0,
+                  "volume_24h_usd": 13075822587,
+                  "market_cap_usd": 69269712832,
                   "image": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602",
                   "sparkline": [
                         0.999692,
@@ -747,10 +765,10 @@
                   "symbol": "BNB",
                   "name": "BNB",
                   "address": "binancecoin",
-                  "price_usd": 445.96,
+                  "price_usd": 445.31,
                   "change_24h_pct": 0.2,
-                  "volume_24h_usd": 617713503,
-                  "market_cap_usd": 58670356483,
+                  "volume_24h_usd": 613796857,
+                  "market_cap_usd": 58561957822,
                   "image": "https://coin-images.coingecko.com/coins/images/825/large/bnb-icon2_2x.png?1696501970",
                   "sparkline": [
                         446.86758,
@@ -784,10 +802,10 @@
                   "symbol": "XRP",
                   "name": "XRP",
                   "address": "ripple",
-                  "price_usd": 0.788294,
-                  "change_24h_pct": 0.6,
-                  "volume_24h_usd": 1242137379,
-                  "market_cap_usd": 50273022074,
+                  "price_usd": 0.788365,
+                  "change_24h_pct": 0.5,
+                  "volume_24h_usd": 1244686397,
+                  "market_cap_usd": 50255607906,
                   "image": "https://coin-images.coingecko.com/coins/images/44/large/xrp-symbol-white-128.png?1696501442",
                   "sparkline": [
                         0.78476,
@@ -821,10 +839,10 @@
                   "symbol": "SOL",
                   "name": "Solana",
                   "address": "solana",
-                  "price_usd": 59.84,
-                  "change_24h_pct": 1.5,
-                  "volume_24h_usd": 2689161059,
-                  "market_cap_usd": 35539523661,
+                  "price_usd": 59.76,
+                  "change_24h_pct": 1.0,
+                  "volume_24h_usd": 2685897473,
+                  "market_cap_usd": 35487057197,
                   "image": "https://coin-images.coingecko.com/coins/images/4128/large/solana.png?1718769756",
                   "sparkline": [
                         58.983216,
@@ -858,10 +876,10 @@
                   "symbol": "TRX",
                   "name": "TRON",
                   "address": "tron",
-                  "price_usd": 0.268554,
+                  "price_usd": 0.268535,
                   "change_24h_pct": 1.0,
-                  "volume_24h_usd": 258994499,
-                  "market_cap_usd": 25536476670,
+                  "volume_24h_usd": 259330773,
+                  "market_cap_usd": 25531596801,
                   "image": "https://coin-images.coingecko.com/coins/images/1094/large/photo_2026-04-13_09-59-16.png?1776048311",
                   "sparkline": [
                         0.265703,
@@ -895,10 +913,10 @@
                   "symbol": "HYPE",
                   "name": "Hyperliquid",
                   "address": "hyperliquid",
-                  "price_usd": 59.36,
-                  "change_24h_pct": 3.0,
-                  "volume_24h_usd": 758802058,
-                  "market_cap_usd": 14107730388,
+                  "price_usd": 59.22,
+                  "change_24h_pct": 2.1,
+                  "volume_24h_usd": 761210345,
+                  "market_cap_usd": 14069587984,
                   "image": "https://coin-images.coingecko.com/coins/images/50882/large/hyperliquid.jpg?1729431300",
                   "sparkline": [
                         57.597168,
@@ -932,10 +950,10 @@
                   "symbol": "ZEC",
                   "name": "Zcash",
                   "address": "zcash",
-                  "price_usd": 764.92,
-                  "change_24h_pct": 3.0,
-                  "volume_24h_usd": 631810873,
-                  "market_cap_usd": 13073759885,
+                  "price_usd": 760.14,
+                  "change_24h_pct": 1.3,
+                  "volume_24h_usd": 584103384,
+                  "market_cap_usd": 12985969473,
                   "image": "https://coin-images.coingecko.com/coins/images/486/large/Brandmark-Yellow_%281%29.png?1785810558",
                   "sparkline": [
                         742.783939,
@@ -971,10 +989,10 @@
                   "symbol": "NVDAB",
                   "name": "NVIDIA (bStocks Tokenized Stock)",
                   "address": "nvidia-bstocks",
-                  "price_usd": 130.22,
-                  "change_24h_pct": -0.2,
-                  "volume_24h_usd": 94212858,
-                  "market_cap_usd": 192067886,
+                  "price_usd": 129.99,
+                  "change_24h_pct": -0.6,
+                  "volume_24h_usd": 93658667,
+                  "market_cap_usd": 191680736,
                   "image": "https://coin-images.coingecko.com/coins/images/102173743/large/nvidia-tokenized-bStocks-nvdab.png?1781196662",
                   "sparkline": [
                         130.469501,
@@ -1008,10 +1026,10 @@
                   "symbol": "NVDAX",
                   "name": "NVIDIA xStock",
                   "address": "nvidia-xstock",
-                  "price_usd": 130.27,
-                  "change_24h_pct": -0.4,
-                  "volume_24h_usd": 9253399,
-                  "market_cap_usd": 121637171,
+                  "price_usd": 130.08,
+                  "change_24h_pct": -0.5,
+                  "volume_24h_usd": 9279668,
+                  "market_cap_usd": 121496698,
                   "image": "https://coin-images.coingecko.com/coins/images/55633/large/Ticker_NVDA__Company_Name_NVIDIA_Corp__size_200x200_2x.png?1746862704",
                   "sparkline": [
                         130.500757,
@@ -1045,10 +1063,10 @@
                   "symbol": "SPCXB",
                   "name": "SpaceX (bStocks Tokenized Stock)",
                   "address": "spacex-bstocks-tokenized-stock",
-                  "price_usd": 134.09,
-                  "change_24h_pct": 4.0,
-                  "volume_24h_usd": 21431079,
-                  "market_cap_usd": 118027524,
+                  "price_usd": 133.89,
+                  "change_24h_pct": 3.9,
+                  "volume_24h_usd": 21410458,
+                  "market_cap_usd": 117858136,
                   "image": "https://coin-images.coingecko.com/coins/images/102173888/large/bstocks_spacex.png?1781280362",
                   "sparkline": [
                         128.885495,
@@ -1082,10 +1100,10 @@
                   "symbol": "CRCLB",
                   "name": "Circle Internet Group (bStocks Tokenized Stock)",
                   "address": "circle-internet-group-bstock",
-                  "price_usd": 46.34,
-                  "change_24h_pct": 2.5,
-                  "volume_24h_usd": 9435528,
-                  "market_cap_usd": 116768381,
+                  "price_usd": 46.26,
+                  "change_24h_pct": 2.2,
+                  "volume_24h_usd": 9392112,
+                  "market_cap_usd": 116551532,
                   "image": "https://coin-images.coingecko.com/coins/images/102173742/large/circle-internet-group-tokenized-bStocks-crclb.png?1781196448",
                   "sparkline": [
                         45.407699,
@@ -1119,10 +1137,10 @@
                   "symbol": "CRCLX",
                   "name": "Circle xStock",
                   "address": "circle-xstock",
-                  "price_usd": 46.32,
-                  "change_24h_pct": 2.3,
-                  "volume_24h_usd": 6054062,
-                  "market_cap_usd": 100519961,
+                  "price_usd": 46.28,
+                  "change_24h_pct": 2.2,
+                  "volume_24h_usd": 6035222,
+                  "market_cap_usd": 100411842,
                   "image": "https://coin-images.coingecko.com/coins/images/66918/large/CRCLx.png?1751052233",
                   "sparkline": [
                         45.500127,
@@ -1156,10 +1174,10 @@
                   "symbol": "STRCX",
                   "name": "Strategy PP Variable xStock",
                   "address": "strategy-pp-variable-xstock",
-                  "price_usd": 90.16,
-                  "change_24h_pct": -1.2,
-                  "volume_24h_usd": 65472,
-                  "market_cap_usd": 95087142,
+                  "price_usd": 90.13,
+                  "change_24h_pct": -1.3,
+                  "volume_24h_usd": 64959,
+                  "market_cap_usd": 95060826,
                   "image": "https://coin-images.coingecko.com/coins/images/71033/large/Ticker_STRCx__Company_Name_Strategy_PP_Variable__size_200x200.png?1765380234",
                   "sparkline": [
                         91.064317,
@@ -1193,10 +1211,10 @@
                   "symbol": "MSTRX",
                   "name": "MicroStrategy xStock",
                   "address": "microstrategy-xstock",
-                  "price_usd": 64.04,
-                  "change_24h_pct": 0.5,
-                  "volume_24h_usd": 2297999,
-                  "market_cap_usd": 80472314,
+                  "price_usd": 63.89,
+                  "change_24h_pct": 0.6,
+                  "volume_24h_usd": 2271621,
+                  "market_cap_usd": 80285671,
                   "image": "https://coin-images.coingecko.com/coins/images/55631/large/Ticker_MSTR__Company_Name_MicroStrategy__size_200x200_2x.png?1746862528",
                   "sparkline": [
                         64.228359,
@@ -1230,10 +1248,10 @@
                   "symbol": "SPCXX",
                   "name": "SpaceX xStock",
                   "address": "spacex-xstocks",
-                  "price_usd": 134.06,
+                  "price_usd": 133.94,
                   "change_24h_pct": 3.9,
-                  "volume_24h_usd": 4916773,
-                  "market_cap_usd": 76084320,
+                  "volume_24h_usd": 4916839,
+                  "market_cap_usd": 76022855,
                   "image": "https://coin-images.coingecko.com/coins/images/102173688/large/SPCXx.png?1780961372",
                   "sparkline": [
                         128.836482,
@@ -1267,10 +1285,10 @@
                   "symbol": "GOOGLB",
                   "name": "Alphabet (bStocks Tokenized Stock)",
                   "address": "alphabet-bstocks-tokenized-stock",
-                  "price_usd": 283.63,
+                  "price_usd": 283.6,
                   "change_24h_pct": -1.5,
-                  "volume_24h_usd": 11411252,
-                  "market_cap_usd": 73003081,
+                  "volume_24h_usd": 11422057,
+                  "market_cap_usd": 72994043,
                   "image": "https://coin-images.coingecko.com/coins/images/102174363/large/googlb-bstocks.png?1783451303",
                   "sparkline": [
                         288.096612,
@@ -1304,10 +1322,10 @@
                   "symbol": "GOOGLX",
                   "name": "Alphabet xStock",
                   "address": "alphabet-xstock",
-                  "price_usd": 283.87,
+                  "price_usd": 283.89,
                   "change_24h_pct": -1.5,
-                  "volume_24h_usd": 3746755,
-                  "market_cap_usd": 64812197,
+                  "volume_24h_usd": 3763136,
+                  "market_cap_usd": 64815809,
                   "image": "https://coin-images.coingecko.com/coins/images/55610/large/Ticker_GOOG__Company_Name_Alphabet_Inc.__size_200x200_2x.png?1746858803",
                   "sparkline": [
                         288.323883,
@@ -1345,8 +1363,8 @@
                   "address": "figure-heloc",
                   "price_usd": 1.059,
                   "change_24h_pct": 3.9,
-                  "volume_24h_usd": 26392649,
-                  "market_cap_usd": 29427235324,
+                  "volume_24h_usd": 26392395,
+                  "market_cap_usd": 29427107942,
                   "image": "https://coin-images.coingecko.com/coins/images/68480/large/figure.png?1755863954",
                   "sparkline": [
                         1.019217,
@@ -1380,10 +1398,10 @@
                   "symbol": "LINK",
                   "name": "Chainlink",
                   "address": "chainlink",
-                  "price_usd": 7.25,
-                  "change_24h_pct": -1.6,
-                  "volume_24h_usd": 184160519,
-                  "market_cap_usd": 5564289649,
+                  "price_usd": 7.24,
+                  "change_24h_pct": -1.5,
+                  "volume_24h_usd": 184756917,
+                  "market_cap_usd": 5551150789,
                   "image": "https://coin-images.coingecko.com/coins/images/877/large/Chainlink_Logo_500.png?1760023405",
                   "sparkline": [
                         7.37889,
@@ -1417,10 +1435,10 @@
                   "symbol": "XLM",
                   "name": "Stellar",
                   "address": "stellar",
-                  "price_usd": 0.121582,
+                  "price_usd": 0.121408,
                   "change_24h_pct": -0.6,
-                  "volume_24h_usd": 92439438,
-                  "market_cap_usd": 4320206985,
+                  "volume_24h_usd": 91751094,
+                  "market_cap_usd": 4314888460,
                   "image": "https://coin-images.coingecko.com/coins/images/100/large/fmpFRHHQ_400x400.jpg?1735231350",
                   "sparkline": [
                         0.122497,
@@ -1454,10 +1472,10 @@
                   "symbol": "XAUT",
                   "name": "Tether Gold",
                   "address": "tether-gold",
-                  "price_usd": 3734.71,
-                  "change_24h_pct": -0.4,
-                  "volume_24h_usd": 292262347,
-                  "market_cap_usd": 3021805659,
+                  "price_usd": 3728.96,
+                  "change_24h_pct": -0.7,
+                  "volume_24h_usd": 290725592,
+                  "market_cap_usd": 3016710258,
                   "image": "https://coin-images.coingecko.com/coins/images/10481/large/logo.png?1774627372",
                   "sparkline": [
                         3741.678196,
@@ -1493,8 +1511,8 @@
                   "address": "ondo-us-dollar-yield",
                   "price_usd": 1.15,
                   "change_24h_pct": -0.1,
-                  "volume_24h_usd": 6458643,
-                  "market_cap_usd": 2362204352,
+                  "volume_24h_usd": 6440703,
+                  "market_cap_usd": 2359024857,
                   "image": "https://coin-images.coingecko.com/coins/images/31700/large/usdy_%281%29.png?1696530524",
                   "sparkline": [
                         1.15605,
@@ -1568,7 +1586,7 @@
                   "price_usd": 1.11,
                   "change_24h_pct": -0.1,
                   "volume_24h_usd": 0,
-                  "market_cap_usd": 2207638710,
+                  "market_cap_usd": 2207439703,
                   "image": "https://coin-images.coingecko.com/coins/images/102172591/large/Fund_eurSAF0.png?1774104814",
                   "sparkline": [
                         1.107548,
@@ -1639,10 +1657,10 @@
                   "symbol": "QNT",
                   "name": "Quant",
                   "address": "quant-network",
-                  "price_usd": 118.46,
-                  "change_24h_pct": 0.8,
-                  "volume_24h_usd": 36750447,
-                  "market_cap_usd": 1724086226,
+                  "price_usd": 118.44,
+                  "change_24h_pct": 0.5,
+                  "volume_24h_usd": 35042704,
+                  "market_cap_usd": 1724077966,
                   "image": "https://coin-images.coingecko.com/coins/images/3370/large/5ZOu7brX_400x400.jpg?1696504070",
                   "sparkline": [
                         117.737376,
@@ -1676,10 +1694,10 @@
                   "symbol": "PAXG",
                   "name": "PAX Gold",
                   "address": "pax-gold",
-                  "price_usd": 3732.49,
-                  "change_24h_pct": -0.5,
-                  "volume_24h_usd": 109571517,
-                  "market_cap_usd": 1648593020,
+                  "price_usd": 3728.63,
+                  "change_24h_pct": -0.7,
+                  "volume_24h_usd": 111110144,
+                  "market_cap_usd": 1646706312,
                   "image": "https://coin-images.coingecko.com/coins/images/9519/large/asset-paxg.png?1785284785",
                   "sparkline": [
                         3743.560814,
@@ -1711,27 +1729,27 @@
       ],
       "pools": [
             {
-                  "pair": "RUMORS/SOL",
-                  "token_symbol": "RUMORS",
-                  "token_address": "CzbamjNkX2dMbWexf7AVk8ufS8Dzv2GXvtcgPTZbvVf3",
-                  "pool_address": "3DrqAq1dbf6VHM2ofLDsaxScvcNV4P4mTNgGXNwPJDFm",
+                  "pair": "SATOSHI/SOL",
+                  "token_symbol": "SATOSHI",
+                  "token_address": "8tTaiPpRiNgty5D1Mozzso2QXhYoGcgc8vencVMgeXpZ",
+                  "pool_address": "GueqWwQrsbiBS8UQcN5ahhtafwpHSxQpDBQNQfBd1wbA",
                   "age_hours": 0.0,
                   "pool_age_days": 0,
                   "holders": null,
                   "top10_holders_pct": null,
                   "volume_vs_last_week_pct": null,
-                  "coingecko_score": 25.1,
+                  "coingecko_score": null,
                   "health": {
                         "verdict": "Watch",
                         "sentence": "Some caution signs"
                   },
-                  "liquidity_usd": 24416,
-                  "volume_24h_usd": 16918,
-                  "price_change_24h_pct": 13.5,
-                  "txns_24h": 286,
+                  "liquidity_usd": 12845,
+                  "volume_24h_usd": 3050,
+                  "price_change_24h_pct": 0.0,
+                  "txns_24h": 1,
                   "risk": {
                         "grade": "C",
-                        "score": 65,
+                        "score": 70,
                         "flags": [
                               {
                                     "code": "TOP10_UNKNOWN",
@@ -1739,101 +1757,9 @@
                                     "severity": "low"
                               },
                               {
-                                    "code": "LOW_GT_SCORE",
-                                    "label": "Low GT score",
-                                    "severity": "medium"
-                              }
-                        ],
-                        "reasons": [
-                              "No mint authority - supply is fixed",
-                              "Liquidity $24,416 above $10,000 minimum",
-                              "Top holder concentration could not be verified",
-                              "286 transactions in 24h"
-                        ]
-                  },
-                  "links": {
-                        "dexscreener": "https://dexscreener.com/solana/3DrqAq1dbf6VHM2ofLDsaxScvcNV4P4mTNgGXNwPJDFm",
-                        "explorer": "https://solscan.io/token/CzbamjNkX2dMbWexf7AVk8ufS8Dzv2GXvtcgPTZbvVf3"
-                  }
-            },
-            {
-                  "pair": "2039/SOL",
-                  "token_symbol": "2039",
-                  "token_address": "6dj6HZgzDJuWfBiEAVidtYo5oKsM6nkCrz1vumY7tcU8",
-                  "pool_address": "B4N2FTWbb5jNpsPgDKsCnAU4WvQPC5Np1R5jRUYMqbuG",
-                  "age_hours": 0.1,
-                  "pool_age_days": 0,
-                  "holders": null,
-                  "top10_holders_pct": null,
-                  "volume_vs_last_week_pct": null,
-                  "coingecko_score": 23.1,
-                  "health": {
-                        "verdict": "Watch",
-                        "sentence": "Some caution signs"
-                  },
-                  "liquidity_usd": 27736,
-                  "volume_24h_usd": 10486,
-                  "price_change_24h_pct": 32.1,
-                  "txns_24h": 294,
-                  "risk": {
-                        "grade": "C",
-                        "score": 65,
-                        "flags": [
-                              {
-                                    "code": "TOP10_UNKNOWN",
-                                    "label": "Holder data unavailable",
+                                    "code": "GT_SCORE_UNKNOWN",
+                                    "label": "Token quality score unavailable",
                                     "severity": "low"
-                              },
-                              {
-                                    "code": "LOW_GT_SCORE",
-                                    "label": "Low GT score",
-                                    "severity": "medium"
-                              }
-                        ],
-                        "reasons": [
-                              "No mint authority - supply is fixed",
-                              "Liquidity $27,736 above $10,000 minimum",
-                              "Top holder concentration could not be verified",
-                              "294 transactions in 24h"
-                        ]
-                  },
-                  "links": {
-                        "dexscreener": "https://dexscreener.com/solana/B4N2FTWbb5jNpsPgDKsCnAU4WvQPC5Np1R5jRUYMqbuG",
-                        "explorer": "https://solscan.io/token/6dj6HZgzDJuWfBiEAVidtYo5oKsM6nkCrz1vumY7tcU8"
-                  }
-            },
-            {
-                  "pair": "ACR/USDC",
-                  "token_symbol": "ACR",
-                  "token_address": "5hoicGYihxLcYJx9ivVw8S2SDhTUwj62tNMZe3zjQACR",
-                  "pool_address": "6YNDg6N3BHqfesVCKSZAZ2tQoFESnxuA2damqkQdXxeD",
-                  "age_hours": 0.1,
-                  "pool_age_days": 0,
-                  "holders": null,
-                  "top10_holders_pct": null,
-                  "volume_vs_last_week_pct": null,
-                  "coingecko_score": 17.7,
-                  "health": {
-                        "verdict": "Watch",
-                        "sentence": "Some caution signs"
-                  },
-                  "liquidity_usd": 65526188,
-                  "volume_24h_usd": 77962,
-                  "price_change_24h_pct": 0.4,
-                  "txns_24h": 4,
-                  "risk": {
-                        "grade": "C",
-                        "score": 55,
-                        "flags": [
-                              {
-                                    "code": "TOP10_UNKNOWN",
-                                    "label": "Holder data unavailable",
-                                    "severity": "low"
-                              },
-                              {
-                                    "code": "LOW_GT_SCORE",
-                                    "label": "Low GT score",
-                                    "severity": "medium"
                               },
                               {
                                     "code": "LOW_ACTIVITY",
@@ -1843,35 +1769,224 @@
                         ],
                         "reasons": [
                               "No mint authority - supply is fixed",
-                              "Liquidity $65,526,188 above $10,000 minimum",
+                              "Liquidity $12,845 above $10,000 minimum",
                               "Top holder concentration could not be verified",
-                              "Only 4 transactions in 24h"
+                              "Only 1 transactions in 24h"
                         ]
                   },
                   "links": {
-                        "dexscreener": "https://dexscreener.com/solana/6YNDg6N3BHqfesVCKSZAZ2tQoFESnxuA2damqkQdXxeD",
-                        "explorer": "https://solscan.io/token/5hoicGYihxLcYJx9ivVw8S2SDhTUwj62tNMZe3zjQACR"
+                        "dexscreener": "https://dexscreener.com/solana/GueqWwQrsbiBS8UQcN5ahhtafwpHSxQpDBQNQfBd1wbA",
+                        "explorer": "https://solscan.io/token/8tTaiPpRiNgty5D1Mozzso2QXhYoGcgc8vencVMgeXpZ"
                   }
             },
             {
-                  "pair": "Hound/SOL",
-                  "token_symbol": "Hound",
-                  "token_address": "56JtQZe2StVRisETRxFR2fdu4BeSDVJfDvzwWKDMmoon",
-                  "pool_address": "EeLSk4z96PJKNgsgTkfQCRhJeu5VxJBgNgcjxDwCeAer",
-                  "age_hours": 0.1,
+                  "pair": "CLAWDE/SOL",
+                  "token_symbol": "CLAWDE",
+                  "token_address": "129Utd9SemciRtwh8Kz6K6hZE4XkBvy9H1Ya1WWRJW2S",
+                  "pool_address": "88dxdtu3bhNZaVyCyXSsHwNfDB9ze8s3q9rcWsQwEWym",
+                  "age_hours": 0.0,
                   "pool_age_days": 0,
                   "holders": null,
                   "top10_holders_pct": null,
                   "volume_vs_last_week_pct": null,
-                  "coingecko_score": 38.1,
+                  "coingecko_score": null,
+                  "health": {
+                        "verdict": "Healthy",
+                        "sentence": "No red flags spotted in the basics"
+                  },
+                  "liquidity_usd": 65548,
+                  "volume_24h_usd": 34237,
+                  "price_change_24h_pct": 1.1,
+                  "txns_24h": 114,
+                  "risk": {
+                        "grade": "B",
+                        "score": 80,
+                        "flags": [
+                              {
+                                    "code": "TOP10_UNKNOWN",
+                                    "label": "Holder data unavailable",
+                                    "severity": "low"
+                              },
+                              {
+                                    "code": "GT_SCORE_UNKNOWN",
+                                    "label": "Token quality score unavailable",
+                                    "severity": "low"
+                              }
+                        ],
+                        "reasons": [
+                              "No mint authority - supply is fixed",
+                              "Liquidity $65,548 above $10,000 minimum",
+                              "Top holder concentration could not be verified",
+                              "114 transactions in 24h"
+                        ]
+                  },
+                  "links": {
+                        "dexscreener": "https://dexscreener.com/solana/88dxdtu3bhNZaVyCyXSsHwNfDB9ze8s3q9rcWsQwEWym",
+                        "explorer": "https://solscan.io/token/129Utd9SemciRtwh8Kz6K6hZE4XkBvy9H1Ya1WWRJW2S"
+                  }
+            },
+            {
+                  "pair": "SPACEDOG/SOL",
+                  "token_symbol": "SPACEDOG",
+                  "token_address": "Bp9gS3rH6dbdDdGS8yomhDbynY8HTdsNjXczkGjwZmKo",
+                  "pool_address": "4QENUyALC2qayAi8NJEGUATZzgzMsGUvweiToPyTWi6M",
+                  "age_hours": 0.0,
+                  "pool_age_days": 0,
+                  "holders": null,
+                  "top10_holders_pct": null,
+                  "volume_vs_last_week_pct": null,
+                  "coingecko_score": null,
+                  "health": {
+                        "verdict": "Healthy",
+                        "sentence": "No red flags spotted in the basics"
+                  },
+                  "liquidity_usd": 24344,
+                  "volume_24h_usd": 2615,
+                  "price_change_24h_pct": 17.6,
+                  "txns_24h": 143,
+                  "risk": {
+                        "grade": "B",
+                        "score": 80,
+                        "flags": [
+                              {
+                                    "code": "TOP10_UNKNOWN",
+                                    "label": "Holder data unavailable",
+                                    "severity": "low"
+                              },
+                              {
+                                    "code": "GT_SCORE_UNKNOWN",
+                                    "label": "Token quality score unavailable",
+                                    "severity": "low"
+                              }
+                        ],
+                        "reasons": [
+                              "No mint authority - supply is fixed",
+                              "Liquidity $24,344 above $10,000 minimum",
+                              "Top holder concentration could not be verified",
+                              "143 transactions in 24h"
+                        ]
+                  },
+                  "links": {
+                        "dexscreener": "https://dexscreener.com/solana/4QENUyALC2qayAi8NJEGUATZzgzMsGUvweiToPyTWi6M",
+                        "explorer": "https://solscan.io/token/Bp9gS3rH6dbdDdGS8yomhDbynY8HTdsNjXczkGjwZmKo"
+                  }
+            },
+            {
+                  "pair": "AU79coin/USDC",
+                  "token_symbol": "AU79coin",
+                  "token_address": "D1vyMNyeBuSbLG4Uqwd27LmLqZcMyHmr5G61VP4xAU79",
+                  "pool_address": "BYHRb1FwzV3npmCVsa46n6zoxMhGBtxK1VLrGvDrwnNz",
+                  "age_hours": 0.0,
+                  "pool_age_days": 0,
+                  "holders": null,
+                  "top10_holders_pct": null,
+                  "volume_vs_last_week_pct": null,
+                  "coingecko_score": null,
                   "health": {
                         "verdict": "Watch",
                         "sentence": "Some caution signs"
                   },
-                  "liquidity_usd": 86338,
-                  "volume_24h_usd": 15035,
-                  "price_change_24h_pct": 35.9,
-                  "txns_24h": 195,
+                  "liquidity_usd": 21339852,
+                  "volume_24h_usd": 1452062,
+                  "price_change_24h_pct": 0.1,
+                  "txns_24h": 14,
+                  "risk": {
+                        "grade": "C",
+                        "score": 70,
+                        "flags": [
+                              {
+                                    "code": "TOP10_UNKNOWN",
+                                    "label": "Holder data unavailable",
+                                    "severity": "low"
+                              },
+                              {
+                                    "code": "GT_SCORE_UNKNOWN",
+                                    "label": "Token quality score unavailable",
+                                    "severity": "low"
+                              },
+                              {
+                                    "code": "LOW_ACTIVITY",
+                                    "label": "Very few trades",
+                                    "severity": "low"
+                              }
+                        ],
+                        "reasons": [
+                              "No mint authority - supply is fixed",
+                              "Liquidity $21,339,852 above $10,000 minimum",
+                              "Top holder concentration could not be verified",
+                              "Only 14 transactions in 24h"
+                        ]
+                  },
+                  "links": {
+                        "dexscreener": "https://dexscreener.com/solana/BYHRb1FwzV3npmCVsa46n6zoxMhGBtxK1VLrGvDrwnNz",
+                        "explorer": "https://solscan.io/token/D1vyMNyeBuSbLG4Uqwd27LmLqZcMyHmr5G61VP4xAU79"
+                  }
+            },
+            {
+                  "pair": "XMAS/SOL",
+                  "token_symbol": "XMAS",
+                  "token_address": "2D1c37j6c5rqmWzwH6c31esKrn4DPxphBkotuLrAhcey",
+                  "pool_address": "AwxXXadnRm6WDVtm3sqBq6biKXWrb7TZTV8GvJtCgpSw",
+                  "age_hours": 0.0,
+                  "pool_age_days": 0,
+                  "holders": null,
+                  "top10_holders_pct": null,
+                  "volume_vs_last_week_pct": null,
+                  "coingecko_score": null,
+                  "health": {
+                        "verdict": "Healthy",
+                        "sentence": "No red flags spotted in the basics"
+                  },
+                  "liquidity_usd": 25167,
+                  "volume_24h_usd": 3914,
+                  "price_change_24h_pct": 7.4,
+                  "txns_24h": 184,
+                  "risk": {
+                        "grade": "B",
+                        "score": 80,
+                        "flags": [
+                              {
+                                    "code": "TOP10_UNKNOWN",
+                                    "label": "Holder data unavailable",
+                                    "severity": "low"
+                              },
+                              {
+                                    "code": "GT_SCORE_UNKNOWN",
+                                    "label": "Token quality score unavailable",
+                                    "severity": "low"
+                              }
+                        ],
+                        "reasons": [
+                              "No mint authority - supply is fixed",
+                              "Liquidity $25,167 above $10,000 minimum",
+                              "Top holder concentration could not be verified",
+                              "184 transactions in 24h"
+                        ]
+                  },
+                  "links": {
+                        "dexscreener": "https://dexscreener.com/solana/AwxXXadnRm6WDVtm3sqBq6biKXWrb7TZTV8GvJtCgpSw",
+                        "explorer": "https://solscan.io/token/2D1c37j6c5rqmWzwH6c31esKrn4DPxphBkotuLrAhcey"
+                  }
+            },
+            {
+                  "pair": "MAXI/SOL",
+                  "token_symbol": "MAXI",
+                  "token_address": "6vVszh89oqapZv9ztTPS1oADnLND1apVA99zuWFxw31Y",
+                  "pool_address": "7sX3GVdFDW8xT9EzvMUJHmSc7XPHxg9MurKc7mge3mS3",
+                  "age_hours": 0.0,
+                  "pool_age_days": 0,
+                  "holders": null,
+                  "top10_holders_pct": null,
+                  "volume_vs_last_week_pct": null,
+                  "coingecko_score": 18.7,
+                  "health": {
+                        "verdict": "Watch",
+                        "sentence": "Some caution signs"
+                  },
+                  "liquidity_usd": 14838,
+                  "volume_24h_usd": 13727,
+                  "price_change_24h_pct": -100.0,
+                  "txns_24h": 128,
                   "risk": {
                         "grade": "C",
                         "score": 65,
@@ -1889,14 +2004,106 @@
                         ],
                         "reasons": [
                               "No mint authority - supply is fixed",
-                              "Liquidity $86,338 above $10,000 minimum",
+                              "Liquidity $14,838 above $10,000 minimum",
                               "Top holder concentration could not be verified",
-                              "195 transactions in 24h"
+                              "128 transactions in 24h"
                         ]
                   },
                   "links": {
-                        "dexscreener": "https://dexscreener.com/solana/EeLSk4z96PJKNgsgTkfQCRhJeu5VxJBgNgcjxDwCeAer",
-                        "explorer": "https://solscan.io/token/56JtQZe2StVRisETRxFR2fdu4BeSDVJfDvzwWKDMmoon"
+                        "dexscreener": "https://dexscreener.com/solana/7sX3GVdFDW8xT9EzvMUJHmSc7XPHxg9MurKc7mge3mS3",
+                        "explorer": "https://solscan.io/token/6vVszh89oqapZv9ztTPS1oADnLND1apVA99zuWFxw31Y"
+                  }
+            },
+            {
+                  "pair": "MAXI/SOL",
+                  "token_symbol": "MAXI",
+                  "token_address": "9MBkZs8TxwRiMwwvCD4ZrhuLJ3gMmPzqf9egeknDXdEK",
+                  "pool_address": "8HvbQbe4hgFSJLfVh48HamLMJ64nwmPBpPrYtHFebV5d",
+                  "age_hours": 0.0,
+                  "pool_age_days": 0,
+                  "holders": null,
+                  "top10_holders_pct": null,
+                  "volume_vs_last_week_pct": null,
+                  "coingecko_score": 22.0,
+                  "health": {
+                        "verdict": "Watch",
+                        "sentence": "Some caution signs"
+                  },
+                  "liquidity_usd": 16927,
+                  "volume_24h_usd": 39923,
+                  "price_change_24h_pct": 17.6,
+                  "txns_24h": 285,
+                  "risk": {
+                        "grade": "C",
+                        "score": 65,
+                        "flags": [
+                              {
+                                    "code": "TOP10_UNKNOWN",
+                                    "label": "Holder data unavailable",
+                                    "severity": "low"
+                              },
+                              {
+                                    "code": "LOW_GT_SCORE",
+                                    "label": "Low GT score",
+                                    "severity": "medium"
+                              }
+                        ],
+                        "reasons": [
+                              "No mint authority - supply is fixed",
+                              "Liquidity $16,927 above $10,000 minimum",
+                              "Top holder concentration could not be verified",
+                              "285 transactions in 24h"
+                        ]
+                  },
+                  "links": {
+                        "dexscreener": "https://dexscreener.com/solana/8HvbQbe4hgFSJLfVh48HamLMJ64nwmPBpPrYtHFebV5d",
+                        "explorer": "https://solscan.io/token/9MBkZs8TxwRiMwwvCD4ZrhuLJ3gMmPzqf9egeknDXdEK"
+                  }
+            },
+            {
+                  "pair": "SATOSHI/SOL",
+                  "token_symbol": "SATOSHI",
+                  "token_address": "8crzreHkZdw8nBE6Lvdv54MLRxd9TbVC9J9nXTFPhGot",
+                  "pool_address": "59oHmwKTXaMLZPpfufWZZ82v9ZszSGTh9yXFVqLuWB7t",
+                  "age_hours": 0.0,
+                  "pool_age_days": 0,
+                  "holders": null,
+                  "top10_holders_pct": null,
+                  "volume_vs_last_week_pct": null,
+                  "coingecko_score": 20.8,
+                  "health": {
+                        "verdict": "Watch",
+                        "sentence": "Some caution signs"
+                  },
+                  "liquidity_usd": 19247,
+                  "volume_24h_usd": 38841,
+                  "price_change_24h_pct": 31.6,
+                  "txns_24h": 1154,
+                  "risk": {
+                        "grade": "C",
+                        "score": 65,
+                        "flags": [
+                              {
+                                    "code": "TOP10_UNKNOWN",
+                                    "label": "Holder data unavailable",
+                                    "severity": "low"
+                              },
+                              {
+                                    "code": "LOW_GT_SCORE",
+                                    "label": "Low GT score",
+                                    "severity": "medium"
+                              }
+                        ],
+                        "reasons": [
+                              "No mint authority - supply is fixed",
+                              "Liquidity $19,247 above $10,000 minimum",
+                              "Top holder concentration could not be verified",
+                              "1,154 transactions in 24h"
+                        ]
+                  },
+                  "links": {
+                        "dexscreener": "https://dexscreener.com/solana/59oHmwKTXaMLZPpfufWZZ82v9ZszSGTh9yXFVqLuWB7t",
+                        "explorer": "https://solscan.io/token/8crzreHkZdw8nBE6Lvdv54MLRxd9TbVC9J9nXTFPhGot"
                   }
             }
       ],
@@ -1907,11 +2114,11 @@
                   "token_address": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
                   "pool_address": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
                   "image": "https://coin-images.coingecko.com/coins/images/102179377/large/claudia.png?1795766808",
-                  "liquidity_usd": 547926,
-                  "volume_24h_usd": 1509994,
+                  "liquidity_usd": 544959,
+                  "volume_24h_usd": 1505112,
                   "vol_liq_ratio": 2.76,
-                  "txns_24h": 13822,
-                  "price_change_24h_pct": 19.0,
+                  "txns_24h": 13784,
+                  "price_change_24h_pct": 17.1,
                   "coingecko_score": 93.2,
                   "top10_holders_pct": 20.4,
                   "passes_filter": true,
@@ -1921,9 +2128,9 @@
                         "flags": [],
                         "reasons": [
                               "No mint authority - supply is fixed",
-                              "Liquidity $547,926 above $10,000 minimum",
+                              "Liquidity $544,959 above $10,000 minimum",
                               "Top 10 holders own 20% (below 30% limit)",
-                              "13,822 transactions in 24h"
+                              "13,784 transactions in 24h"
                         ]
                   },
                   "links": {
@@ -1937,11 +2144,11 @@
                   "token_address": "h649hRTwuLGWh68BzEq8EZqburVdLoiX8ckRcV3pump",
                   "pool_address": "J7SLUMCEDcFBZiXsJs2LzxNMhsW7Na4ywKEVLqyVhqvi",
                   "image": "https://coin-images.coingecko.com/coins/images/102180578/large/vlrrs8flmf7sib5j48iq650xr3yw.?1796736195",
-                  "liquidity_usd": 41554,
-                  "volume_24h_usd": 1796988,
-                  "vol_liq_ratio": 43.25,
-                  "txns_24h": 33175,
-                  "price_change_24h_pct": 97.0,
+                  "liquidity_usd": 40751,
+                  "volume_24h_usd": 1804795,
+                  "vol_liq_ratio": 44.29,
+                  "txns_24h": 33271,
+                  "price_change_24h_pct": 83.8,
                   "coingecko_score": 74.5,
                   "top10_holders_pct": 29.1,
                   "passes_filter": true,
@@ -1951,9 +2158,9 @@
                         "flags": [],
                         "reasons": [
                               "No mint authority - supply is fixed",
-                              "Liquidity $41,554 above $10,000 minimum",
+                              "Liquidity $40,751 above $10,000 minimum",
                               "Top 10 holders own 29% (below 30% limit)",
-                              "33,175 transactions in 24h"
+                              "33,271 transactions in 24h"
                         ]
                   },
                   "links": {
@@ -1962,18 +2169,18 @@
                   }
             },
             {
-                  "pair": "mihao / SOL",
-                  "symbol": "mihao",
-                  "token_address": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
-                  "pool_address": "Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
-                  "image": "https://coin-images.coingecko.com/coins/images/102180225/large/g1i6vgqt2s0oe4tclnb3j8zbg8jz.?1794394690",
-                  "liquidity_usd": 211368,
-                  "volume_24h_usd": 315821,
-                  "vol_liq_ratio": 1.49,
-                  "txns_24h": 5556,
-                  "price_change_24h_pct": -6.1,
-                  "coingecko_score": 86.0,
-                  "top10_holders_pct": 25.4,
+                  "pair": "CATE / SOL",
+                  "symbol": "CATE",
+                  "token_address": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+                  "pool_address": "HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3",
+                  "image": "https://assets.geckoterminal.com/a0g5k3pvfiamtkx7olvnchrdsa4e",
+                  "liquidity_usd": 1264379,
+                  "volume_24h_usd": 439913,
+                  "vol_liq_ratio": 0.35,
+                  "txns_24h": 4647,
+                  "price_change_24h_pct": 5.8,
+                  "coingecko_score": 94.3,
+                  "top10_holders_pct": 17.0,
                   "passes_filter": true,
                   "risk": {
                         "grade": "A",
@@ -1981,14 +2188,14 @@
                         "flags": [],
                         "reasons": [
                               "No mint authority - supply is fixed",
-                              "Liquidity $211,368 above $10,000 minimum",
-                              "Top 10 holders own 25% (below 30% limit)",
-                              "5,556 transactions in 24h"
+                              "Liquidity $1,264,379 above $10,000 minimum",
+                              "Top 10 holders own 17% (below 30% limit)",
+                              "4,647 transactions in 24h"
                         ]
                   },
                   "links": {
-                        "dexscreener": "https://dexscreener.com/solana/Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
-                        "explorer": "https://solscan.io/token/4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump"
+                        "dexscreener": "https://dexscreener.com/solana/HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3",
+                        "explorer": "https://solscan.io/token/Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump"
                   }
             }
       ],
@@ -2013,7 +2220,7 @@
       ],
       "brief": {
             "date": "2026-12-09",
-            "text": "Scanned 200 new Solana pools. 4 passed.\nSafest: RUMORS/SOL (C, liq $24.4k).\nBiggest mover: ATC +39.1%."
+            "text": "Scanned 80 new Solana pools. 8 passed.\nSafest: CLAWDE/SOL (B, liq $65.5k).\nBiggest mover: ATC +39.1%."
       }
 };
   </script>
@@ -2041,1660 +2248,22 @@
 
   <!-- Main App Shell (populated by JS from window.SCOUT_DATA) -->
   <div id="app" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
-          <!-- 1. HEADER -->
-          <header class="glass-card rounded-3xl p-4 sm:p-6 mb-6">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-              <!-- Brand -->
-              <div class="flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-600 to-teal-500 p-[2px] shrink-0 shadow-md shadow-purple-500/20">
-                  <div class="w-full h-full rounded-[14px] bg-white flex items-center justify-center">
-                    <svg class="w-6 h-6" viewBox="0 0 48 48" fill="none">
-                      <defs><linearGradient id="solgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs>
-                      <circle cx="21" cy="21" r="12.5" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
-                      <g fill="url(#solgrad)">
-                        <path d="M12.2 15h14.4l-2.6 3.2h-14.4z"/>
-                        <path d="M13.5 19.4h14.4l-2.6 3.2h-14.4z"/>
-                        <path d="M14.8 23.8h14.4l-2.6 3.2h-14.4z"/>
-                      </g>
-                      <line x1="30.5" y1="30.5" x2="39.5" y2="39.5" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
-                    </svg>
-                  </div>
-                </div>
-                <div>
-                  <div class="flex items-center gap-2.5 flex-wrap">
-                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight solana-gradient-text">Long Tail Scout</h1>
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border bg-emerald-100 text-emerald-800 border-emerald-300">
-                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                      <span class="num">OK</span>
-                    </span>
-                  </div>
-                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Solana New Pool Safety &amp; Momentum Monitor</p>
-                </div>
-              </div>
-
-              <!-- Stats + Connect Wallet -->
-              <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-                <div class="grid grid-cols-2 gap-2.5 sm:flex sm:items-center sm:gap-3">
-                  <div class="rounded-2xl bg-purple-50/70 border border-purple-200/70 px-3.5 py-2">
-                    <div class="text-[11px] uppercase tracking-wider text-slate-500 font-medium">Last Run</div>
-                    <div class="num text-xs sm:text-sm font-semibold text-slate-800 mt-0.5">2026-12-09 00:40 UTC</div>
-                  </div>
-                  <div class="rounded-2xl bg-purple-50/70 border border-purple-200/70 px-3.5 py-2">
-                    <div class="text-[11px] uppercase tracking-wider text-slate-500 font-medium">Scanned → Passed</div>
-                    <div class="num text-xs sm:text-sm font-bold text-slate-900 mt-0.5">
-                      <span>1,284</span>
-                      <span class="text-slate-400 mx-1">→</span>
-                      <span class="text-emerald-600">9</span>
-                    </div>
-                  </div>
-                </div>
-
-                <button id="connect-wallet-btn" type="button" class="solana-gradient-btn min-h-[44px] px-4 py-2.5 rounded-2xl text-sm font-semibold text-white inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer shadow-sm">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7V4a1 1 0 00-1-1H5a2 2 0 000 4h15a1 1 0 011 1v4h-3a2 2 0 000 4h3a1 1 0 001-1v-2a1 1 0 00-1-1"></path>
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5v14a2 2 0 002 2h15a1 1 0 001-1v-4"></path>
-                  </svg>
-                  <span id="wallet-btn-label">Connect Wallet</span>
-                </button>
-              </div>
-            </div>
-          </header>
-
-          <!-- NEW SECTIONS RIGHT UNDER HEADER: TOP 5 GAINERS & TOP 5 LOSERS (24h) -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
-            
-          <section class="glass-card rounded-3xl p-4 sm:p-5">
-            <div class="flex items-center justify-between gap-2 mb-3.5">
-              <div>
-                <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-                  <span>Top 5 Gainers (24h)</span>
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-emerald-100 text-emerald-800 border-emerald-200">24h Up</span>
-                </h2>
-                <p class="text-xs text-slate-500 mt-0.5">Biggest 24-hour price climbers on Solana</p>
-              </div>
-            </div>
-
-            <div class="space-y-2.5">
-              
-                  <div class="rounded-2xl bg-slate-50/85 hover:bg-purple-50/60 border border-slate-200/80 p-3 transition-colors">
-                    <div class="flex items-center justify-between gap-3">
-                      <!-- Rank + Symbol & Name -->
-                      <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="num w-7 h-7 rounded-xl bg-white border border-purple-200 text-xs font-bold text-purple-700 inline-flex items-center justify-center shrink-0 shadow-sm">
-                          #1
-                        </span>
-                        <div class="min-w-0">
-                          <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="font-bold text-sm text-slate-900">SOLARIS</span>
-                            <span class="text-xs text-slate-500 truncate">Solaris</span>
-                          </div>
-                          <div class="num text-[11px] text-slate-500 mt-0.5">
-                            Price <span class="font-semibold text-slate-800">$0.0421</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Sparkline + Big 24h % -->
-                      <div class="flex items-center gap-2.5 shrink-0">
-                        <div class="hidden sm:block">
-                          
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,25.0 17.0,21.3 31.0,15.8 45.0,17.7 59.0,8.5 73.0,3.0 73,25" fill="rgba(16, 185, 129, 0.14)"></polygon>
-            <polyline fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,25.0 17.0,21.3 31.0,15.8 45.0,17.7 59.0,8.5 73.0,3.0"></polyline>
+    <div class="glass-card rounded-3xl p-6 text-center mt-10">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600 to-teal-500 p-[2px] mb-3 shadow-md shadow-purple-500/20">
+        <div class="w-full h-full rounded-[14px] bg-white flex items-center justify-center">
+          <svg class="w-6 h-6 animate-pulse" viewBox="0 0 24 24" fill="none">
+            <defs><linearGradient id="solgrad-load" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs>
+            <circle cx="11" cy="11" r="7" stroke="#9333ea" stroke-width="2"/>
+            <path d="M16.5 16.5L21 21" stroke="#9333ea" stroke-width="2" stroke-linecap="round"/>
+            <path d="M8 9.2h6M8 11h6M8 12.8h6" stroke="url(#solgrad-load)" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
-        
-                        </div>
-                        <div class="px-2.5 py-1 rounded-xl border bg-emerald-50 border-emerald-200 text-right">
-                          <span class="num text-sm sm:text-base font-bold text-emerald-600 inline-flex items-center gap-1">
-                            <span class="text-[10px]">▲</span>
-                            <span>+38.6%</span>
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Sub-row: 24h Vol & Market Cap + Mobile sparkline -->
-                    <div class="mt-2 pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2 text-[11px] text-slate-600">
-                      <div class="flex items-center gap-3 flex-wrap">
-                        <span>Vol: <span class="num font-semibold text-slate-800">$86.4K</span></span>
-                        <span class="inline-flex items-center">MCap: <span class="num font-semibold text-slate-800 ml-1">$1.25M</span> 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Market Cap is the total value of all coins in circulation (Price × Supply).
-            </span>
-          </span>
-        </span>
-                      </div>
-                      <div class="sm:hidden">
-                        
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,25.0 17.0,21.3 31.0,15.8 45.0,17.7 59.0,8.5 73.0,3.0 73,25" fill="rgba(16, 185, 129, 0.14)"></polygon>
-            <polyline fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,25.0 17.0,21.3 31.0,15.8 45.0,17.7 59.0,8.5 73.0,3.0"></polyline>
-          </svg>
-        
-                      </div>
-                    </div>
-                  </div>
-                
-                  <div class="rounded-2xl bg-slate-50/85 hover:bg-purple-50/60 border border-slate-200/80 p-3 transition-colors">
-                    <div class="flex items-center justify-between gap-3">
-                      <!-- Rank + Symbol & Name -->
-                      <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="num w-7 h-7 rounded-xl bg-white border border-purple-200 text-xs font-bold text-purple-700 inline-flex items-center justify-center shrink-0 shadow-sm">
-                          #2
-                        </span>
-                        <div class="min-w-0">
-                          <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="font-bold text-sm text-slate-900">JUP</span>
-                            <span class="text-xs text-slate-500 truncate">Jupiter</span>
-                          </div>
-                          <div class="num text-[11px] text-slate-500 mt-0.5">
-                            Price <span class="font-semibold text-slate-800">$1.18</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Sparkline + Big 24h % -->
-                      <div class="flex items-center gap-2.5 shrink-0">
-                        <div class="hidden sm:block">
-                          
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,25.0 17.0,22.1 31.0,18.3 45.0,19.3 59.0,9.7 73.0,3.0 73,25" fill="rgba(16, 185, 129, 0.14)"></polygon>
-            <polyline fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,25.0 17.0,22.1 31.0,18.3 45.0,19.3 59.0,9.7 73.0,3.0"></polyline>
-          </svg>
-        
-                        </div>
-                        <div class="px-2.5 py-1 rounded-xl border bg-emerald-50 border-emerald-200 text-right">
-                          <span class="num text-sm sm:text-base font-bold text-emerald-600 inline-flex items-center gap-1">
-                            <span class="text-[10px]">▲</span>
-                            <span>+24.4%</span>
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Sub-row: 24h Vol & Market Cap + Mobile sparkline -->
-                    <div class="mt-2 pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2 text-[11px] text-slate-600">
-                      <div class="flex items-center gap-3 flex-wrap">
-                        <span>Vol: <span class="num font-semibold text-slate-800">$48.20M</span></span>
-                        <span class="inline-flex items-center">MCap: <span class="num font-semibold text-slate-800 ml-1">$1.59B</span> 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Market Cap is the total value of all coins in circulation (Price × Supply).
-            </span>
-          </span>
-        </span>
-                      </div>
-                      <div class="sm:hidden">
-                        
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,25.0 17.0,22.1 31.0,18.3 45.0,19.3 59.0,9.7 73.0,3.0 73,25" fill="rgba(16, 185, 129, 0.14)"></polygon>
-            <polyline fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,25.0 17.0,22.1 31.0,18.3 45.0,19.3 59.0,9.7 73.0,3.0"></polyline>
-          </svg>
-        
-                      </div>
-                    </div>
-                  </div>
-                
-                  <div class="rounded-2xl bg-slate-50/85 hover:bg-purple-50/60 border border-slate-200/80 p-3 transition-colors">
-                    <div class="flex items-center justify-between gap-3">
-                      <!-- Rank + Symbol & Name -->
-                      <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="num w-7 h-7 rounded-xl bg-white border border-purple-200 text-xs font-bold text-purple-700 inline-flex items-center justify-center shrink-0 shadow-sm">
-                          #3
-                        </span>
-                        <div class="min-w-0">
-                          <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="font-bold text-sm text-slate-900">MOONCAT</span>
-                            <span class="text-xs text-slate-500 truncate">MoonCat</span>
-                          </div>
-                          <div class="num text-[11px] text-slate-500 mt-0.5">
-                            Price <span class="font-semibold text-slate-800">$0.0084</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Sparkline + Big 24h % -->
-                      <div class="flex items-center gap-2.5 shrink-0">
-                        <div class="hidden sm:block">
-                          
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,23.3 17.0,19.9 31.0,25.0 45.0,13.2 59.0,8.1 73.0,3.0 73,25" fill="rgba(16, 185, 129, 0.14)"></polygon>
-            <polyline fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,23.3 17.0,19.9 31.0,25.0 45.0,13.2 59.0,8.1 73.0,3.0"></polyline>
-          </svg>
-        
-                        </div>
-                        <div class="px-2.5 py-1 rounded-xl border bg-emerald-50 border-emerald-200 text-right">
-                          <span class="num text-sm sm:text-base font-bold text-emerald-600 inline-flex items-center gap-1">
-                            <span class="text-[10px]">▲</span>
-                            <span>+14.2%</span>
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Sub-row: 24h Vol & Market Cap + Mobile sparkline -->
-                    <div class="mt-2 pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2 text-[11px] text-slate-600">
-                      <div class="flex items-center gap-3 flex-wrap">
-                        <span>Vol: <span class="num font-semibold text-slate-800">$9.2K</span></span>
-                        <span class="inline-flex items-center">MCap: <span class="num font-semibold text-slate-800 ml-1">$420.0K</span> 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Market Cap is the total value of all coins in circulation (Price × Supply).
-            </span>
-          </span>
-        </span>
-                      </div>
-                      <div class="sm:hidden">
-                        
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,23.3 17.0,19.9 31.0,25.0 45.0,13.2 59.0,8.1 73.0,3.0 73,25" fill="rgba(16, 185, 129, 0.14)"></polygon>
-            <polyline fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,23.3 17.0,19.9 31.0,25.0 45.0,13.2 59.0,8.1 73.0,3.0"></polyline>
-          </svg>
-        
-                      </div>
-                    </div>
-                  </div>
-                
-                  <div class="rounded-2xl bg-slate-50/85 hover:bg-purple-50/60 border border-slate-200/80 p-3 transition-colors">
-                    <div class="flex items-center justify-between gap-3">
-                      <!-- Rank + Symbol & Name -->
-                      <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="num w-7 h-7 rounded-xl bg-white border border-purple-200 text-xs font-bold text-purple-700 inline-flex items-center justify-center shrink-0 shadow-sm">
-                          #4
-                        </span>
-                        <div class="min-w-0">
-                          <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="font-bold text-sm text-slate-900">RAY</span>
-                            <span class="text-xs text-slate-500 truncate">Raydium</span>
-                          </div>
-                          <div class="num text-[11px] text-slate-500 mt-0.5">
-                            Price <span class="font-semibold text-slate-800">$4.62</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Sparkline + Big 24h % -->
-                      <div class="flex items-center gap-2.5 shrink-0">
-                        <div class="hidden sm:block">
-                          
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,25.0 17.0,21.6 31.0,18.7 45.0,16.5 59.0,8.9 73.0,3.0 73,25" fill="rgba(16, 185, 129, 0.14)"></polygon>
-            <polyline fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,25.0 17.0,21.6 31.0,18.7 45.0,16.5 59.0,8.9 73.0,3.0"></polyline>
-          </svg>
-        
-                        </div>
-                        <div class="px-2.5 py-1 rounded-xl border bg-emerald-50 border-emerald-200 text-right">
-                          <span class="num text-sm sm:text-base font-bold text-emerald-600 inline-flex items-center gap-1">
-                            <span class="text-[10px]">▲</span>
-                            <span>+11.9%</span>
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Sub-row: 24h Vol & Market Cap + Mobile sparkline -->
-                    <div class="mt-2 pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2 text-[11px] text-slate-600">
-                      <div class="flex items-center gap-3 flex-wrap">
-                        <span>Vol: <span class="num font-semibold text-slate-800">$19.40M</span></span>
-                        <span class="inline-flex items-center">MCap: <span class="num font-semibold text-slate-800 ml-1">$1.21B</span> 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Market Cap is the total value of all coins in circulation (Price × Supply).
-            </span>
-          </span>
-        </span>
-                      </div>
-                      <div class="sm:hidden">
-                        
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,25.0 17.0,21.6 31.0,18.7 45.0,16.5 59.0,8.9 73.0,3.0 73,25" fill="rgba(16, 185, 129, 0.14)"></polygon>
-            <polyline fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,25.0 17.0,21.6 31.0,18.7 45.0,16.5 59.0,8.9 73.0,3.0"></polyline>
-          </svg>
-        
-                      </div>
-                    </div>
-                  </div>
-                
-                  <div class="rounded-2xl bg-slate-50/85 hover:bg-purple-50/60 border border-slate-200/80 p-3 transition-colors">
-                    <div class="flex items-center justify-between gap-3">
-                      <!-- Rank + Symbol & Name -->
-                      <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="num w-7 h-7 rounded-xl bg-white border border-purple-200 text-xs font-bold text-purple-700 inline-flex items-center justify-center shrink-0 shadow-sm">
-                          #5
-                        </span>
-                        <div class="min-w-0">
-                          <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="font-bold text-sm text-slate-900">DRIFT</span>
-                            <span class="text-xs text-slate-500 truncate">Drift Protocol</span>
-                          </div>
-                          <div class="num text-[11px] text-slate-500 mt-0.5">
-                            Price <span class="font-semibold text-slate-800">$1.44</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Sparkline + Big 24h % -->
-                      <div class="flex items-center gap-2.5 shrink-0">
-                        <div class="hidden sm:block">
-                          
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,25.0 17.0,21.6 31.0,18.2 45.0,14.8 59.0,9.8 73.0,3.0 73,25" fill="rgba(16, 185, 129, 0.14)"></polygon>
-            <polyline fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,25.0 17.0,21.6 31.0,18.2 45.0,14.8 59.0,9.8 73.0,3.0"></polyline>
-          </svg>
-        
-                        </div>
-                        <div class="px-2.5 py-1 rounded-xl border bg-emerald-50 border-emerald-200 text-right">
-                          <span class="num text-sm sm:text-base font-bold text-emerald-600 inline-flex items-center gap-1">
-                            <span class="text-[10px]">▲</span>
-                            <span>+9.3%</span>
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Sub-row: 24h Vol & Market Cap + Mobile sparkline -->
-                    <div class="mt-2 pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2 text-[11px] text-slate-600">
-                      <div class="flex items-center gap-3 flex-wrap">
-                        <span>Vol: <span class="num font-semibold text-slate-800">$8.15M</span></span>
-                        <span class="inline-flex items-center">MCap: <span class="num font-semibold text-slate-800 ml-1">$360.00M</span> 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Market Cap is the total value of all coins in circulation (Price × Supply).
-            </span>
-          </span>
-        </span>
-                      </div>
-                      <div class="sm:hidden">
-                        
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,25.0 17.0,21.6 31.0,18.2 45.0,14.8 59.0,9.8 73.0,3.0 73,25" fill="rgba(16, 185, 129, 0.14)"></polygon>
-            <polyline fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,25.0 17.0,21.6 31.0,18.2 45.0,14.8 59.0,9.8 73.0,3.0"></polyline>
-          </svg>
-        
-                      </div>
-                    </div>
-                  </div>
-                
-            </div>
-          </section>
-        
-            
-          <section class="glass-card rounded-3xl p-4 sm:p-5">
-            <div class="flex items-center justify-between gap-2 mb-3.5">
-              <div>
-                <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-                  <span>Top 5 Losers (24h)</span>
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-rose-100 text-rose-800 border-rose-200">24h Down</span>
-                </h2>
-                <p class="text-xs text-slate-500 mt-0.5">Biggest 24-hour price pullbacks on Solana</p>
-              </div>
-            </div>
-
-            <div class="space-y-2.5">
-              
-                  <div class="rounded-2xl bg-slate-50/85 hover:bg-purple-50/60 border border-slate-200/80 p-3 transition-colors">
-                    <div class="flex items-center justify-between gap-3">
-                      <!-- Rank + Symbol & Name -->
-                      <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="num w-7 h-7 rounded-xl bg-white border border-purple-200 text-xs font-bold text-purple-700 inline-flex items-center justify-center shrink-0 shadow-sm">
-                          #1
-                        </span>
-                        <div class="min-w-0">
-                          <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="font-bold text-sm text-slate-900">BOME</span>
-                            <span class="text-xs text-slate-500 truncate">Book of Meme</span>
-                          </div>
-                          <div class="num text-[11px] text-slate-500 mt-0.5">
-                            Price <span class="font-semibold text-slate-800">$0.0068</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Sparkline + Big 24h % -->
-                      <div class="flex items-center gap-2.5 shrink-0">
-                        <div class="hidden sm:block">
-                          
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,3.0 17.0,7.7 31.0,12.4 45.0,17.1 59.0,21.9 73.0,25.0 73,25" fill="rgba(239, 68, 68, 0.14)"></polygon>
-            <polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,3.0 17.0,7.7 31.0,12.4 45.0,17.1 59.0,21.9 73.0,25.0"></polyline>
-          </svg>
-        
-                        </div>
-                        <div class="px-2.5 py-1 rounded-xl border bg-rose-50 border-rose-200 text-right">
-                          <span class="num text-sm sm:text-base font-bold text-rose-600 inline-flex items-center gap-1">
-                            <span class="text-[10px]">▼</span>
-                            <span>-16.8%</span>
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Sub-row: 24h Vol & Market Cap + Mobile sparkline -->
-                    <div class="mt-2 pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2 text-[11px] text-slate-600">
-                      <div class="flex items-center gap-3 flex-wrap">
-                        <span>Vol: <span class="num font-semibold text-slate-800">$14.20M</span></span>
-                        <span class="inline-flex items-center">MCap: <span class="num font-semibold text-slate-800 ml-1">$468.00M</span> 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Market Cap is the total value of all coins in circulation (Price × Supply).
-            </span>
-          </span>
-        </span>
-                      </div>
-                      <div class="sm:hidden">
-                        
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,3.0 17.0,7.7 31.0,12.4 45.0,17.1 59.0,21.9 73.0,25.0 73,25" fill="rgba(239, 68, 68, 0.14)"></polygon>
-            <polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,3.0 17.0,7.7 31.0,12.4 45.0,17.1 59.0,21.9 73.0,25.0"></polyline>
-          </svg>
-        
-                      </div>
-                    </div>
-                  </div>
-                
-                  <div class="rounded-2xl bg-slate-50/85 hover:bg-purple-50/60 border border-slate-200/80 p-3 transition-colors">
-                    <div class="flex items-center justify-between gap-3">
-                      <!-- Rank + Symbol & Name -->
-                      <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="num w-7 h-7 rounded-xl bg-white border border-purple-200 text-xs font-bold text-purple-700 inline-flex items-center justify-center shrink-0 shadow-sm">
-                          #2
-                        </span>
-                        <div class="min-w-0">
-                          <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="font-bold text-sm text-slate-900">WIF</span>
-                            <span class="text-xs text-slate-500 truncate">dogwifhat</span>
-                          </div>
-                          <div class="num text-[11px] text-slate-500 mt-0.5">
-                            Price <span class="font-semibold text-slate-800">$2.14</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Sparkline + Big 24h % -->
-                      <div class="flex items-center gap-2.5 shrink-0">
-                        <div class="hidden sm:block">
-                          
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,3.0 17.0,6.1 31.0,11.6 45.0,17.1 59.0,21.9 73.0,25.0 73,25" fill="rgba(239, 68, 68, 0.14)"></polygon>
-            <polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,3.0 17.0,6.1 31.0,11.6 45.0,17.1 59.0,21.9 73.0,25.0"></polyline>
-          </svg>
-        
-                        </div>
-                        <div class="px-2.5 py-1 rounded-xl border bg-rose-50 border-rose-200 text-right">
-                          <span class="num text-sm sm:text-base font-bold text-rose-600 inline-flex items-center gap-1">
-                            <span class="text-[10px]">▼</span>
-                            <span>-11.4%</span>
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Sub-row: 24h Vol & Market Cap + Mobile sparkline -->
-                    <div class="mt-2 pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2 text-[11px] text-slate-600">
-                      <div class="flex items-center gap-3 flex-wrap">
-                        <span>Vol: <span class="num font-semibold text-slate-800">$61.50M</span></span>
-                        <span class="inline-flex items-center">MCap: <span class="num font-semibold text-slate-800 ml-1">$2.13B</span> 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Market Cap is the total value of all coins in circulation (Price × Supply).
-            </span>
-          </span>
-        </span>
-                      </div>
-                      <div class="sm:hidden">
-                        
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,3.0 17.0,6.1 31.0,11.6 45.0,17.1 59.0,21.9 73.0,25.0 73,25" fill="rgba(239, 68, 68, 0.14)"></polygon>
-            <polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,3.0 17.0,6.1 31.0,11.6 45.0,17.1 59.0,21.9 73.0,25.0"></polyline>
-          </svg>
-        
-                      </div>
-                    </div>
-                  </div>
-                
-                  <div class="rounded-2xl bg-slate-50/85 hover:bg-purple-50/60 border border-slate-200/80 p-3 transition-colors">
-                    <div class="flex items-center justify-between gap-3">
-                      <!-- Rank + Symbol & Name -->
-                      <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="num w-7 h-7 rounded-xl bg-white border border-purple-200 text-xs font-bold text-purple-700 inline-flex items-center justify-center shrink-0 shadow-sm">
-                          #3
-                        </span>
-                        <div class="min-w-0">
-                          <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="font-bold text-sm text-slate-900">PEPEWIF</span>
-                            <span class="text-xs text-slate-500 truncate">PepeWif</span>
-                          </div>
-                          <div class="num text-[11px] text-slate-500 mt-0.5">
-                            Price <span class="font-semibold text-slate-800">$0.0019</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Sparkline + Big 24h % -->
-                      <div class="flex items-center gap-2.5 shrink-0">
-                        <div class="hidden sm:block">
-                          
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,10.3 17.0,3.0 31.0,17.7 45.0,17.7 59.0,25.0 73.0,25.0 73,25" fill="rgba(239, 68, 68, 0.14)"></polygon>
-            <polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,10.3 17.0,3.0 31.0,17.7 45.0,17.7 59.0,25.0 73.0,25.0"></polyline>
-          </svg>
-        
-                        </div>
-                        <div class="px-2.5 py-1 rounded-xl border bg-rose-50 border-rose-200 text-right">
-                          <span class="num text-sm sm:text-base font-bold text-rose-600 inline-flex items-center gap-1">
-                            <span class="text-[10px]">▼</span>
-                            <span>-8.4%</span>
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Sub-row: 24h Vol & Market Cap + Mobile sparkline -->
-                    <div class="mt-2 pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2 text-[11px] text-slate-600">
-                      <div class="flex items-center gap-3 flex-wrap">
-                        <span>Vol: <span class="num font-semibold text-slate-800">$15.2K</span></span>
-                        <span class="inline-flex items-center">MCap: <span class="num font-semibold text-slate-800 ml-1">$190.0K</span> 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Market Cap is the total value of all coins in circulation (Price × Supply).
-            </span>
-          </span>
-        </span>
-                      </div>
-                      <div class="sm:hidden">
-                        
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,10.3 17.0,3.0 31.0,17.7 45.0,17.7 59.0,25.0 73.0,25.0 73,25" fill="rgba(239, 68, 68, 0.14)"></polygon>
-            <polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,10.3 17.0,3.0 31.0,17.7 45.0,17.7 59.0,25.0 73.0,25.0"></polyline>
-          </svg>
-        
-                      </div>
-                    </div>
-                  </div>
-                
-                  <div class="rounded-2xl bg-slate-50/85 hover:bg-purple-50/60 border border-slate-200/80 p-3 transition-colors">
-                    <div class="flex items-center justify-between gap-3">
-                      <!-- Rank + Symbol & Name -->
-                      <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="num w-7 h-7 rounded-xl bg-white border border-purple-200 text-xs font-bold text-purple-700 inline-flex items-center justify-center shrink-0 shadow-sm">
-                          #4
-                        </span>
-                        <div class="min-w-0">
-                          <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="font-bold text-sm text-slate-900">POPCAT</span>
-                            <span class="text-xs text-slate-500 truncate">Popcat</span>
-                          </div>
-                          <div class="num text-[11px] text-slate-500 mt-0.5">
-                            Price <span class="font-semibold text-slate-800">$0.8900</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Sparkline + Big 24h % -->
-                      <div class="flex items-center gap-2.5 shrink-0">
-                        <div class="hidden sm:block">
-                          
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,3.0 17.0,6.7 31.0,14.0 45.0,17.7 59.0,21.3 73.0,25.0 73,25" fill="rgba(239, 68, 68, 0.14)"></polygon>
-            <polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,3.0 17.0,6.7 31.0,14.0 45.0,17.7 59.0,21.3 73.0,25.0"></polyline>
-          </svg>
-        
-                        </div>
-                        <div class="px-2.5 py-1 rounded-xl border bg-rose-50 border-rose-200 text-right">
-                          <span class="num text-sm sm:text-base font-bold text-rose-600 inline-flex items-center gap-1">
-                            <span class="text-[10px]">▼</span>
-                            <span>-6.2%</span>
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Sub-row: 24h Vol & Market Cap + Mobile sparkline -->
-                    <div class="mt-2 pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2 text-[11px] text-slate-600">
-                      <div class="flex items-center gap-3 flex-wrap">
-                        <span>Vol: <span class="num font-semibold text-slate-800">$22.30M</span></span>
-                        <span class="inline-flex items-center">MCap: <span class="num font-semibold text-slate-800 ml-1">$872.00M</span> 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Market Cap is the total value of all coins in circulation (Price × Supply).
-            </span>
-          </span>
-        </span>
-                      </div>
-                      <div class="sm:hidden">
-                        
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,3.0 17.0,6.7 31.0,14.0 45.0,17.7 59.0,21.3 73.0,25.0 73,25" fill="rgba(239, 68, 68, 0.14)"></polygon>
-            <polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,3.0 17.0,6.7 31.0,14.0 45.0,17.7 59.0,21.3 73.0,25.0"></polyline>
-          </svg>
-        
-                      </div>
-                    </div>
-                  </div>
-                
-                  <div class="rounded-2xl bg-slate-50/85 hover:bg-purple-50/60 border border-slate-200/80 p-3 transition-colors">
-                    <div class="flex items-center justify-between gap-3">
-                      <!-- Rank + Symbol & Name -->
-                      <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="num w-7 h-7 rounded-xl bg-white border border-purple-200 text-xs font-bold text-purple-700 inline-flex items-center justify-center shrink-0 shadow-sm">
-                          #5
-                        </span>
-                        <div class="min-w-0">
-                          <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="font-bold text-sm text-slate-900">MYRO</span>
-                            <span class="text-xs text-slate-500 truncate">Myro</span>
-                          </div>
-                          <div class="num text-[11px] text-slate-500 mt-0.5">
-                            Price <span class="font-semibold text-slate-800">$0.0840</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Sparkline + Big 24h % -->
-                      <div class="flex items-center gap-2.5 shrink-0">
-                        <div class="hidden sm:block">
-                          
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,3.0 17.0,8.5 31.0,14.0 45.0,19.5 59.0,19.5 73.0,25.0 73,25" fill="rgba(239, 68, 68, 0.14)"></polygon>
-            <polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,3.0 17.0,8.5 31.0,14.0 45.0,19.5 59.0,19.5 73.0,25.0"></polyline>
-          </svg>
-        
-                        </div>
-                        <div class="px-2.5 py-1 rounded-xl border bg-rose-50 border-rose-200 text-right">
-                          <span class="num text-sm sm:text-base font-bold text-rose-600 inline-flex items-center gap-1">
-                            <span class="text-[10px]">▼</span>
-                            <span>-4.7%</span>
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Sub-row: 24h Vol & Market Cap + Mobile sparkline -->
-                    <div class="mt-2 pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2 text-[11px] text-slate-600">
-                      <div class="flex items-center gap-3 flex-wrap">
-                        <span>Vol: <span class="num font-semibold text-slate-800">$3.10M</span></span>
-                        <span class="inline-flex items-center">MCap: <span class="num font-semibold text-slate-800 ml-1">$84.00M</span> 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Market Cap is the total value of all coins in circulation (Price × Supply).
-            </span>
-          </span>
-        </span>
-                      </div>
-                      <div class="sm:hidden">
-                        
-          <svg width="76" height="28" viewBox="0 0 76 28" class="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points="3,25 3.0,3.0 17.0,8.5 31.0,14.0 45.0,19.5 59.0,19.5 73.0,25.0 73,25" fill="rgba(239, 68, 68, 0.14)"></polygon>
-            <polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,3.0 17.0,8.5 31.0,14.0 45.0,19.5 59.0,19.5 73.0,25.0"></polyline>
-          </svg>
-        
-                      </div>
-                    </div>
-                  </div>
-                
-            </div>
-          </section>
-        
-          </div>
-
-          <!-- BEGINNER-FRIENDLY "HOW TO READ THIS" INTRO -->
-          <section class="glass-card rounded-3xl p-4 sm:p-5 mb-7 border-purple-200/80">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-              <div class="flex-1">
-                <div class="flex items-center gap-2 mb-1.5">
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-100 text-purple-800 border border-purple-200">Beginner Guide</span>
-                  <h2 class="text-sm sm:text-base font-bold text-slate-900">How to read this dashboard</h2>
-                </div>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Every day, hundreds of new token pools launch on Solana. This scout filters out obvious traps (like tokens where creators can print unlimited coins) and grades the survivors from <strong class="text-emerald-700">A (safest)</strong> to <strong class="text-red-700">D (high risk, avoid)</strong>. Tap any <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-purple-100 text-purple-800 text-[10px] font-bold">?</span> icon for a plain-English explanation.
-                </p>
-              </div>
-
-              <!-- Active Safety Filters -->
-              <div class="flex flex-wrap items-center gap-2 md:max-w-md md:justify-end">
-                <span class="px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700">
-                  Max Age: <span class="num font-semibold text-slate-900">48h</span>
-                </span>
-                <span class="px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700">
-                  Min Liquidity: <span class="num font-semibold text-slate-900">$5,000</span>
-                </span>
-                <span class="px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700">
-                  Min Volume: <span class="num font-semibold text-slate-900">$1,000</span>
-                </span>
-                <span class="px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-800 inline-flex items-center">
-                  Mint &amp; Freeze Blocked 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Mint &amp; Freeze Authority: Safety checks ensuring the creator cannot print unlimited tokens or lock your wallet.
-            </span>
-          </span>
-        
-                </span>
-              </div>
-            </div>
-
-            <!-- Color legend -->
-            <div class="mt-3.5 pt-3 border-t border-slate-200/80 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600">
-              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> <strong class="text-slate-800">Green:</strong> Looks safe / positive</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> <strong class="text-slate-800">Amber:</strong> Caution / watch closely</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> <strong class="text-slate-800">Red:</strong> High risk / negative</span>
-            </div>
-          </section>
-
-          <!-- MAIN CONTENT GRID -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-            <!-- 2. NEW POOLS PASSED FEED (Left/Main 8 cols on desktop) -->
-            <section class="lg:col-span-8 space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
-                    <span>New Pools Passed</span>
-                    <span class="num text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">3 shown</span>
-                  </h2>
-                  <p class="text-xs sm:text-sm text-slate-600">Newly created Solana trading pairs that cleared basic safety checks.</p>
-                </div>
-              </div>
-
-              <div class="space-y-4" id="pools-list">
-                
-          <article class="glass-card rounded-3xl p-4 sm:p-5">
-            <!-- Colored Health Banner -->
-            <div class="mb-4 px-3.5 py-2.5 rounded-2xl border bg-emerald-50 border-emerald-200 text-emerald-900 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border bg-emerald-100 text-emerald-800 border-emerald-300 self-start sm:self-auto shrink-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                <span>Healthy</span>
-              </span>
-              <p class="text-xs sm:text-sm font-medium leading-snug">Volume up 267% vs the prior week - activity is picking up</p>
-            </div>
-
-            <!-- Top Row: Pair, Address, Risk Grade -->
-            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-              <div>
-                <div class="flex items-center gap-2.5 flex-wrap">
-                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">MOONCAT/SOL</h3>
-                  <span class="num text-xs px-2.5 py-0.5 rounded-full bg-purple-50 border border-purple-200 text-purple-800 font-medium">
-                    Age: 5.5h
-                  </span>
-                </div>
-
-                <!-- Token Address + Copy Button -->
-                <div class="mt-2 flex items-center gap-2 flex-wrap">
-                  <span class="text-xs text-slate-500">Token:</span>
-                  <code class="num text-xs text-slate-700 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">7xK3mP...nQ7p</code>
-                  <button type="button" data-copy-addr="7xK3mP9qR2vN8sL4dF6hJ1cB5tY9wE3uA8gH2kM4nQ7p" data-copy-label="MOONCAT address" class="min-h-[36px] min-w-[36px] px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-purple-100 border border-slate-200 text-xs font-medium text-slate-700 inline-flex items-center gap-1.5 transition-colors cursor-pointer">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-                    </svg>
-                    <span>Copy</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Risk Grade Badge + Score Bar -->
-              <div class="sm:text-right bg-slate-50/80 sm:bg-transparent p-3 sm:p-0 rounded-2xl border border-slate-200 sm:border-0 min-w-[185px]">
-                <div class="flex sm:justify-end items-center gap-2.5">
-                  <span class="num inline-flex items-center justify-center w-9 h-9 rounded-xl text-base font-bold border bg-lime-100 text-lime-800 border-lime-300 glow-grade-B">
-                    B
-                  </span>
-                  <div class="text-left">
-                    <div class="text-xs text-slate-500">Safety Score</div>
-                    <div class="num text-sm font-bold text-slate-900">74<span class="text-slate-400 font-normal">/100</span></div>
-                  </div>
-                </div>
-                <div class="mt-2 w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
-                  <div class="h-full rounded-full bg-gradient-to-r from-lime-500 to-emerald-500" style="width: 74%"></div>
-                </div>
-                <p class="mt-1.5 text-[11px] text-lime-700 font-medium leading-snug">
-                  B = Mostly solid — safe token rules, but watch minor liquidity or size limits.
-                </p>
-              </div>
-            </div>
-
-            <!-- Metrics Grid -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
-              <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3">
-                <div class="text-[11px] text-slate-500 flex items-center">
-                  Liquidity 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Liquidity is the total money sitting in the pool. Higher liquidity makes it easier to buy and sell without big price jumps.
-            </span>
-          </span>
-        
-                </div>
-                <div class="num text-sm sm:text-base font-bold text-slate-900 mt-1">$18,450</div>
-              </div>
-
-              <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3">
-                <div class="text-[11px] text-slate-500 flex items-center">
-                  24h Volume 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              24h Volume is the total dollar value traded in the last 24 hours. More volume usually means real trader interest.
-            </span>
-          </span>
-        
-                </div>
-                <div class="num text-sm sm:text-base font-bold text-slate-900 mt-1">$9,230</div>
-              </div>
-
-              <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3">
-                <div class="text-[11px] text-slate-500">24h Price</div>
-                <div class="num text-sm sm:text-base font-bold text-emerald-600 mt-1">+14.2%</div>
-              </div>
-
-              <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3">
-                <div class="text-[11px] text-slate-500 flex items-center">
-                  24h Trades 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Tx Count is how many individual buys and sells happened in the last 24 hours.
-            </span>
-          </span>
-        
-                </div>
-                <div class="num text-sm sm:text-base font-bold text-slate-900 mt-1">412</div>
-              </div>
-            </div>
-
-            <!-- Extended Health & Holder Stat Row -->
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-2.5">
-              <div class="rounded-2xl bg-purple-50/45 border border-purple-100 p-2.5">
-                <div class="text-[11px] text-slate-500">Pool Age</div>
-                <div class="num text-xs sm:text-sm font-semibold text-slate-900 mt-0.5">214d</div>
-              </div>
-              <div class="rounded-2xl bg-purple-50/45 border border-purple-100 p-2.5">
-                <div class="text-[11px] text-slate-500">Holders</div>
-                <div class="num text-xs sm:text-sm font-semibold text-slate-900 mt-0.5">1,015,258</div>
-              </div>
-              <div class="rounded-2xl bg-purple-50/45 border border-purple-100 p-2.5">
-                <div class="text-[11px] text-slate-500 flex items-center">
-                  Top-10 % 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Top-10 % shows how much of the token is owned by the 10 largest wallets. Lower is safer because no single group can crash the price.
-            </span>
-          </span>
-        
-                </div>
-                <div class="num text-xs sm:text-sm font-semibold text-slate-900 mt-0.5">41.0%</div>
-              </div>
-              <div class="rounded-2xl bg-purple-50/45 border border-purple-100 p-2.5">
-                <div class="text-[11px] text-slate-500">Vol vs Last Wk</div>
-                <div class="num text-xs sm:text-sm font-semibold text-emerald-600 mt-0.5">+267%</div>
-              </div>
-              <div class="col-span-2 sm:col-span-1 rounded-2xl bg-purple-50/45 border border-purple-100 p-2.5">
-                <div class="text-[11px] text-slate-500 flex items-center">
-                  CG Score 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              CoinGecko Score (0-100) summarizes overall market, liquidity, and community strength.
-            </span>
-          </span>
-        
-                </div>
-                <div class="num text-xs sm:text-sm font-semibold text-purple-700 mt-0.5">56.6</div>
-              </div>
-            </div>
-
-            <!-- Risk Flags -->
-            
-              <div class="mt-4 flex flex-wrap items-center gap-2">
-                <span class="text-xs text-slate-500 mr-1">Flags:</span>
-                
-                    <span class="tooltip-wrapper" data-tooltip-trigger="">
-                      <button type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border bg-amber-50 text-amber-800 border-amber-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-400">
-                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                        <span>Thin liquidity</span>
-                        <span class="opacity-70 text-[10px]">(Medium)</span>
-                      </button>
-                      <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-                        Thin liquidity means fewer dollars are in the pool, so big buys or sells can move the price sharply.
-                      </span>
-                    </span>
-                  
-              </div>
-            
-
-            <!-- Expandable "Why it passed / flagged" -->
-            <div class="mt-4 pt-3 border-t border-slate-200/80">
-              <button type="button" data-accordion-btn="0" aria-expanded="false" class="w-full min-h-[44px] flex items-center justify-between text-left px-2.5 py-1.5 rounded-xl hover:bg-purple-50/70 transition-colors cursor-pointer">
-                <span class="text-xs sm:text-sm font-semibold text-slate-800">Why it passed / flagged (4 checks)</span>
-                <svg data-accordion-icon="0" class="w-4 h-4 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                </svg>
-              </button>
-              <div id="accordion-panel-0" class="accordion-content">
-                <div class="accordion-inner">
-                  <ul class="pt-2 pb-1 px-2.5 space-y-1.5 text-xs sm:text-sm text-slate-700">
-                    
-                      <li class="flex items-start gap-2">
-                        <span class="text-teal-600 mt-0.5 shrink-0 font-bold">•</span>
-                        <span>Liquidity $18.4k above $10k minimum</span>
-                      </li>
-                    
-                      <li class="flex items-start gap-2">
-                        <span class="text-teal-600 mt-0.5 shrink-0 font-bold">•</span>
-                        <span>No mint or freeze authority</span>
-                      </li>
-                    
-                      <li class="flex items-start gap-2">
-                        <span class="text-teal-600 mt-0.5 shrink-0 font-bold">•</span>
-                        <span>Top 10 holders own 31% (above 30% watch level)</span>
-                      </li>
-                    
-                      <li class="flex items-start gap-2">
-                        <span class="text-teal-600 mt-0.5 shrink-0 font-bold">•</span>
-                        <span>412 transactions in 24h</span>
-                      </li>
-                    
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- Action Row: One primary CTA + secondary actions -->
-            <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-              <a href="https://dexscreener.com/solana/9wL2xR5t" target="_blank" rel="noopener noreferrer" class="solana-gradient-btn min-h-[44px] px-4 py-2.5 rounded-2xl text-sm font-semibold text-white inline-flex items-center justify-center gap-2 shadow-sm">
-                <span>View Chart on DexScreener</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7M10 14L21 3M21 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h5"></path>
-                </svg>
-              </a>
-
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                <button type="button" data-share-pool="0" class="min-h-[44px] px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold text-purple-800 hover:text-purple-950 bg-purple-100/70 hover:bg-purple-100 border border-purple-200 inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="18" cy="5" r="3"></circle>
-                    <circle cx="6" cy="12" r="3"></circle>
-                    <circle cx="18" cy="19" r="3"></circle>
-                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                  </svg>
-                  <span>Share verdict card</span>
-                </button>
-
-                <a href="https://solscan.io/token/7xK3mP9q" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 inline-flex items-center justify-center gap-1.5 transition-colors">
-                  <span>Inspect on Solscan</span>
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"></path>
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </article>
-        
-          <article class="glass-card rounded-3xl p-4 sm:p-5">
-            <!-- Colored Health Banner -->
-            <div class="mb-4 px-3.5 py-2.5 rounded-2xl border bg-emerald-50 border-emerald-200 text-emerald-900 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border bg-emerald-100 text-emerald-800 border-emerald-300 self-start sm:self-auto shrink-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                <span>Healthy</span>
-              </span>
-              <p class="text-xs sm:text-sm font-medium leading-snug">Strong liquidity and +142% weekly volume growth</p>
-            </div>
-
-            <!-- Top Row: Pair, Address, Risk Grade -->
-            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-              <div>
-                <div class="flex items-center gap-2.5 flex-wrap">
-                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">SOLARIS/SOL</h3>
-                  <span class="num text-xs px-2.5 py-0.5 rounded-full bg-purple-50 border border-purple-200 text-purple-800 font-medium">
-                    Age: 12.2h
-                  </span>
-                </div>
-
-                <!-- Token Address + Copy Button -->
-                <div class="mt-2 flex items-center gap-2 flex-wrap">
-                  <span class="text-xs text-slate-500">Token:</span>
-                  <code class="num text-xs text-slate-700 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">4bN9vT...pL3m</code>
-                  <button type="button" data-copy-addr="4bN9vT2wX6yP1mK8jH3gF5dS7aQ2zE4rT6yU8iO1pL3m" data-copy-label="SOLARIS address" class="min-h-[36px] min-w-[36px] px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-purple-100 border border-slate-200 text-xs font-medium text-slate-700 inline-flex items-center gap-1.5 transition-colors cursor-pointer">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-                    </svg>
-                    <span>Copy</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Risk Grade Badge + Score Bar -->
-              <div class="sm:text-right bg-slate-50/80 sm:bg-transparent p-3 sm:p-0 rounded-2xl border border-slate-200 sm:border-0 min-w-[185px]">
-                <div class="flex sm:justify-end items-center gap-2.5">
-                  <span class="num inline-flex items-center justify-center w-9 h-9 rounded-xl text-base font-bold border bg-emerald-100 text-emerald-800 border-emerald-300 glow-grade-A">
-                    A
-                  </span>
-                  <div class="text-left">
-                    <div class="text-xs text-slate-500">Safety Score</div>
-                    <div class="num text-sm font-bold text-slate-900">91<span class="text-slate-400 font-normal">/100</span></div>
-                  </div>
-                </div>
-                <div class="mt-2 w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
-                  <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500" style="width: 91%"></div>
-                </div>
-                <p class="mt-1.5 text-[11px] text-emerald-700 font-medium leading-snug">
-                  A = Looks safe — strong liquidity, clean token rules, healthy holder spread.
-                </p>
-              </div>
-            </div>
-
-            <!-- Metrics Grid -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
-              <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3">
-                <div class="text-[11px] text-slate-500 flex items-center">
-                  Liquidity 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Liquidity is the total money sitting in the pool. Higher liquidity makes it easier to buy and sell without big price jumps.
-            </span>
-          </span>
-        
-                </div>
-                <div class="num text-sm sm:text-base font-bold text-slate-900 mt-1">$142,800</div>
-              </div>
-
-              <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3">
-                <div class="text-[11px] text-slate-500 flex items-center">
-                  24h Volume 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              24h Volume is the total dollar value traded in the last 24 hours. More volume usually means real trader interest.
-            </span>
-          </span>
-        
-                </div>
-                <div class="num text-sm sm:text-base font-bold text-slate-900 mt-1">$86,400</div>
-              </div>
-
-              <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3">
-                <div class="text-[11px] text-slate-500">24h Price</div>
-                <div class="num text-sm sm:text-base font-bold text-emerald-600 mt-1">+38.6%</div>
-              </div>
-
-              <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3">
-                <div class="text-[11px] text-slate-500 flex items-center">
-                  24h Trades 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Tx Count is how many individual buys and sells happened in the last 24 hours.
-            </span>
-          </span>
-        
-                </div>
-                <div class="num text-sm sm:text-base font-bold text-slate-900 mt-1">1,840</div>
-              </div>
-            </div>
-
-            <!-- Extended Health & Holder Stat Row -->
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-2.5">
-              <div class="rounded-2xl bg-purple-50/45 border border-purple-100 p-2.5">
-                <div class="text-[11px] text-slate-500">Pool Age</div>
-                <div class="num text-xs sm:text-sm font-semibold text-slate-900 mt-0.5">18d</div>
-              </div>
-              <div class="rounded-2xl bg-purple-50/45 border border-purple-100 p-2.5">
-                <div class="text-[11px] text-slate-500">Holders</div>
-                <div class="num text-xs sm:text-sm font-semibold text-slate-900 mt-0.5">48,920</div>
-              </div>
-              <div class="rounded-2xl bg-purple-50/45 border border-purple-100 p-2.5">
-                <div class="text-[11px] text-slate-500 flex items-center">
-                  Top-10 % 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Top-10 % shows how much of the token is owned by the 10 largest wallets. Lower is safer because no single group can crash the price.
-            </span>
-          </span>
-        
-                </div>
-                <div class="num text-xs sm:text-sm font-semibold text-slate-900 mt-0.5">18.2%</div>
-              </div>
-              <div class="rounded-2xl bg-purple-50/45 border border-purple-100 p-2.5">
-                <div class="text-[11px] text-slate-500">Vol vs Last Wk</div>
-                <div class="num text-xs sm:text-sm font-semibold text-emerald-600 mt-0.5">+142%</div>
-              </div>
-              <div class="col-span-2 sm:col-span-1 rounded-2xl bg-purple-50/45 border border-purple-100 p-2.5">
-                <div class="text-[11px] text-slate-500 flex items-center">
-                  CG Score 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              CoinGecko Score (0-100) summarizes overall market, liquidity, and community strength.
-            </span>
-          </span>
-        
-                </div>
-                <div class="num text-xs sm:text-sm font-semibold text-purple-700 mt-0.5">78.4</div>
-              </div>
-            </div>
-
-            <!-- Risk Flags -->
-            
-              <div class="mt-4 flex flex-wrap items-center gap-2">
-                <span class="text-xs text-slate-500 mr-1">Flags:</span>
-                
-                    <span class="tooltip-wrapper" data-tooltip-trigger="">
-                      <button type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border bg-emerald-50 text-emerald-800 border-emerald-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-400">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                        <span>Launched &lt;24h ago</span>
-                        <span class="opacity-70 text-[10px]">(Low)</span>
-                      </button>
-                      <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-                        This token launched less than 24 hours ago. New tokens can be extra volatile.
-                      </span>
-                    </span>
-                  
-              </div>
-            
-
-            <!-- Expandable "Why it passed / flagged" -->
-            <div class="mt-4 pt-3 border-t border-slate-200/80">
-              <button type="button" data-accordion-btn="1" aria-expanded="false" class="w-full min-h-[44px] flex items-center justify-between text-left px-2.5 py-1.5 rounded-xl hover:bg-purple-50/70 transition-colors cursor-pointer">
-                <span class="text-xs sm:text-sm font-semibold text-slate-800">Why it passed / flagged (4 checks)</span>
-                <svg data-accordion-icon="1" class="w-4 h-4 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                </svg>
-              </button>
-              <div id="accordion-panel-1" class="accordion-content">
-                <div class="accordion-inner">
-                  <ul class="pt-2 pb-1 px-2.5 space-y-1.5 text-xs sm:text-sm text-slate-700">
-                    
-                      <li class="flex items-start gap-2">
-                        <span class="text-teal-600 mt-0.5 shrink-0 font-bold">•</span>
-                        <span>Liquidity $142.8k well above $10k minimum</span>
-                      </li>
-                    
-                      <li class="flex items-start gap-2">
-                        <span class="text-teal-600 mt-0.5 shrink-0 font-bold">•</span>
-                        <span>Mint and freeze authority permanently revoked</span>
-                      </li>
-                    
-                      <li class="flex items-start gap-2">
-                        <span class="text-teal-600 mt-0.5 shrink-0 font-bold">•</span>
-                        <span>Top 10 holders own 18% (healthy distribution)</span>
-                      </li>
-                    
-                      <li class="flex items-start gap-2">
-                        <span class="text-teal-600 mt-0.5 shrink-0 font-bold">•</span>
-                        <span>1,840 transactions with steady buy/sell balance</span>
-                      </li>
-                    
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- Action Row: One primary CTA + secondary actions -->
-            <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-              <a href="https://dexscreener.com/solana/2kM5nQ8p" target="_blank" rel="noopener noreferrer" class="solana-gradient-btn min-h-[44px] px-4 py-2.5 rounded-2xl text-sm font-semibold text-white inline-flex items-center justify-center gap-2 shadow-sm">
-                <span>View Chart on DexScreener</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7M10 14L21 3M21 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h5"></path>
-                </svg>
-              </a>
-
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                <button type="button" data-share-pool="1" class="min-h-[44px] px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold text-purple-800 hover:text-purple-950 bg-purple-100/70 hover:bg-purple-100 border border-purple-200 inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="18" cy="5" r="3"></circle>
-                    <circle cx="6" cy="12" r="3"></circle>
-                    <circle cx="18" cy="19" r="3"></circle>
-                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                  </svg>
-                  <span>Share verdict card</span>
-                </button>
-
-                <a href="https://solscan.io/token/4bN9vT2w" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 inline-flex items-center justify-center gap-1.5 transition-colors">
-                  <span>Inspect on Solscan</span>
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"></path>
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </article>
-        
-          <article class="glass-card rounded-3xl p-4 sm:p-5">
-            <!-- Colored Health Banner -->
-            <div class="mb-4 px-3.5 py-2.5 rounded-2xl border bg-amber-50 border-amber-200 text-amber-900 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border bg-amber-100 text-amber-800 border-amber-300 self-start sm:self-auto shrink-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                <span>Watch</span>
-              </span>
-              <p class="text-xs sm:text-sm font-medium leading-snug">Volume down 24% vs last week and top 10 hold 46.5%</p>
-            </div>
-
-            <!-- Top Row: Pair, Address, Risk Grade -->
-            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-              <div>
-                <div class="flex items-center gap-2.5 flex-wrap">
-                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">PEPEWIF/SOL</h3>
-                  <span class="num text-xs px-2.5 py-0.5 rounded-full bg-purple-50 border border-purple-200 text-purple-800 font-medium">
-                    Age: 2.1h
-                  </span>
-                </div>
-
-                <!-- Token Address + Copy Button -->
-                <div class="mt-2 flex items-center gap-2 flex-wrap">
-                  <span class="text-xs text-slate-500">Token:</span>
-                  <code class="num text-xs text-slate-700 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">8cV1bN...vB0n</code>
-                  <button type="button" data-copy-addr="8cV1bN4mK7jH0gF3dS6aP9oI2uY5tR8eW1qZ4xC7vB0n" data-copy-label="PEPEWIF address" class="min-h-[36px] min-w-[36px] px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-purple-100 border border-slate-200 text-xs font-medium text-slate-700 inline-flex items-center gap-1.5 transition-colors cursor-pointer">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-                    </svg>
-                    <span>Copy</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Risk Grade Badge + Score Bar -->
-              <div class="sm:text-right bg-slate-50/80 sm:bg-transparent p-3 sm:p-0 rounded-2xl border border-slate-200 sm:border-0 min-w-[185px]">
-                <div class="flex sm:justify-end items-center gap-2.5">
-                  <span class="num inline-flex items-center justify-center w-9 h-9 rounded-xl text-base font-bold border bg-amber-100 text-amber-800 border-amber-300 glow-grade-C">
-                    C
-                  </span>
-                  <div class="text-left">
-                    <div class="text-xs text-slate-500">Safety Score</div>
-                    <div class="num text-sm font-bold text-slate-900">52<span class="text-slate-400 font-normal">/100</span></div>
-                  </div>
-                </div>
-                <div class="mt-2 w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
-                  <div class="h-full rounded-full bg-gradient-to-r from-amber-500 to-orange-400" style="width: 52%"></div>
-                </div>
-                <p class="mt-1.5 text-[11px] text-amber-700 font-medium leading-snug">
-                  C = Caution — thin pool or concentrated holders. Expect sharp price swings.
-                </p>
-              </div>
-            </div>
-
-            <!-- Metrics Grid -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
-              <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3">
-                <div class="text-[11px] text-slate-500 flex items-center">
-                  Liquidity 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Liquidity is the total money sitting in the pool. Higher liquidity makes it easier to buy and sell without big price jumps.
-            </span>
-          </span>
-        
-                </div>
-                <div class="num text-sm sm:text-base font-bold text-slate-900 mt-1">$6,400</div>
-              </div>
-
-              <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3">
-                <div class="text-[11px] text-slate-500 flex items-center">
-                  24h Volume 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              24h Volume is the total dollar value traded in the last 24 hours. More volume usually means real trader interest.
-            </span>
-          </span>
-        
-                </div>
-                <div class="num text-sm sm:text-base font-bold text-slate-900 mt-1">$15,200</div>
-              </div>
-
-              <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3">
-                <div class="text-[11px] text-slate-500">24h Price</div>
-                <div class="num text-sm sm:text-base font-bold text-red-600 mt-1">-8.4%</div>
-              </div>
-
-              <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3">
-                <div class="text-[11px] text-slate-500 flex items-center">
-                  24h Trades 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Tx Count is how many individual buys and sells happened in the last 24 hours.
-            </span>
-          </span>
-        
-                </div>
-                <div class="num text-sm sm:text-base font-bold text-slate-900 mt-1">690</div>
-              </div>
-            </div>
-
-            <!-- Extended Health & Holder Stat Row -->
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-2.5">
-              <div class="rounded-2xl bg-purple-50/45 border border-purple-100 p-2.5">
-                <div class="text-[11px] text-slate-500">Pool Age</div>
-                <div class="num text-xs sm:text-sm font-semibold text-slate-900 mt-0.5">5d</div>
-              </div>
-              <div class="rounded-2xl bg-purple-50/45 border border-purple-100 p-2.5">
-                <div class="text-[11px] text-slate-500">Holders</div>
-                <div class="num text-xs sm:text-sm font-semibold text-slate-900 mt-0.5">3,410</div>
-              </div>
-              <div class="rounded-2xl bg-purple-50/45 border border-purple-100 p-2.5">
-                <div class="text-[11px] text-slate-500 flex items-center">
-                  Top-10 % 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              Top-10 % shows how much of the token is owned by the 10 largest wallets. Lower is safer because no single group can crash the price.
-            </span>
-          </span>
-        
-                </div>
-                <div class="num text-xs sm:text-sm font-semibold text-slate-900 mt-0.5">46.5%</div>
-              </div>
-              <div class="rounded-2xl bg-purple-50/45 border border-purple-100 p-2.5">
-                <div class="text-[11px] text-slate-500">Vol vs Last Wk</div>
-                <div class="num text-xs sm:text-sm font-semibold text-red-600 mt-0.5">-24%</div>
-              </div>
-              <div class="col-span-2 sm:col-span-1 rounded-2xl bg-purple-50/45 border border-purple-100 p-2.5">
-                <div class="text-[11px] text-slate-500 flex items-center">
-                  CG Score 
-          <span class="tooltip-wrapper ml-1.5" data-tooltip-trigger="">
-            <button type="button" aria-label="Explain this term" class="w-4 h-4 rounded-full bg-purple-100 hover:bg-purple-200 text-[10px] font-bold text-purple-800 inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400">?</button>
-            <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-              CoinGecko Score (0-100) summarizes overall market, liquidity, and community strength.
-            </span>
-          </span>
-        
-                </div>
-                <div class="num text-xs sm:text-sm font-semibold text-purple-700 mt-0.5">34.2</div>
-              </div>
-            </div>
-
-            <!-- Risk Flags -->
-            
-              <div class="mt-4 flex flex-wrap items-center gap-2">
-                <span class="text-xs text-slate-500 mr-1">Flags:</span>
-                
-                    <span class="tooltip-wrapper" data-tooltip-trigger="">
-                      <button type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border bg-amber-50 text-amber-800 border-amber-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-400">
-                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                        <span>Thin liquidity</span>
-                        <span class="opacity-70 text-[10px]">(Medium)</span>
-                      </button>
-                      <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-                        Thin liquidity means fewer dollars are in the pool, so big buys or sells can move the price sharply.
-                      </span>
-                    </span>
-                  
-                    <span class="tooltip-wrapper" data-tooltip-trigger="">
-                      <button type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border bg-red-50 text-red-800 border-red-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-400">
-                        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
-                        <span>Top 10 hold 46%</span>
-                        <span class="opacity-70 text-[10px]">(High)</span>
-                      </button>
-                      <span class="tooltip-box rounded-xl bg-slate-900 text-white border border-slate-700 p-2.5 text-xs leading-relaxed shadow-2xl">
-                        A small group of wallets holds a large share of the supply. If they sell at once, the price could drop fast.
-                      </span>
-                    </span>
-                  
-              </div>
-            
-
-            <!-- Expandable "Why it passed / flagged" -->
-            <div class="mt-4 pt-3 border-t border-slate-200/80">
-              <button type="button" data-accordion-btn="2" aria-expanded="false" class="w-full min-h-[44px] flex items-center justify-between text-left px-2.5 py-1.5 rounded-xl hover:bg-purple-50/70 transition-colors cursor-pointer">
-                <span class="text-xs sm:text-sm font-semibold text-slate-800">Why it passed / flagged (4 checks)</span>
-                <svg data-accordion-icon="2" class="w-4 h-4 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                </svg>
-              </button>
-              <div id="accordion-panel-2" class="accordion-content">
-                <div class="accordion-inner">
-                  <ul class="pt-2 pb-1 px-2.5 space-y-1.5 text-xs sm:text-sm text-slate-700">
-                    
-                      <li class="flex items-start gap-2">
-                        <span class="text-teal-600 mt-0.5 shrink-0 font-bold">•</span>
-                        <span>Liquidity $6.4k below the $10k minimum</span>
-                      </li>
-                    
-                      <li class="flex items-start gap-2">
-                        <span class="text-teal-600 mt-0.5 shrink-0 font-bold">•</span>
-                        <span>No mint or freeze authority</span>
-                      </li>
-                    
-                      <li class="flex items-start gap-2">
-                        <span class="text-teal-600 mt-0.5 shrink-0 font-bold">•</span>
-                        <span>Top 10 holders own 46% (above 30% watch level)</span>
-                      </li>
-                    
-                      <li class="flex items-start gap-2">
-                        <span class="text-teal-600 mt-0.5 shrink-0 font-bold">•</span>
-                        <span>690 transactions in 2.1h (high early volatility)</span>
-                      </li>
-                    
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- Action Row: One primary CTA + secondary actions -->
-            <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-              <a href="https://dexscreener.com/solana/5fG8hJ1k" target="_blank" rel="noopener noreferrer" class="solana-gradient-btn min-h-[44px] px-4 py-2.5 rounded-2xl text-sm font-semibold text-white inline-flex items-center justify-center gap-2 shadow-sm">
-                <span>View Chart on DexScreener</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7M10 14L21 3M21 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h5"></path>
-                </svg>
-              </a>
-
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                <button type="button" data-share-pool="2" class="min-h-[44px] px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold text-purple-800 hover:text-purple-950 bg-purple-100/70 hover:bg-purple-100 border border-purple-200 inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="18" cy="5" r="3"></circle>
-                    <circle cx="6" cy="12" r="3"></circle>
-                    <circle cx="18" cy="19" r="3"></circle>
-                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                  </svg>
-                  <span>Share verdict card</span>
-                </button>
-
-                <a href="https://solscan.io/token/8cV1bN4m" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 inline-flex items-center justify-center gap-1.5 transition-colors">
-                  <span>Inspect on Solscan</span>
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"></path>
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </article>
-        
-              </div>
-            </section>
-
-            <!-- RIGHT SIDEBAR (4 cols on desktop): WHY DID IT MOVE + DAILY BRIEF -->
-            <aside class="lg:col-span-4 space-y-6">
-
-              <!-- 3. WHY DID IT MOVE? PANEL -->
-              <section class="space-y-3.5">
-                <div>
-                  <h2 class="text-lg sm:text-xl font-bold text-slate-900">Why Did It Move?</h2>
-                  <p class="text-xs sm:text-sm text-slate-600">Plain-English reasons behind sharp 1-hour price swings.</p>
-                </div>
-                <div class="space-y-3.5" id="movers-list">
-                  
-          <article class="glass-card rounded-3xl p-4 sm:p-5">
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2">
-                  <h3 class="text-lg font-bold text-slate-900">JUP</h3>
-                  <span class="num text-[11px] text-slate-500">JUPyiw...DvCN</span>
-                </div>
-                <span class="text-[11px] text-slate-500">1-hour price change</span>
-              </div>
-              <div class="px-3 py-1.5 rounded-2xl border bg-emerald-50 border-emerald-200">
-                <span class="num text-xl sm:text-2xl font-bold text-emerald-700">+23.8%</span>
-              </div>
-            </div>
-
-            <ul class="mt-3.5 space-y-2 text-xs sm:text-sm text-slate-700">
-              
-                <li class="flex items-start gap-2 leading-relaxed">
-                  <span class="text-emerald-600 mt-1 shrink-0 font-bold">•</span>
-                  <span>Price +23.8% in 1h while Solana category +2.1%</span>
-                </li>
-              
-                <li class="flex items-start gap-2 leading-relaxed">
-                  <span class="text-emerald-600 mt-1 shrink-0 font-bold">•</span>
-                  <span>New JUP/SOL pool created 3h ago with $240k liquidity</span>
-                </li>
-              
-                <li class="flex items-start gap-2 leading-relaxed">
-                  <span class="text-emerald-600 mt-1 shrink-0 font-bold">•</span>
-                  <span>Buy volume 68% of 1h trades</span>
-                </li>
-              
-            </ul>
-
-            
-              <div class="mt-3.5 pt-3 border-t border-slate-200/80 flex flex-wrap items-center gap-2">
-                <span class="text-[11px] uppercase tracking-wider text-slate-500 font-medium">Sources:</span>
-                
-                  <a href="https://www.coingecko.com/en/coins/jupiter" target="_blank" rel="noopener noreferrer" class="min-h-[32px] inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-xs font-medium text-purple-800 transition-colors">
-                    <span class="num text-[11px] text-purple-500">[1]</span>
-                    <span>CoinGecko market data</span>
-                  </a>
-                
-              </div>
-            
-          </article>
-        
-          <article class="glass-card rounded-3xl p-4 sm:p-5">
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2">
-                  <h3 class="text-lg font-bold text-slate-900">WIF</h3>
-                  <span class="num text-[11px] text-slate-500">EKpQGS...zcjm</span>
-                </div>
-                <span class="text-[11px] text-slate-500">1-hour price change</span>
-              </div>
-              <div class="px-3 py-1.5 rounded-2xl border bg-red-50 border-red-200">
-                <span class="num text-xl sm:text-2xl font-bold text-red-700">-11.4%</span>
-              </div>
-            </div>
-
-            <ul class="mt-3.5 space-y-2 text-xs sm:text-sm text-slate-700">
-              
-                <li class="flex items-start gap-2 leading-relaxed">
-                  <span class="text-red-600 mt-1 shrink-0 font-bold">•</span>
-                  <span>Price -11.4% in 1h after a 4-day rally</span>
-                </li>
-              
-                <li class="flex items-start gap-2 leading-relaxed">
-                  <span class="text-red-600 mt-1 shrink-0 font-bold">•</span>
-                  <span>Large early wallet sold $185k into main SOL pool</span>
-                </li>
-              
-                <li class="flex items-start gap-2 leading-relaxed">
-                  <span class="text-red-600 mt-1 shrink-0 font-bold">•</span>
-                  <span>Sell volume 64% of 1h trades, stabilizing near support</span>
-                </li>
-              
-            </ul>
-
-            
-              <div class="mt-3.5 pt-3 border-t border-slate-200/80 flex flex-wrap items-center gap-2">
-                <span class="text-[11px] uppercase tracking-wider text-slate-500 font-medium">Sources:</span>
-                
-                  <a href="https://www.coingecko.com/en/coins/dogwifhat" target="_blank" rel="noopener noreferrer" class="min-h-[32px] inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-xs font-medium text-purple-800 transition-colors">
-                    <span class="num text-[11px] text-purple-500">[1]</span>
-                    <span>CoinGecko market data</span>
-                  </a>
-                
-              </div>
-            
-          </article>
-        
-                </div>
-              </section>
-
-              <!-- 4. DAILY BRIEF CARD (Phone-Frame Preview) -->
-              <section class="space-y-3">
-                <div>
-                  <h2 class="text-lg sm:text-xl font-bold text-slate-900">Daily Brief</h2>
-                  <p class="text-xs sm:text-sm text-slate-600">Telegram digest preview sent to subscribers.</p>
-                </div>
-
-                <div class="phone-frame rounded-[30px] p-4 sm:p-5 relative overflow-hidden">
-                  <!-- Subtle phone speaker notch -->
-                  <div class="w-20 h-1.5 rounded-full bg-purple-200 mx-auto mb-4"></div>
-
-                  <!-- Telegram-style app header -->
-                  <div class="flex items-center justify-between pb-3 mb-3 border-b border-purple-100">
-                    <div class="flex items-center gap-2.5">
-                      <div class="w-8 h-8 rounded-full bg-white border border-purple-200 flex items-center justify-center shadow-sm shrink-0">
-                        <svg class="w-5 h-5" viewBox="0 0 48 48" fill="none">
-                          <circle cx="21" cy="21" r="12.5" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
-                          <g fill="url(#solgrad)">
-                            <path d="M12.2 15h14.4l-2.6 3.2h-14.4z"/>
-                            <path d="M13.5 19.4h14.4l-2.6 3.2h-14.4z"/>
-                            <path d="M14.8 23.8h14.4l-2.6 3.2h-14.4z"/>
-                          </g>
-                          <line x1="30.5" y1="30.5" x2="39.5" y2="39.5" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
-                        </svg>
-                      </div>
-                      <div>
-                        <div class="text-xs font-bold text-slate-900">Long Tail Scout Bot</div>
-                        <div class="text-[11px] font-medium text-teal-600">Telegram Brief</div>
-                      </div>
-                    </div>
-                    <span class="num text-[11px] text-slate-500">2026-12-09</span>
-                  </div>
-
-                  <!-- Message bubble -->
-                  <div class="rounded-2xl rounded-tl-sm bg-white border border-purple-100 shadow-sm p-3.5 text-sm text-slate-800 leading-relaxed">
-                    <p>Scanned 1,284 new Solana pools. 9 passed. Safest: MOONCAT/SOL (B, liq $18.4k). Biggest mover: JUP +23.8% (new pool catalyst).</p>
-                    <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-500">
-                      <span>Daily Summary</span>
-                      <span class="num">2026-12-09</span>
-                    </div>
-                  </div>
-
-                  <button type="button" data-copy-brief="" class="mt-3.5 w-full min-h-[44px] rounded-2xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-xs font-semibold text-purple-900 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer">
-                    <svg class="w-4 h-4 text-purple-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-                    </svg>
-                    <span>Copy Daily Brief</span>
-                  </button>
-                </div>
-              </section>
-
-            </aside>
-          </div>
-
-          <!-- 5. FOOTER -->
-          <footer class="mt-10 pt-6 border-t border-purple-200/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-teal-500"></span>
-              <span class="font-semibold text-slate-700">Powered by CoinGecko API</span>
-            </div>
-            <div>
-              Snapshot generated: <span class="num text-slate-700 font-medium">2026-12-09 00:45 UTC</span>
-            </div>
-          </footer>
         </div>
+      </div>
+      <h1 class="text-lg font-bold text-slate-900">Long Tail Scout</h1>
+      <p class="text-sm text-slate-600 mt-1">Loading the latest Solana pool scan&hellip;</p>
+      <noscript><p class="text-sm text-rose-600 mt-2 font-medium">This dashboard needs JavaScript to load the live data.</p></noscript>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -5090,9 +3659,26 @@
           });
         });
 
+        // Keep tooltip boxes fully inside the viewport: shift by exact overflow
+        function clampTooltip(wrapper) {
+          const box = wrapper.querySelector('.tooltip-box');
+          if (!box) return;
+          box.style.left = '';
+          const r = wrapper.getBoundingClientRect();
+          const center = r.left + r.width / 2;
+          const half = 115; // half of the 230px tooltip width
+          const viewW = document.documentElement.clientWidth;
+          const overRight = (center + half) - (viewW - 8);
+          const overLeft = 8 - (center - half);
+          if (overRight > 0) box.style.left = 'calc(50% - ' + Math.ceil(overRight) + 'px)';
+          else if (overLeft > 0) box.style.left = 'calc(50% + ' + Math.ceil(overLeft) + 'px)';
+        }
+
         // Mobile-friendly tap tooltips
         document.querySelectorAll('[data-tooltip-trigger]').forEach((wrapper) => {
+          wrapper.addEventListener('mouseenter', () => clampTooltip(wrapper));
           wrapper.addEventListener('click', (e) => {
+            clampTooltip(wrapper);
             e.stopPropagation();
             const wasActive = wrapper.classList.contains('active');
             document.querySelectorAll('[data-tooltip-trigger].active').forEach((el) => {
