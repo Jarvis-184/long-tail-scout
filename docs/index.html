@@ -2951,7 +2951,7 @@
                     <div class="text-[11px] uppercase tracking-wider text-slate-500 font-medium">Live price</div>
                     <div class="flex items-center gap-1.5 mt-0.5">
                       <span data-live-dot class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-                      <span data-live-text class="num text-xs sm:text-sm font-semibold text-slate-800">connecting</span>
+                      <span data-live-text class="num whitespace-nowrap text-xs sm:text-sm font-semibold text-slate-800">connecting</span>
                     </div>
                   </div>
                   <div class="rounded-2xl bg-purple-50/70 border border-purple-200/70 px-3.5 py-2">
@@ -3841,7 +3841,7 @@
           const secs = Math.max(0, Math.round((ageMs || 0) / 1000));
           el.className = 'rounded-2xl bg-emerald-50/80 border border-emerald-200/80 px-3.5 py-2';
           dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse';
-          txt.textContent = secs < 2 ? 'live · just now' : secs < 60 ? 'live · ' + secs + 's ago' : 'live · ' + Math.round(secs / 60) + 'm ago';
+          txt.textContent = secs < 2 ? 'just now' : secs < 60 ? secs + 's ago' : Math.round(secs / 60) + 'm ago';
         } else if (state === 'wait') {
           el.className = 'rounded-2xl bg-amber-50/80 border border-amber-200/80 px-3.5 py-2';
           dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse';
