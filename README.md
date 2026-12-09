@@ -36,6 +36,9 @@ Built for the CoinGecko Long Tail Hackathon — *AI Agents with CoinGecko Data* 
 6. **Publishes** a static dashboard (`dist/index.html`, data injected as
    `window.SCOUT_DATA`) and a daily brief (printed, or sent to Telegram when a
    bot token is configured).
+7. **Keeps itself current**: prices stream live in the browser from free keyless
+   feeds, and the pool scan re-runs every hour, so the safety data is never more
+   than an hour old.
 
 ## Dashboard features
 
@@ -44,6 +47,14 @@ Built for the CoinGecko Long Tail Hackathon — *AI Agents with CoinGecko Data* 
   detail sheet with chart, stats and sources.
 - **Top 5 Movers (24h)** on Solana, **Tokenized Stocks & RWA** (10 each),
   **Why Did It Move?** 1-hour mover explanations with cited sources.
+- **Live prices** under every percentage in the Top 10, Top 5 Movers and
+  Tokenized Stocks & RWA rows, streamed in the browser from free keyless feeds
+  (Coinbase WebSocket for majors, DexScreener every 60 seconds for Solana tokens
+  and tokenized stocks), cross-checked against the scan price before display. A
+  **Live On/Off toggle** in the LIVE PRICE card stops all of it: about 3 MB per
+  hour while on, zero network requests while off, and the choice is remembered
+  on the device. The label always says which price is which: LAST SCAN for the
+  hourly data, LIVE PRICE for the streamed one.
 - **New Pools Passed**: full safety cards with score, flags, reasons, holder
   stats and DexScreener/Solscan links.
 - **Trending on Solana (24h)**: the 3 most traded pools, clearly labeled "by
@@ -106,6 +117,8 @@ scout/
   solana_rpc.py   on-chain fallback: mint/freeze authority, top-10 holders
   risk.py         the scoring rules — every dashboard flag lives here
   movers.py       why-did-it-move explanations, every number cited
+  live.py         live-price tagging: Coinbase REST cross-check, DexScreener
+                  quotes, platform map cache, 15% tolerance vs the scan price
   brief.py        daily brief text + optional Telegram send
   render.py       injects SCOUT_DATA into the dashboard template
 web/template.html dashboard UI (static, no build step, no tracking)
@@ -120,3 +133,7 @@ docs/             latest published dashboard (GitHub Pages)
   on-chain fallback is best-effort and the run never fails because of it.
 - The scout is a filter and an explainer, not financial advice. A grade A pool
   can still go to zero.
+- Live prices cover the tokens that have a free keyless public feed. Rows without
+  one keep the scan price and are not labelled live.
+- The hourly refresh runs outside the browser; opening the page never triggers a
+  rescan, so a static host is enough.
