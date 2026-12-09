@@ -4,6 +4,7 @@
   <title>Long Tail Scout — Solana New Pool Dashboard</title>
 
   <!-- Fonts: Inter for UI, JetBrains Mono for all numbers -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239945FF'/%3E%3Cstop offset='1' stop-color='%2314F195'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='21' cy='21' r='12.5' fill='%23fff' stroke='%237c3aed' stroke-width='3'/%3E%3Cg fill='url(%23g)'%3E%3Cpath d='M13 15.5h13l-2.6 3h-13z'/%3E%3Cpath d='M14.3 19.75h13l-2.6 3h-13z'/%3E%3Cpath d='M15.6 24h13l-2.6 3h-13z'/%3E%3C/g%3E%3Cline x1='30.5' y1='30.5' x2='39.5' y2='39.5' stroke='%237c3aed' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -135,6 +136,32 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+
+    /* Horizontal overflow guard (mobile browsers incl. desktop-site mode) */
+    html, body { overflow-x: clip; }
+    body { padding-bottom: 84px; }
+    @media (min-width: 1024px) { body { padding-bottom: 0; } }
+
+    /* Bottom tab bar (mobile-first, Binance-style) */
+    .tabbar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      display: flex; gap: 2px;
+      background: #0f172a;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -8px 24px -12px rgba(15, 23, 42, 0.5);
+    }
+    .tab-item {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 7px 2px 5px; border-radius: 12px; border: none; background: transparent;
+      color: #94a3b8; font-size: 10px; font-weight: 600; cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-item svg { width: 20px; height: 20px; }
+    .tab-item.active { color: #14f195; }
+    .tab-item:active { background: rgba(148, 163, 184, 0.12); }
+    @media (min-width: 1024px) { .tabbar { display: none; } }
 
     /* Phone frame subtle styling (light) */
     .phone-frame {
@@ -466,9 +493,15 @@
               <div class="flex items-center gap-3.5">
                 <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-600 to-teal-500 p-[2px] shrink-0 shadow-md shadow-purple-500/20">
                   <div class="w-full h-full rounded-[14px] bg-white flex items-center justify-center">
-                    <svg class="w-6 h-6 text-purple-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"></path>
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M11 8v6M8 11h6"></path>
+                    <svg class="w-6 h-6" viewBox="0 0 48 48" fill="none">
+                      <defs><linearGradient id="solgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs>
+                      <circle cx="21" cy="21" r="12.5" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+                      <g fill="url(#solgrad)">
+                        <path d="M12.2 15h14.4l-2.6 3.2h-14.4z"/>
+                        <path d="M13.5 19.4h14.4l-2.6 3.2h-14.4z"/>
+                        <path d="M14.8 23.8h14.4l-2.6 3.2h-14.4z"/>
+                      </g>
+                      <line x1="30.5" y1="30.5" x2="39.5" y2="39.5" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
                     </svg>
                   </div>
                 </div>
@@ -2055,7 +2088,17 @@
                   <!-- Telegram-style app header -->
                   <div class="flex items-center justify-between pb-3 mb-3 border-b border-purple-100">
                     <div class="flex items-center gap-2.5">
-                      <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-600 to-teal-500 flex items-center justify-center text-xs font-bold text-white shadow-sm">LT</div>
+                      <div class="w-8 h-8 rounded-full bg-white border border-purple-200 flex items-center justify-center shadow-sm shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 48 48" fill="none">
+                          <circle cx="21" cy="21" r="12.5" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+                          <g fill="url(#solgrad)">
+                            <path d="M12.2 15h14.4l-2.6 3.2h-14.4z"/>
+                            <path d="M13.5 19.4h14.4l-2.6 3.2h-14.4z"/>
+                            <path d="M14.8 23.8h14.4l-2.6 3.2h-14.4z"/>
+                          </g>
+                          <line x1="30.5" y1="30.5" x2="39.5" y2="39.5" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                      </div>
                       <div>
                         <div class="text-xs font-bold text-slate-900">Long Tail Scout Bot</div>
                         <div class="text-[11px] font-medium text-teal-600">Telegram Brief</div>
@@ -2423,7 +2466,7 @@
         };
 
         return `
-          <section class="glass-card rounded-3xl p-4 sm:p-5 mb-6">
+          <section id="section-markets" class="glass-card rounded-3xl p-4 sm:p-5 mb-6">
             <div class="mb-3">
               <h2 class="text-base sm:text-lg font-bold text-slate-900">Tokenized Stocks &amp; RWA</h2>
               <p class="text-xs text-slate-500 mt-0.5">Top tokenized equities and real-world-asset tokens by market cap, with 24h change</p>
@@ -2470,7 +2513,7 @@
         };
 
         return `
-          <section class="glass-card rounded-3xl p-4 sm:p-5 mb-6">
+          <section id="section-movers" class="glass-card rounded-3xl p-4 sm:p-5 mb-6">
             <div class="mb-3">
               <h2 class="text-base sm:text-lg font-bold text-slate-900">Top 5 Movers (24h)</h2>
               <p class="text-xs text-slate-500 mt-0.5">Biggest 24-hour climbers (Top Up) and pullbacks (Top Down) on Solana</p>
@@ -2566,9 +2609,15 @@
               <div class="flex items-center gap-3.5">
                 <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-600 to-teal-500 p-[2px] shrink-0 shadow-md shadow-purple-500/20">
                   <div class="w-full h-full rounded-[14px] bg-white flex items-center justify-center">
-                    <svg class="w-6 h-6 text-purple-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M11 8v6M8 11h6" />
+                    <svg class="w-6 h-6" viewBox="0 0 48 48" fill="none">
+                      <defs><linearGradient id="solgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs>
+                      <circle cx="21" cy="21" r="12.5" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+                      <g fill="url(#solgrad)">
+                        <path d="M12.2 15h14.4l-2.6 3.2h-14.4z"/>
+                        <path d="M13.5 19.4h14.4l-2.6 3.2h-14.4z"/>
+                        <path d="M14.8 23.8h14.4l-2.6 3.2h-14.4z"/>
+                      </g>
+                      <line x1="30.5" y1="30.5" x2="39.5" y2="39.5" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
                     </svg>
                   </div>
                 </div>
@@ -2660,7 +2709,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
             <!-- 2. NEW POOLS PASSED FEED (Left/Main 8 cols on desktop) -->
-            <section class="lg:col-span-8 space-y-4">
+            <section id="section-pools" class="lg:col-span-8 space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <div>
                   <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
@@ -2680,7 +2729,7 @@
             <aside class="lg:col-span-4 space-y-6">
 
               <!-- 3. WHY DID IT MOVE? PANEL -->
-              <section class="space-y-3.5">
+              <section id="section-why" class="space-y-3.5">
                 <div>
                   <h2 class="text-lg sm:text-xl font-bold text-slate-900">Why Did It Move?</h2>
                   <p class="text-xs sm:text-sm text-slate-600">Plain-English reasons behind sharp 1-hour price swings.</p>
@@ -2691,7 +2740,7 @@
               </section>
 
               <!-- 4. DAILY BRIEF CARD (Phone-Frame Preview) -->
-              <section class="space-y-3">
+              <section id="section-brief" class="space-y-3">
                 <div>
                   <h2 class="text-lg sm:text-xl font-bold text-slate-900">Daily Brief</h2>
                   <p class="text-xs sm:text-sm text-slate-600">Telegram digest preview sent to subscribers.</p>
@@ -2704,7 +2753,17 @@
                   <!-- Telegram-style app header -->
                   <div class="flex items-center justify-between pb-3 mb-3 border-b border-purple-100">
                     <div class="flex items-center gap-2.5">
-                      <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-600 to-teal-500 flex items-center justify-center text-xs font-bold text-white shadow-sm">LT</div>
+                      <div class="w-8 h-8 rounded-full bg-white border border-purple-200 flex items-center justify-center shadow-sm shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 48 48" fill="none">
+                          <circle cx="21" cy="21" r="12.5" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+                          <g fill="url(#solgrad)">
+                            <path d="M12.2 15h14.4l-2.6 3.2h-14.4z"/>
+                            <path d="M13.5 19.4h14.4l-2.6 3.2h-14.4z"/>
+                            <path d="M14.8 23.8h14.4l-2.6 3.2h-14.4z"/>
+                          </g>
+                          <line x1="30.5" y1="30.5" x2="39.5" y2="39.5" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                      </div>
                       <div>
                         <div class="text-xs font-bold text-slate-900">Long Tail Scout Bot</div>
                         <div class="text-[11px] font-medium text-teal-600">Telegram Brief</div>
@@ -2734,6 +2793,26 @@
 
             </aside>
           </div>
+
+          <!-- 6. BOTTOM TAB BAR (mobile) -->
+          <nav class="tabbar" aria-label="Feature tabs">
+            <button type="button" class="tab-item active" data-tab="section-pools">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V21h14V9.5"/></svg>
+              <span>Pools</span>
+            </button>
+            <button type="button" class="tab-item" data-tab="section-movers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg>
+              <span>Movers</span>
+            </button>
+            <button type="button" class="tab-item" data-tab="section-markets">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l5-5 4 4 7-8M15 8h6v6"/></svg>
+              <span>Markets</span>
+            </button>
+            <button type="button" class="tab-item" data-tab="section-brief">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a8 8 0 01-8 8H4l2-3a8 8 0 1115-5z"/></svg>
+              <span>Brief</span>
+            </button>
+          </nav>
 
           <!-- 5. FOOTER -->
           <footer class="mt-10 pt-6 border-t border-purple-200/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
@@ -3003,6 +3082,22 @@
       }
 
       function wireInteractions(data) {
+        // Bottom tab bar: tap to jump to a feature section + scroll spy
+        const tabBtns = [...document.querySelectorAll('.tab-item')];
+        const setActiveTab = (id) => tabBtns.forEach((b) => b.classList.toggle('active', b.dataset.tab === id));
+        tabBtns.forEach((b) => b.addEventListener('click', () => {
+          const el = document.getElementById(b.dataset.tab);
+          if (el) { setActiveTab(b.dataset.tab); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        }));
+        if ('IntersectionObserver' in window && tabBtns.length) {
+          const spy = new IntersectionObserver((entries) => {
+            entries.forEach((en) => { if (en.isIntersecting) setActiveTab(en.target.id); });
+          }, { rootMargin: '-30% 0px -55% 0px' });
+          ['section-pools', 'section-movers', 'section-markets', 'section-brief'].forEach((id) => {
+            const el = document.getElementById(id); if (el) spy.observe(el);
+          });
+        }
+
         // Connect Wallet: real read-only Phantom connect; preview fallback when no wallet
         const walletBtn = document.getElementById('connect-wallet-btn');
         const walletLabel = document.getElementById('wallet-btn-label');

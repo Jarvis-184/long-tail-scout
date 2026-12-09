@@ -4,6 +4,7 @@
   <title>Long Tail Scout — Solana New Pool Dashboard</title>
 
   <!-- Fonts: Inter for UI, JetBrains Mono for all numbers -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239945FF'/%3E%3Cstop offset='1' stop-color='%2314F195'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='21' cy='21' r='12.5' fill='%23fff' stroke='%237c3aed' stroke-width='3'/%3E%3Cg fill='url(%23g)'%3E%3Cpath d='M13 15.5h13l-2.6 3h-13z'/%3E%3Cpath d='M14.3 19.75h13l-2.6 3h-13z'/%3E%3Cpath d='M15.6 24h13l-2.6 3h-13z'/%3E%3C/g%3E%3Cline x1='30.5' y1='30.5' x2='39.5' y2='39.5' stroke='%237c3aed' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -136,6 +137,32 @@
       transform: translateX(-50%) translateY(0);
     }
 
+
+    /* Horizontal overflow guard (mobile browsers incl. desktop-site mode) */
+    html, body { overflow-x: clip; }
+    body { padding-bottom: 84px; }
+    @media (min-width: 1024px) { body { padding-bottom: 0; } }
+
+    /* Bottom tab bar (mobile-first, Binance-style) */
+    .tabbar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      display: flex; gap: 2px;
+      background: #0f172a;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -8px 24px -12px rgba(15, 23, 42, 0.5);
+    }
+    .tab-item {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 7px 2px 5px; border-radius: 12px; border: none; background: transparent;
+      color: #94a3b8; font-size: 10px; font-weight: 600; cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-item svg { width: 20px; height: 20px; }
+    .tab-item.active { color: #14f195; }
+    .tab-item:active { background: rgba(148, 163, 184, 0.12); }
+    @media (min-width: 1024px) { .tabbar { display: none; } }
+
     /* Phone frame subtle styling (light) */
     .phone-frame {
       background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
@@ -160,11 +187,11 @@
        ======================================================================= -->
   <script>
     window.SCOUT_DATA = {
-      "generated_at": "2026-12-09T00:22:27Z",
+      "generated_at": "2026-12-09T00:49:06Z",
       "agent": {
             "status": "OK",
-            "last_run": "2026-12-09T00:22:27Z",
-            "pools_scanned": 100,
+            "last_run": "2026-12-09T00:49:06Z",
+            "pools_scanned": 200,
             "pools_passed": 3
       },
       "filters": {
@@ -182,10 +209,10 @@
                   "symbol": "QUBIT",
                   "name": "QUBIT",
                   "address": "qubit-4",
-                  "price_usd": 0.00016429,
-                  "change_24h_pct": 2025.2,
-                  "volume_24h_usd": 795892,
-                  "market_cap_usd": 156339,
+                  "price_usd": 0.00016475,
+                  "change_24h_pct": 2018.5,
+                  "volume_24h_usd": 800551,
+                  "market_cap_usd": 156698,
                   "image": "https://coin-images.coingecko.com/coins/images/102179373/large/uyhqyxrsqtjlde2gy7uqkfiv2jg4.?1791614357",
                   "sparkline": [
                         8e-06,
@@ -219,10 +246,10 @@
                   "symbol": "STAR",
                   "name": "Starpower",
                   "address": "starpower",
-                  "price_usd": 0.03762363,
-                  "change_24h_pct": 60.3,
-                  "volume_24h_usd": 8756221,
-                  "market_cap_usd": 15174974,
+                  "price_usd": 0.03797504,
+                  "change_24h_pct": 62.9,
+                  "volume_24h_usd": 8947388,
+                  "market_cap_usd": 15320057,
                   "image": "https://coin-images.coingecko.com/coins/images/102173394/large/starpower.png?1779343117",
                   "sparkline": [
                         0.023456,
@@ -256,10 +283,10 @@
                   "symbol": "PORTAL",
                   "name": "Portal",
                   "address": "portal-2",
-                  "price_usd": 0.0170508,
-                  "change_24h_pct": 52.3,
-                  "volume_24h_usd": 55194707,
-                  "market_cap_usd": 15199690,
+                  "price_usd": 0.01701214,
+                  "change_24h_pct": 52.9,
+                  "volume_24h_usd": 54638324,
+                  "market_cap_usd": 15157741,
                   "image": "https://coin-images.coingecko.com/coins/images/35436/large/portal.jpeg?1708590254",
                   "sparkline": [
                         0.011447,
@@ -293,10 +320,10 @@
                   "symbol": "BAN",
                   "name": "Comedian",
                   "address": "comedian",
-                  "price_usd": 0.04825749,
-                  "change_24h_pct": 28.9,
-                  "volume_24h_usd": 8830702,
-                  "market_cap_usd": 48164470,
+                  "price_usd": 0.04765416,
+                  "change_24h_pct": 28.3,
+                  "volume_24h_usd": 8358650,
+                  "market_cap_usd": 47661443,
                   "image": "https://coin-images.coingecko.com/coins/images/51100/large/ban.jpg?1730085215",
                   "sparkline": [
                         0.03719,
@@ -330,10 +357,10 @@
                   "symbol": "ENA",
                   "name": "Ethena",
                   "address": "ethena",
-                  "price_usd": 0.111723,
-                  "change_24h_pct": 26.2,
-                  "volume_24h_usd": 713629431,
-                  "market_cap_usd": 1517841287,
+                  "price_usd": 0.11207,
+                  "change_24h_pct": 27.1,
+                  "volume_24h_usd": 721765814,
+                  "market_cap_usd": 1525521397,
                   "image": "https://coin-images.coingecko.com/coins/images/36530/large/ethena.png?1711701436",
                   "sparkline": [
                         0.08827,
@@ -369,10 +396,10 @@
                   "symbol": "JOB",
                   "name": "DogWifJob",
                   "address": "dogwifjob",
-                  "price_usd": 0.00327024,
-                  "change_24h_pct": -23.4,
-                  "volume_24h_usd": 933005,
-                  "market_cap_usd": 3168123,
+                  "price_usd": 0.00321575,
+                  "change_24h_pct": -23.5,
+                  "volume_24h_usd": 918921,
+                  "market_cap_usd": 3153311,
                   "image": "https://coin-images.coingecko.com/coins/images/102179816/large/dogwifjob.jpg?1793164905",
                   "sparkline": [
                         0.004269,
@@ -406,10 +433,10 @@
                   "symbol": "FLOAT",
                   "name": "FLOAT",
                   "address": "float",
-                  "price_usd": 0.00105568,
-                  "change_24h_pct": -14.1,
-                  "volume_24h_usd": 1204654,
-                  "market_cap_usd": 870824,
+                  "price_usd": 0.00104742,
+                  "change_24h_pct": -17.7,
+                  "volume_24h_usd": 1189414,
+                  "market_cap_usd": 863042,
                   "image": "https://coin-images.coingecko.com/coins/images/102179914/large/b8o2ikjsmltstd4cpe8dd88pfdk1.?1793346521",
                   "sparkline": [
                         0.001224,
@@ -440,13 +467,50 @@
             },
             {
                   "rank": 3,
+                  "symbol": "POIS",
+                  "name": "Pois",
+                  "address": "pois",
+                  "price_usd": 0.00163822,
+                  "change_24h_pct": -15.8,
+                  "volume_24h_usd": 656088,
+                  "market_cap_usd": 1635563,
+                  "image": "https://coin-images.coingecko.com/coins/images/102180479/large/18vhobd3fdm3lqkc24j7aardr33i.?1795935813",
+                  "sparkline": [
+                        0.001898,
+                        0.001886,
+                        0.001848,
+                        0.001839,
+                        0.001741,
+                        0.00177,
+                        0.001796,
+                        0.001656,
+                        0.001606,
+                        0.00162,
+                        0.001575,
+                        0.001606,
+                        0.001726,
+                        0.001724,
+                        0.001662,
+                        0.001747,
+                        0.001575,
+                        0.001542,
+                        0.001591,
+                        0.001647,
+                        0.001665,
+                        0.001657,
+                        0.001648,
+                        0.00175
+                  ]
+            },
+            {
+                  "rank": 4,
                   "symbol": "BLESS",
                   "name": "Bless",
                   "address": "bless-2",
-                  "price_usd": 0.01592623,
+                  "price_usd": 0.01592978,
                   "change_24h_pct": -12.6,
-                  "volume_24h_usd": 12317349,
-                  "market_cap_usd": 29321701,
+                  "volume_24h_usd": 8738211,
+                  "market_cap_usd": 29324982,
                   "image": "https://coin-images.coingecko.com/coins/images/69339/large/Layer_1_%284%29.png?1758523043",
                   "sparkline": [
                         0.018177,
@@ -476,51 +540,14 @@
                   ]
             },
             {
-                  "rank": 4,
-                  "symbol": "UP",
-                  "name": "Unitas",
-                  "address": "unitas",
-                  "price_usd": 0.143429,
-                  "change_24h_pct": -12.3,
-                  "volume_24h_usd": 996146,
-                  "market_cap_usd": 41354287,
-                  "image": "https://coin-images.coingecko.com/coins/images/71531/large/Logo_Mark_200.png?1772722048",
-                  "sparkline": [
-                        0.164982,
-                        0.161692,
-                        0.160773,
-                        0.157823,
-                        0.152473,
-                        0.149559,
-                        0.152056,
-                        0.156196,
-                        0.159114,
-                        0.157339,
-                        0.160577,
-                        0.161456,
-                        0.159516,
-                        0.16031,
-                        0.156646,
-                        0.153559,
-                        0.151264,
-                        0.148175,
-                        0.144688,
-                        0.145924,
-                        0.147321,
-                        0.147516,
-                        0.145723,
-                        0.143539
-                  ]
-            },
-            {
                   "rank": 5,
                   "symbol": "ARC",
                   "name": "AI Rig Complex",
                   "address": "ai-rig-complex",
-                  "price_usd": 0.02980759,
-                  "change_24h_pct": -11.6,
-                  "volume_24h_usd": 2272628,
-                  "market_cap_usd": 29819903,
+                  "price_usd": 0.0294825,
+                  "change_24h_pct": -11.7,
+                  "volume_24h_usd": 2210461,
+                  "market_cap_usd": 29504931,
                   "image": "https://coin-images.coingecko.com/coins/images/52701/large/u312bPNA_400x400.jpg?1734044765",
                   "sparkline": [
                         0.033756,
@@ -556,10 +583,10 @@
                   "symbol": "NVDAB",
                   "name": "NVIDIA (bStocks Tokenized Stock)",
                   "address": "nvidia-bstocks",
-                  "price_usd": 130.16,
-                  "change_24h_pct": -0.3,
-                  "volume_24h_usd": 94352901,
-                  "market_cap_usd": 191174813,
+                  "price_usd": 130.47,
+                  "change_24h_pct": 0.1,
+                  "volume_24h_usd": 94382402,
+                  "market_cap_usd": 191623107,
                   "image": "https://coin-images.coingecko.com/coins/images/102173743/large/nvidia-tokenized-bStocks-nvdab.png?1781196662",
                   "sparkline": [
                         130.207664,
@@ -593,10 +620,10 @@
                   "symbol": "NVDAX",
                   "name": "NVIDIA xStock",
                   "address": "nvidia-xstock",
-                  "price_usd": 130.31,
-                  "change_24h_pct": -0.4,
-                  "volume_24h_usd": 9244993,
-                  "market_cap_usd": 121670033,
+                  "price_usd": 130.58,
+                  "change_24h_pct": -0.2,
+                  "volume_24h_usd": 9212494,
+                  "market_cap_usd": 121960630,
                   "image": "https://coin-images.coingecko.com/coins/images/55633/large/Ticker_NVDA__Company_Name_NVIDIA_Corp__size_200x200_2x.png?1746862704",
                   "sparkline": [
                         130.40575,
@@ -630,10 +657,10 @@
                   "symbol": "SPCXB",
                   "name": "SpaceX (bStocks Tokenized Stock)",
                   "address": "spacex-bstocks-tokenized-stock",
-                  "price_usd": 133.81,
-                  "change_24h_pct": 4.1,
-                  "volume_24h_usd": 20954191,
-                  "market_cap_usd": 117784817,
+                  "price_usd": 134.32,
+                  "change_24h_pct": 4.3,
+                  "volume_24h_usd": 20985432,
+                  "market_cap_usd": 118228511,
                   "image": "https://coin-images.coingecko.com/coins/images/102173888/large/bstocks_spacex.png?1781280362",
                   "sparkline": [
                         127.963052,
@@ -667,10 +694,10 @@
                   "symbol": "CRCLB",
                   "name": "Circle Internet Group (bStocks Tokenized Stock)",
                   "address": "circle-internet-group-bstock",
-                  "price_usd": 46.37,
-                  "change_24h_pct": 1.7,
-                  "volume_24h_usd": 9391347,
-                  "market_cap_usd": 116846108,
+                  "price_usd": 46.58,
+                  "change_24h_pct": 2.6,
+                  "volume_24h_usd": 9467965,
+                  "market_cap_usd": 117355088,
                   "image": "https://coin-images.coingecko.com/coins/images/102173742/large/circle-internet-group-tokenized-bStocks-crclb.png?1781196448",
                   "sparkline": [
                         45.483977,
@@ -704,10 +731,10 @@
                   "symbol": "CRCLX",
                   "name": "Circle xStock",
                   "address": "circle-xstock",
-                  "price_usd": 46.39,
-                  "change_24h_pct": 1.6,
-                  "volume_24h_usd": 6222138,
-                  "market_cap_usd": 100589512,
+                  "price_usd": 46.62,
+                  "change_24h_pct": 2.5,
+                  "volume_24h_usd": 6099064,
+                  "market_cap_usd": 101160191,
                   "image": "https://coin-images.coingecko.com/coins/images/66918/large/CRCLx.png?1751052233",
                   "sparkline": [
                         45.542383,
@@ -745,8 +772,8 @@
                   "address": "figure-heloc",
                   "price_usd": 1.059,
                   "change_24h_pct": 3.9,
-                  "volume_24h_usd": 26394311,
-                  "market_cap_usd": 29429378461,
+                  "volume_24h_usd": 26394037,
+                  "market_cap_usd": 29428905376,
                   "image": "https://coin-images.coingecko.com/coins/images/68480/large/figure.png?1755863954",
                   "sparkline": [
                         1.019175,
@@ -780,10 +807,10 @@
                   "symbol": "LINK",
                   "name": "Chainlink",
                   "address": "chainlink",
-                  "price_usd": 7.28,
-                  "change_24h_pct": -1.9,
-                  "volume_24h_usd": 186174967,
-                  "market_cap_usd": 5579792380,
+                  "price_usd": 7.29,
+                  "change_24h_pct": -1.1,
+                  "volume_24h_usd": 186412776,
+                  "market_cap_usd": 5592718278,
                   "image": "https://coin-images.coingecko.com/coins/images/877/large/Chainlink_Logo_500.png?1760023405",
                   "sparkline": [
                         7.421169,
@@ -817,10 +844,10 @@
                   "symbol": "XLM",
                   "name": "Stellar",
                   "address": "stellar",
-                  "price_usd": 0.121676,
-                  "change_24h_pct": -1.9,
-                  "volume_24h_usd": 95657439,
-                  "market_cap_usd": 4324864021,
+                  "price_usd": 0.121991,
+                  "change_24h_pct": -0.5,
+                  "volume_24h_usd": 94651829,
+                  "market_cap_usd": 4334317012,
                   "image": "https://coin-images.coingecko.com/coins/images/100/large/fmpFRHHQ_400x400.jpg?1735231350",
                   "sparkline": [
                         0.123507,
@@ -854,10 +881,10 @@
                   "symbol": "XAUT",
                   "name": "Tether Gold",
                   "address": "tether-gold",
-                  "price_usd": 3740.85,
-                  "change_24h_pct": -0.3,
-                  "volume_24h_usd": 290858983,
-                  "market_cap_usd": 3026279458,
+                  "price_usd": 3748.88,
+                  "change_24h_pct": 0.2,
+                  "volume_24h_usd": 295957474,
+                  "market_cap_usd": 3032724511,
                   "image": "https://coin-images.coingecko.com/coins/images/10481/large/logo.png?1774627372",
                   "sparkline": [
                         3752.543371,
@@ -892,9 +919,9 @@
                   "name": "Ondo US Dollar Yield",
                   "address": "ondo-us-dollar-yield",
                   "price_usd": 1.16,
-                  "change_24h_pct": 0.1,
-                  "volume_24h_usd": 6745267,
-                  "market_cap_usd": 2361416842,
+                  "change_24h_pct": -0.0,
+                  "volume_24h_usd": 4354500,
+                  "market_cap_usd": 2359570225,
                   "image": "https://coin-images.coingecko.com/coins/images/31700/large/usdy_%281%29.png?1696530524",
                   "sparkline": [
                         1.155561,
@@ -926,27 +953,27 @@
       ],
       "pools": [
             {
-                  "pair": "Slingoor/SOL",
-                  "token_symbol": "Slingoor",
-                  "token_address": "CY95WE8foJSM5NebJBf2qMp9daeBZKWivLJsB2aUGr3v",
-                  "pool_address": "AZsveKMykgaD2U7BuqCWNfADHnQ8ZRWT22tQ6AZqQmaG",
-                  "age_hours": 0.0,
+                  "pair": "NEW/SOL",
+                  "token_symbol": "NEW",
+                  "token_address": "8HkNSKmKhHU6kWtoMPgHf7tch3VwfR8es4fFHNPaxNoN",
+                  "pool_address": "6pR5jnG3VxtN59os99LjbPxPYvPRzLkgoHQRdySWK5Mj",
+                  "age_hours": 0.1,
                   "pool_age_days": 0,
                   "holders": null,
                   "top10_holders_pct": null,
                   "volume_vs_last_week_pct": null,
-                  "coingecko_score": 32.7,
+                  "coingecko_score": null,
                   "health": {
                         "verdict": "Healthy",
                         "sentence": "No red flags spotted in the basics"
                   },
-                  "liquidity_usd": 38175,
-                  "volume_24h_usd": 7671,
-                  "price_change_24h_pct": 83.6,
-                  "txns_24h": 9,
+                  "liquidity_usd": 11617,
+                  "volume_24h_usd": 91348,
+                  "price_change_24h_pct": 83.5,
+                  "txns_24h": 1658,
                   "risk": {
-                        "grade": "A",
-                        "score": 90,
+                        "grade": "B",
+                        "score": 75,
                         "flags": [
                               {
                                     "code": "LOW_GT_SCORE",
@@ -956,20 +983,20 @@
                         ],
                         "reasons": [
                               "No mint authority - supply is fixed",
-                              "Liquidity $38,175 above $5,000 minimum",
-                              "9 transactions in 24h"
+                              "Liquidity $11,617 above $5,000 minimum",
+                              "1,658 transactions in 24h"
                         ]
                   },
                   "links": {
-                        "dexscreener": "https://dexscreener.com/solana/AZsveKMykgaD2U7BuqCWNfADHnQ8ZRWT22tQ6AZqQmaG",
-                        "explorer": "https://solscan.io/token/CY95WE8foJSM5NebJBf2qMp9daeBZKWivLJsB2aUGr3v"
+                        "dexscreener": "https://dexscreener.com/solana/6pR5jnG3VxtN59os99LjbPxPYvPRzLkgoHQRdySWK5Mj",
+                        "explorer": "https://solscan.io/token/8HkNSKmKhHU6kWtoMPgHf7tch3VwfR8es4fFHNPaxNoN"
                   }
             },
             {
-                  "pair": "Cargon/SOL",
-                  "token_symbol": "Cargon",
-                  "token_address": "4m2n2iuqTsGUezDERh9P5F3FDKDChZvU94s2CMCipump",
-                  "pool_address": "Fqogbi14SzQSmBA8wb7aJFS9G7o8PK6Kgbh2pmNK1fYL",
+                  "pair": "Debt/SOL",
+                  "token_symbol": "Debt",
+                  "token_address": "HQXCtCb31iCJBroZboVWztZ7WYcniwiuCxTtV7wtpump",
+                  "pool_address": "B79srK3moQyNyN1LRUF51SoP3U4rJmFUdU3BNCaRoBx2",
                   "age_hours": 0.1,
                   "pool_age_days": 0,
                   "holders": null,
@@ -980,10 +1007,10 @@
                         "verdict": "Healthy",
                         "sentence": "No red flags spotted in the basics"
                   },
-                  "liquidity_usd": 81324,
-                  "volume_24h_usd": 14614,
-                  "price_change_24h_pct": 28.7,
-                  "txns_24h": 103,
+                  "liquidity_usd": 80760,
+                  "volume_24h_usd": 18415,
+                  "price_change_24h_pct": 57.5,
+                  "txns_24h": 154,
                   "risk": {
                         "grade": "B",
                         "score": 75,
@@ -996,34 +1023,34 @@
                         ],
                         "reasons": [
                               "No mint authority - supply is fixed",
-                              "Liquidity $81,324 above $5,000 minimum",
-                              "103 transactions in 24h"
+                              "Liquidity $80,760 above $5,000 minimum",
+                              "154 transactions in 24h"
                         ]
                   },
                   "links": {
-                        "dexscreener": "https://dexscreener.com/solana/Fqogbi14SzQSmBA8wb7aJFS9G7o8PK6Kgbh2pmNK1fYL",
-                        "explorer": "https://solscan.io/token/4m2n2iuqTsGUezDERh9P5F3FDKDChZvU94s2CMCipump"
+                        "dexscreener": "https://dexscreener.com/solana/B79srK3moQyNyN1LRUF51SoP3U4rJmFUdU3BNCaRoBx2",
+                        "explorer": "https://solscan.io/token/HQXCtCb31iCJBroZboVWztZ7WYcniwiuCxTtV7wtpump"
                   }
             },
             {
-                  "pair": "Bitmaxxing/SOL",
-                  "token_symbol": "Bitmaxxing",
-                  "token_address": "2rurJoWQ2dZ6yez9pSgKjKYhSZ5UzsKwfvkDNEviUMZB",
-                  "pool_address": "4rnxtMaWR36eyAQZzifDg9WcyC6vpHULJWXbaWwANiju",
+                  "pair": "Mio/SOL",
+                  "token_symbol": "Mio",
+                  "token_address": "HWEs1a4j6NKtZS3RArh84iA6jthjoJ8v5PzG6vTu2Fne",
+                  "pool_address": "2HnxZCTNKULxgAFzy6BoLTXCcwcSPeYpnfoiBBUvc9Qc",
                   "age_hours": 0.1,
                   "pool_age_days": 0,
                   "holders": null,
                   "top10_holders_pct": null,
                   "volume_vs_last_week_pct": null,
-                  "coingecko_score": 3.1,
+                  "coingecko_score": 5.4,
                   "health": {
                         "verdict": "Healthy",
                         "sentence": "No red flags spotted in the basics"
                   },
-                  "liquidity_usd": 29433,
-                  "volume_24h_usd": 83822,
-                  "price_change_24h_pct": 50.8,
-                  "txns_24h": 807,
+                  "liquidity_usd": 30127,
+                  "volume_24h_usd": 115561,
+                  "price_change_24h_pct": 69.1,
+                  "txns_24h": 1016,
                   "risk": {
                         "grade": "B",
                         "score": 75,
@@ -1036,20 +1063,20 @@
                         ],
                         "reasons": [
                               "No mint authority - supply is fixed",
-                              "Liquidity $29,433 above $5,000 minimum",
-                              "807 transactions in 24h"
+                              "Liquidity $30,127 above $5,000 minimum",
+                              "1,016 transactions in 24h"
                         ]
                   },
                   "links": {
-                        "dexscreener": "https://dexscreener.com/solana/4rnxtMaWR36eyAQZzifDg9WcyC6vpHULJWXbaWwANiju",
-                        "explorer": "https://solscan.io/token/2rurJoWQ2dZ6yez9pSgKjKYhSZ5UzsKwfvkDNEviUMZB"
+                        "dexscreener": "https://dexscreener.com/solana/2HnxZCTNKULxgAFzy6BoLTXCcwcSPeYpnfoiBBUvc9Qc",
+                        "explorer": "https://solscan.io/token/HWEs1a4j6NKtZS3RArh84iA6jthjoJ8v5PzG6vTu2Fne"
                   }
             }
       ],
       "movers": [],
       "brief": {
             "date": "2026-12-09",
-            "text": "Scanned 100 new Solana pools. 3 passed.\nSafest: Slingoor/SOL (A, liq $38.2k)."
+            "text": "Scanned 200 new Solana pools. 3 passed.\nSafest: NEW/SOL (B, liq $11.6k)."
       }
 };
   </script>
@@ -1084,9 +1111,15 @@
               <div class="flex items-center gap-3.5">
                 <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-600 to-teal-500 p-[2px] shrink-0 shadow-md shadow-purple-500/20">
                   <div class="w-full h-full rounded-[14px] bg-white flex items-center justify-center">
-                    <svg class="w-6 h-6 text-purple-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"></path>
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M11 8v6M8 11h6"></path>
+                    <svg class="w-6 h-6" viewBox="0 0 48 48" fill="none">
+                      <defs><linearGradient id="solgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs>
+                      <circle cx="21" cy="21" r="12.5" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+                      <g fill="url(#solgrad)">
+                        <path d="M12.2 15h14.4l-2.6 3.2h-14.4z"/>
+                        <path d="M13.5 19.4h14.4l-2.6 3.2h-14.4z"/>
+                        <path d="M14.8 23.8h14.4l-2.6 3.2h-14.4z"/>
+                      </g>
+                      <line x1="30.5" y1="30.5" x2="39.5" y2="39.5" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
                     </svg>
                   </div>
                 </div>
@@ -2673,7 +2706,17 @@
                   <!-- Telegram-style app header -->
                   <div class="flex items-center justify-between pb-3 mb-3 border-b border-purple-100">
                     <div class="flex items-center gap-2.5">
-                      <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-600 to-teal-500 flex items-center justify-center text-xs font-bold text-white shadow-sm">LT</div>
+                      <div class="w-8 h-8 rounded-full bg-white border border-purple-200 flex items-center justify-center shadow-sm shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 48 48" fill="none">
+                          <circle cx="21" cy="21" r="12.5" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+                          <g fill="url(#solgrad)">
+                            <path d="M12.2 15h14.4l-2.6 3.2h-14.4z"/>
+                            <path d="M13.5 19.4h14.4l-2.6 3.2h-14.4z"/>
+                            <path d="M14.8 23.8h14.4l-2.6 3.2h-14.4z"/>
+                          </g>
+                          <line x1="30.5" y1="30.5" x2="39.5" y2="39.5" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                      </div>
                       <div>
                         <div class="text-xs font-bold text-slate-900">Long Tail Scout Bot</div>
                         <div class="text-[11px] font-medium text-teal-600">Telegram Brief</div>
@@ -3041,7 +3084,7 @@
         };
 
         return `
-          <section class="glass-card rounded-3xl p-4 sm:p-5 mb-6">
+          <section id="section-markets" class="glass-card rounded-3xl p-4 sm:p-5 mb-6">
             <div class="mb-3">
               <h2 class="text-base sm:text-lg font-bold text-slate-900">Tokenized Stocks &amp; RWA</h2>
               <p class="text-xs text-slate-500 mt-0.5">Top tokenized equities and real-world-asset tokens by market cap, with 24h change</p>
@@ -3088,7 +3131,7 @@
         };
 
         return `
-          <section class="glass-card rounded-3xl p-4 sm:p-5 mb-6">
+          <section id="section-movers" class="glass-card rounded-3xl p-4 sm:p-5 mb-6">
             <div class="mb-3">
               <h2 class="text-base sm:text-lg font-bold text-slate-900">Top 5 Movers (24h)</h2>
               <p class="text-xs text-slate-500 mt-0.5">Biggest 24-hour climbers (Top Up) and pullbacks (Top Down) on Solana</p>
@@ -3184,9 +3227,15 @@
               <div class="flex items-center gap-3.5">
                 <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-600 to-teal-500 p-[2px] shrink-0 shadow-md shadow-purple-500/20">
                   <div class="w-full h-full rounded-[14px] bg-white flex items-center justify-center">
-                    <svg class="w-6 h-6 text-purple-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M11 8v6M8 11h6" />
+                    <svg class="w-6 h-6" viewBox="0 0 48 48" fill="none">
+                      <defs><linearGradient id="solgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs>
+                      <circle cx="21" cy="21" r="12.5" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+                      <g fill="url(#solgrad)">
+                        <path d="M12.2 15h14.4l-2.6 3.2h-14.4z"/>
+                        <path d="M13.5 19.4h14.4l-2.6 3.2h-14.4z"/>
+                        <path d="M14.8 23.8h14.4l-2.6 3.2h-14.4z"/>
+                      </g>
+                      <line x1="30.5" y1="30.5" x2="39.5" y2="39.5" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
                     </svg>
                   </div>
                 </div>
@@ -3278,7 +3327,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
             <!-- 2. NEW POOLS PASSED FEED (Left/Main 8 cols on desktop) -->
-            <section class="lg:col-span-8 space-y-4">
+            <section id="section-pools" class="lg:col-span-8 space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <div>
                   <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
@@ -3298,7 +3347,7 @@
             <aside class="lg:col-span-4 space-y-6">
 
               <!-- 3. WHY DID IT MOVE? PANEL -->
-              <section class="space-y-3.5">
+              <section id="section-why" class="space-y-3.5">
                 <div>
                   <h2 class="text-lg sm:text-xl font-bold text-slate-900">Why Did It Move?</h2>
                   <p class="text-xs sm:text-sm text-slate-600">Plain-English reasons behind sharp 1-hour price swings.</p>
@@ -3309,7 +3358,7 @@
               </section>
 
               <!-- 4. DAILY BRIEF CARD (Phone-Frame Preview) -->
-              <section class="space-y-3">
+              <section id="section-brief" class="space-y-3">
                 <div>
                   <h2 class="text-lg sm:text-xl font-bold text-slate-900">Daily Brief</h2>
                   <p class="text-xs sm:text-sm text-slate-600">Telegram digest preview sent to subscribers.</p>
@@ -3322,7 +3371,17 @@
                   <!-- Telegram-style app header -->
                   <div class="flex items-center justify-between pb-3 mb-3 border-b border-purple-100">
                     <div class="flex items-center gap-2.5">
-                      <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-600 to-teal-500 flex items-center justify-center text-xs font-bold text-white shadow-sm">LT</div>
+                      <div class="w-8 h-8 rounded-full bg-white border border-purple-200 flex items-center justify-center shadow-sm shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 48 48" fill="none">
+                          <circle cx="21" cy="21" r="12.5" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+                          <g fill="url(#solgrad)">
+                            <path d="M12.2 15h14.4l-2.6 3.2h-14.4z"/>
+                            <path d="M13.5 19.4h14.4l-2.6 3.2h-14.4z"/>
+                            <path d="M14.8 23.8h14.4l-2.6 3.2h-14.4z"/>
+                          </g>
+                          <line x1="30.5" y1="30.5" x2="39.5" y2="39.5" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                      </div>
                       <div>
                         <div class="text-xs font-bold text-slate-900">Long Tail Scout Bot</div>
                         <div class="text-[11px] font-medium text-teal-600">Telegram Brief</div>
@@ -3352,6 +3411,26 @@
 
             </aside>
           </div>
+
+          <!-- 6. BOTTOM TAB BAR (mobile) -->
+          <nav class="tabbar" aria-label="Feature tabs">
+            <button type="button" class="tab-item active" data-tab="section-pools">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V21h14V9.5"/></svg>
+              <span>Pools</span>
+            </button>
+            <button type="button" class="tab-item" data-tab="section-movers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg>
+              <span>Movers</span>
+            </button>
+            <button type="button" class="tab-item" data-tab="section-markets">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l5-5 4 4 7-8M15 8h6v6"/></svg>
+              <span>Markets</span>
+            </button>
+            <button type="button" class="tab-item" data-tab="section-brief">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a8 8 0 01-8 8H4l2-3a8 8 0 1115-5z"/></svg>
+              <span>Brief</span>
+            </button>
+          </nav>
 
           <!-- 5. FOOTER -->
           <footer class="mt-10 pt-6 border-t border-purple-200/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
@@ -3621,6 +3700,22 @@
       }
 
       function wireInteractions(data) {
+        // Bottom tab bar: tap to jump to a feature section + scroll spy
+        const tabBtns = [...document.querySelectorAll('.tab-item')];
+        const setActiveTab = (id) => tabBtns.forEach((b) => b.classList.toggle('active', b.dataset.tab === id));
+        tabBtns.forEach((b) => b.addEventListener('click', () => {
+          const el = document.getElementById(b.dataset.tab);
+          if (el) { setActiveTab(b.dataset.tab); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        }));
+        if ('IntersectionObserver' in window && tabBtns.length) {
+          const spy = new IntersectionObserver((entries) => {
+            entries.forEach((en) => { if (en.isIntersecting) setActiveTab(en.target.id); });
+          }, { rootMargin: '-30% 0px -55% 0px' });
+          ['section-pools', 'section-movers', 'section-markets', 'section-brief'].forEach((id) => {
+            const el = document.getElementById(id); if (el) spy.observe(el);
+          });
+        }
+
         // Connect Wallet: real read-only Phantom connect; preview fallback when no wallet
         const walletBtn = document.getElementById('connect-wallet-btn');
         const walletLabel = document.getElementById('wallet-btn-label');
