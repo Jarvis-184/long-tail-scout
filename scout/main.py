@@ -4,6 +4,8 @@ import datetime as dt
 import json
 import os
 
+import requests
+
 from . import brief, config, movers, render, risk, solana_rpc
 from .coingecko import CoinGecko
 
@@ -208,7 +210,45 @@ def market_panels(cg):
     return valid, gainers, losers
 
 
-def category_panels(cg, limit=5):
+FX_CCYS = ("EUR", "IDR", "GBP", "JPY")
+
+def fx_rates():
+    """Free no-key daily FX reference rates, USD base. Frankfurter (ECB), fallback er-api."""
+    try:
+        j = requests.get("https://api.frankfurter.app/latest",
+                         params={"from": "USD", "to": ",".join(FX_CCYS)}, timeout=15).json()
+        rates = {"USD": 1.0}
+        rates.update({k: float(v) for k, v in (j.get("rates") or {}).items()})
+        return {"base": "USD", "rates": rates, "updated": j.get("date"),
+                "source": "ECB daily reference via Frankfurter"}
+    except Exception:
+        pass
+    try:
+        j = requests.get("https://open.er-api.com/v6/latest/USD", timeout=15).json()
+        allr = j.get("rates") or {}
+        rates = {"USD": 1.0}
+        for k in FX_CCYS:
+            if k in allr:
+                rates[k] = float(allr[k])
+        return {"base": "USD", "rates": rates,
+                "updated": j.get("time_last_update_utc"), "source": "open.er-api.com"}
+    except Exception:
+        return {"base": "USD", "rates": {"USD": 1.0}, "updated": None, "source": None}
+
+
+def top_market_panel(cg, limit=10):
+    """Top crypto by market cap (BTC, ETH, ...) with 24h change + sparkline."""
+    try:
+        mkts = cg._get("/coins/markets", vs_currency="usd", order="market_cap_desc",
+                       per_page=limit, page=1, price_change_percentage="24h",
+                       sparkline="true")
+        valid = [c for c in mkts if c.get("price_change_percentage_24h") is not None]
+        return _panel(valid[:limit])
+    except Exception:
+        return []
+
+
+def category_panels(cg, limit=10):
     """Tokenized stocks (xStocks) and RWA categories, top by market cap."""
     out = {}
     for key, category in (("tokenized_stocks", "tokenized-stock"),
@@ -265,6 +305,7 @@ def run(render_site=True, template="web/template.html", out="dist/index.html"):
     categories = category_panels(cg)
     mvrs = movers_panel(cg, valid)
     trending = trending_panel(cg)
+    topmkt = top_market_panel(cg)
     now = dt.datetime.now(dt.timezone.utc)
     stats = {"status": "OK", "last_run": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
              "pools_scanned": scanned, "pools_passed": len(passed)}
@@ -278,6 +319,8 @@ def run(render_site=True, template="web/template.html", out="dist/index.html"):
                     "blocked_flags": config.BLOCKED_FLAGS},
         "top_gainers_24h": gainers,
         "top_losers_24h": losers,
+        "fx": fx_rates(),
+        "top_market": topmkt,
         "tokenized_stocks": categories["tokenized_stocks"],
         "rwa_assets": categories["rwa_assets"],
         "pools": passed,

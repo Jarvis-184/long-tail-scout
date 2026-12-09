@@ -1,4 +1,5 @@
-<html lang="en"><head>
+<html lang="en" class="notranslate" translate="no"><head>
+<meta name="google" content="notranslate">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Long Tail Scout — Solana New Pool Dashboard</title>
@@ -2244,24 +2245,32 @@
           .replace(/'/g, '&#39;');
       }
 
+      const CCY_META = { USD: { sym: '$' }, EUR: { sym: '\u20ac' }, IDR: { sym: 'Rp' }, GBP: { sym: '\u00a3' }, JPY: { sym: '\u00a5' } };
+      function fxRate() {
+        const r = (window.__FXR || {})[window.__CCY || 'USD'];
+        return (typeof r === 'number' && r > 0) ? r : 1;
+      }
+      function ccySym() { return (CCY_META[window.__CCY || 'USD'] || CCY_META.USD).sym; }
+
       function formatUSD(n) {
-        const num = Number(n) || 0;
-        return '$' + num.toLocaleString('en-US', { maximumFractionDigits: 0 });
+        const num = (Number(n) || 0) * fxRate();
+        return ccySym() + num.toLocaleString('en-US', { maximumFractionDigits: 0 });
       }
 
       function formatCompactUSD(n) {
-        const num = Number(n) || 0;
-        if (num >= 1e9) return '$' + (num / 1e9).toFixed(2) + 'B';
-        if (num >= 1e6) return '$' + (num / 1e6).toFixed(2) + 'M';
-        if (num >= 1e3) return '$' + (num / 1e3).toFixed(1) + 'K';
-        return '$' + num.toLocaleString('en-US', { maximumFractionDigits: 0 });
+        const num = (Number(n) || 0) * fxRate();
+        if (num >= 1e9) return ccySym() + (num / 1e9).toFixed(2) + 'B';
+        if (num >= 1e6) return ccySym() + (num / 1e6).toFixed(2) + 'M';
+        if (num >= 1e3) return ccySym() + (num / 1e3).toFixed(1) + 'K';
+        return ccySym() + num.toLocaleString('en-US', { maximumFractionDigits: num >= 1 ? 0 : 2 });
       }
 
       function formatTokenPrice(n) {
-        const num = Number(n) || 0;
-        if (num >= 1) return '$' + num.toFixed(2);
-        if (num >= 0.01) return '$' + num.toFixed(4);
-        return '$' + num.toFixed(4);
+        const num = (Number(n) || 0) * fxRate();
+        if (num >= 1000) return ccySym() + num.toLocaleString('en-US', { maximumFractionDigits: 0 });
+        if (num >= 1) return ccySym() + num.toFixed(2);
+        if (num >= 0.01) return ccySym() + num.toFixed(4);
+        return ccySym() + num.toFixed(4);
       }
 
       function formatPct(n) {
@@ -2436,6 +2445,46 @@
       }
 
 
+      function renderTopMarketSection(items, offX = 0) {
+        const list = Array.isArray(items) ? items : [];
+        const colRows = (items) => items.map((it) => {
+          const i = list.indexOf(it);
+          const chg = Number(it.change_24h_pct) || 0;
+          const up = chg >= 0;
+          const changeColor = up ? 'text-emerald-600' : 'text-rose-600';
+          const logo = it.image
+            ? `<img src="${escapeHtml(it.image)}" alt="${escapeHtml(it.symbol)} logo" loading="lazy" onerror="this.style.display='none'" class="w-5 h-5 rounded-full border border-slate-200 bg-white shrink-0">`
+            : '';
+          return `
+            <div class="flex items-center gap-1.5 py-1.5 cursor-pointer" role="button" data-detail="${offX + i}" data-search="${escapeHtml(String(it.symbol) + ' ' + String(it.name || ''))}" data-star-key="${escapeHtml(String(it.symbol) + '|' + String(it.address || ''))}">
+              ${logo}
+              <span class="font-bold text-xs text-slate-900 truncate min-w-0" title="${escapeHtml(it.name || '')}">${escapeHtml(it.symbol)}</span>
+              <span class="num text-[9px] text-slate-400 shrink-0 hidden min-[380px]:inline">${escapeHtml(formatTokenPrice(it.price_usd))}</span>
+              <div class="flex-1"></div>
+              <div class="shrink-0 hidden min-[420px]:block">${renderSparklineSVG(it.sparkline, up, 40, 16)}</div>
+              <span class="num text-[11px] font-bold ${changeColor} shrink-0">${formatPct(chg)}</span>
+            </div>
+          `;
+        }).join('');
+        const half = Math.ceil(list.length / 2);
+        const cols = list.length
+          ? `<div class="grid grid-cols-2 gap-3">
+              <div class="divide-y divide-slate-200/70">${colRows(list.slice(0, half))}</div>
+              <div class="divide-y divide-slate-200/70">${colRows(list.slice(half))}</div>
+            </div>`
+          : '<p class="text-xs text-slate-500 py-1.5">Market data unavailable right now. Updates on the next scan.</p>';
+
+        return `
+          <section id="section-markets" class="glass-card rounded-3xl p-4 sm:p-5 mb-6">
+            <div class="mb-3">
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">Top 10 Crypto by Market Cap</h2>
+              <p class="text-xs text-slate-500 mt-0.5">The biggest coins overall (Bitcoin, Ethereum, ...) with 24h change</p>
+            </div>
+            ${cols}
+          </section>
+        `;
+      }
+
       function renderCategoryMoversSection(tokenizedStocks, rwaAssets, offS = 0, offR = 0) {
         const col = (items, label, chipBg, chipColor, off) => {
           const list = (Array.isArray(items) ? items : []).slice(0, 5);
@@ -2469,7 +2518,7 @@
         };
 
         return `
-          <section id="section-markets" class="glass-card rounded-3xl p-4 sm:p-5 mb-6">
+          <section id="section-rwa" class="glass-card rounded-3xl p-4 sm:p-5 mb-6">
             <div class="mb-3">
               <h2 class="text-base sm:text-lg font-bold text-slate-900">Tokenized Stocks &amp; RWA</h2>
               <p class="text-xs text-slate-500 mt-0.5">Top tokenized equities and real-world-asset tokens by market cap, with 24h change</p>
@@ -2482,6 +2531,18 @@
         `;
       }
 
+
+      function renderGradeLegend() {
+        const item = (g, range, meaning) => `<span class="inline-flex items-center gap-1"><span class="inline-flex items-center justify-center w-4 h-4 rounded-md text-[9px] font-bold border ${GRADE_META[g].badgeBg}">${g}</span><span class="num">${range}</span> ${meaning}</span>`;
+        return `
+          <div class="mt-2.5 pt-2 border-t border-slate-200/70 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[10px] text-slate-500">
+            <span class="font-semibold text-slate-600">Safety grades:</span>
+            ${item('A', '88-100', 'safest')}
+            ${item('B', '75-87', 'mostly solid')}
+            ${item('C', '55-74', 'caution')}
+            ${item('D', '0-54', 'high risk, avoid')}
+          </div>`;
+      }
 
       function renderLPSection(pools, offP = 0, source = 'passed') {
         const list = Array.isArray(pools) ? pools : [];
@@ -2510,8 +2571,8 @@
               </div>
               <div class="flex-1"></div>
               <div class="text-right shrink-0">
-                <div class="num text-[11px] font-bold ${ratio >= 1 ? 'text-emerald-600' : ratio >= 0.3 ? 'text-amber-600' : 'text-slate-500'}" title="24h volume / liquidity: higher means more fee income per LP dollar, usually with more volatility">V/L ${ratio.toFixed(2)}</div>
-                <div class="num text-[10px] text-slate-500">swing ${chg.toFixed(1)}%</div>
+                <div class="num text-[11px] font-bold ${ratio >= 1 ? 'text-emerald-600' : ratio >= 0.3 ? 'text-amber-600' : 'text-slate-500'}" title="24h volume / liquidity: higher means more fee income per LP dollar, usually with more volatility">V/L ${ratio >= 100 ? '>99' : ratio.toFixed(2)}</div>
+                <div class="num text-[10px] text-slate-500">swing ${chg > 999 ? '>999' : chg.toFixed(1)}%</div>
               </div>
               ${lk.dexscreener ? `<a href="${escapeHtml(lk.dexscreener)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 border border-purple-200 text-[10px] font-semibold text-purple-800" data-no-detail>Open pool</a>` : ''}
             </div>
@@ -2527,6 +2588,7 @@
                 : 'Numbers Solana liquidity providers check first: liquidity, 24h volume, volume/liquidity ratio (fee-yield hint) and price swing, for pools that passed the safety filter'}</p>
             </div>
             <div class="divide-y divide-slate-200/70">${rows}</div>
+            ${renderGradeLegend()}
             <div class="mt-3.5 rounded-2xl bg-amber-50 border border-amber-200 p-3 text-[11px] leading-relaxed text-amber-900">
               <strong>Impermanent loss:</strong> if one token in the pair moves a lot against the other, your LP position can be worth less than simply holding. High V/L ratios often come with the biggest swings. ${source === 'trending' ? 'Trending pools are shown by activity, not safety - a good grade is never a guarantee.' : 'Only pass-filtered pools are shown, but a good grade is not a guarantee.'}
             </div>
@@ -2643,11 +2705,16 @@
 
         const agent = data.agent || {};
         const filters = data.filters || {};
+        const fx = data.fx || {};
+        window.__FXR = fx.rates && Object.keys(fx.rates).length ? fx.rates : { USD: 1 };
+        try { window.__CCY = localStorage.getItem('lts-ccy') || 'USD'; } catch { window.__CCY = 'USD'; }
+        if (!window.__FXR[window.__CCY]) window.__CCY = 'USD';
         const pools = Array.isArray(data.pools) ? data.pools : [];
         const trending = Array.isArray(data.trending_pools) ? data.trending_pools : [];
         const movers = Array.isArray(data.movers) ? data.movers : [];
         const gainers = Array.isArray(data.top_gainers_24h) ? data.top_gainers_24h : [];
         const losers = Array.isArray(data.top_losers_24h) ? data.top_losers_24h : [];
+        const topMarket = Array.isArray(data.top_market) ? data.top_market : [];
         const tokenizedStocks = Array.isArray(data.tokenized_stocks) ? data.tokenized_stocks : [];
         const rwaAssets = Array.isArray(data.rwa_assets) ? data.rwa_assets : [];
         const brief = data.brief || {};
@@ -2661,6 +2728,7 @@
         }) - 1;
         const offG = DETAILS.length; gainers.forEach((it) => regMarket(it, 'gainer'));
         const offL = DETAILS.length; losers.forEach((it) => regMarket(it, 'loser'));
+        const offX = DETAILS.length; topMarket.forEach((it) => regMarket(it, 'market'));
         const offS = DETAILS.length; tokenizedStocks.forEach((it) => regMarket(it, 'stock'));
         const offR = DETAILS.length; rwaAssets.forEach((it) => regMarket(it, 'rwa'));
         const offM = DETAILS.length; movers.forEach((mv) => DETAILS.push({
@@ -2751,7 +2819,15 @@
                       <span class="text-emerald-600">${formatInt(agent.pools_passed)}</span>
                     </div>
                   </div>
+                  <div class="rounded-2xl bg-slate-50/85 border border-slate-200/80 px-3 py-2">
+                    <div class="text-[11px] uppercase tracking-wider text-slate-500 font-medium">Currency</div>
+                    <select id="ccy-select" aria-label="Display currency"
+                      class="bg-transparent num text-xs sm:text-sm font-bold text-slate-800 mt-0.5 focus:outline-none cursor-pointer">
+                      ${Object.keys(window.__FXR).map((c) => `<option value="${c}" ${c === window.__CCY ? 'selected' : ''}>${c}</option>`).join('')}
+                    </select>
+                  </div>
                 </div>
+                ${fx.updated ? `<p class="text-[10px] text-slate-400 mt-1.5">Prices converted from USD${fx.source ? ' · rates: ' + escapeHtml(fx.source) + ', ' + escapeHtml(fx.updated) : ''}</p>` : ''}
 
                 <button id="connect-wallet-btn" type="button" class="solana-gradient-btn min-h-[44px] px-4 py-2.5 rounded-2xl text-sm font-semibold text-white inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer shadow-sm">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -2765,6 +2841,9 @@
           </header>
 
           <!-- TOP MOVERS: TOP UP (gainers) & TOP DOWN (losers) SIDE BY SIDE -->
+          <!-- TOP 10 CRYPTO BY MARKET CAP (first panel) -->
+          ${renderTopMarketSection(topMarket, offX)}
+
           ${renderTopMoversSection(gainers, losers, offG, offL)}
 
           <!-- TOKENIZED STOCKS & RWA: ONE TWO-COLUMN COMPACT PANEL -->
@@ -2850,6 +2929,7 @@
                     <p class="text-xs text-slate-600 mt-1 leading-relaxed">That is the filter doing its job: ${formatInt(Number(agent.pools_scanned) || 0)} pools were scanned and none met the liquidity, volume and holder-safety rules yet. New pools launch every few minutes, so check back after the next scan. The Movers and Markets panels below still show live Solana data.</p>
                   </div>`}
               </div>
+              ${renderGradeLegend()}
 
               ${trending.length ? `
               <div class="rounded-3xl bg-white border border-slate-200 p-4">
@@ -2975,6 +3055,10 @@
             <button type="button" class="tab-item" data-tab="section-markets">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l5-5 4 4 7-8M15 8h6v6"/></svg>
               <span>Markets</span>
+            </button>
+            <button type="button" class="tab-item" data-tab="section-rwa">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V10l7-6 7 6v11M9.5 21v-5h5v5"/></svg>
+              <span>RWA</span>
             </button>
             <button type="button" class="tab-item" data-tab="section-lp">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3s6 6.6 6 11a6 6 0 11-12 0c0-4.4 6-11 6-11z"/></svg>
@@ -3264,6 +3348,15 @@
         };
         tickAgo(); setInterval(tickAgo, 30000);
 
+        // Currency selector: save choice, re-render keeping scroll position
+        const ccySel = document.getElementById('ccy-select');
+        if (ccySel) ccySel.addEventListener('change', () => {
+          try { localStorage.setItem('lts-ccy', ccySel.value); } catch {}
+          const y = window.scrollY;
+          renderDashboard();
+          window.scrollTo(0, y);
+        });
+
         // Token search + starred filter across all [data-search] rows
         const searchEl = document.getElementById('token-search');
         const starBtn = document.getElementById('star-filter');
@@ -3379,7 +3472,7 @@
           const spy = new IntersectionObserver((entries) => {
             entries.forEach((en) => { if (en.isIntersecting) setActiveTab(en.target.id); });
           }, { rootMargin: '-30% 0px -55% 0px' });
-          ['section-pools', 'section-movers', 'section-markets', 'section-lp', 'section-brief'].forEach((id) => {
+          ['section-pools', 'section-movers', 'section-markets', 'section-rwa', 'section-lp', 'section-brief'].forEach((id) => {
             const el = document.getElementById(id); if (el) spy.observe(el);
           });
         }
