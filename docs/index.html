@@ -143,6 +143,9 @@
     body { padding-bottom: 84px; }
     @media (min-width: 1024px) { body { padding-bottom: 0; } }
 
+    /* Watchlist star marker */
+    [data-star-key].starred { box-shadow: inset 2.5px 0 0 #f59e0b; border-radius: 6px; }
+
     /* Bottom tab bar (mobile-first, Binance-style) */
     .tabbar {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
@@ -187,17 +190,17 @@
        ======================================================================= -->
   <script>
     window.SCOUT_DATA = {
-      "generated_at": "2026-12-09T00:49:06Z",
+      "generated_at": "2026-12-09T00:56:17Z",
       "agent": {
             "status": "OK",
-            "last_run": "2026-12-09T00:49:06Z",
+            "last_run": "2026-12-09T00:56:17Z",
             "pools_scanned": 200,
-            "pools_passed": 3
+            "pools_passed": 0
       },
       "filters": {
             "max_pool_age_hours": 48,
-            "min_liquidity_usd": 5000,
-            "min_volume_usd": 1000,
+            "min_liquidity_usd": 10000,
+            "min_volume_usd": 2500,
             "blocked_flags": [
                   "MINT_AUTHORITY_ACTIVE",
                   "FREEZE_AUTHORITY_ACTIVE"
@@ -209,10 +212,10 @@
                   "symbol": "QUBIT",
                   "name": "QUBIT",
                   "address": "qubit-4",
-                  "price_usd": 0.00016475,
-                  "change_24h_pct": 2018.5,
-                  "volume_24h_usd": 800551,
-                  "market_cap_usd": 156698,
+                  "price_usd": 0.00016447,
+                  "change_24h_pct": 2020.0,
+                  "volume_24h_usd": 799205,
+                  "market_cap_usd": 156454,
                   "image": "https://coin-images.coingecko.com/coins/images/102179373/large/uyhqyxrsqtjlde2gy7uqkfiv2jg4.?1791614357",
                   "sparkline": [
                         8e-06,
@@ -246,10 +249,10 @@
                   "symbol": "STAR",
                   "name": "Starpower",
                   "address": "starpower",
-                  "price_usd": 0.03797504,
-                  "change_24h_pct": 62.9,
-                  "volume_24h_usd": 8947388,
-                  "market_cap_usd": 15320057,
+                  "price_usd": 0.03657725,
+                  "change_24h_pct": 56.9,
+                  "volume_24h_usd": 8693668,
+                  "market_cap_usd": 14753028,
                   "image": "https://coin-images.coingecko.com/coins/images/102173394/large/starpower.png?1779343117",
                   "sparkline": [
                         0.023456,
@@ -283,10 +286,10 @@
                   "symbol": "PORTAL",
                   "name": "Portal",
                   "address": "portal-2",
-                  "price_usd": 0.01701214,
-                  "change_24h_pct": 52.9,
-                  "volume_24h_usd": 54638324,
-                  "market_cap_usd": 15157741,
+                  "price_usd": 0.016999,
+                  "change_24h_pct": 52.6,
+                  "volume_24h_usd": 55029802,
+                  "market_cap_usd": 15146919,
                   "image": "https://coin-images.coingecko.com/coins/images/35436/large/portal.jpeg?1708590254",
                   "sparkline": [
                         0.011447,
@@ -320,10 +323,10 @@
                   "symbol": "BAN",
                   "name": "Comedian",
                   "address": "comedian",
-                  "price_usd": 0.04765416,
-                  "change_24h_pct": 28.3,
-                  "volume_24h_usd": 8358650,
-                  "market_cap_usd": 47661443,
+                  "price_usd": 0.04772804,
+                  "change_24h_pct": 28.5,
+                  "volume_24h_usd": 9997580,
+                  "market_cap_usd": 47726222,
                   "image": "https://coin-images.coingecko.com/coins/images/51100/large/ban.jpg?1730085215",
                   "sparkline": [
                         0.03719,
@@ -357,10 +360,10 @@
                   "symbol": "ENA",
                   "name": "Ethena",
                   "address": "ethena",
-                  "price_usd": 0.11207,
-                  "change_24h_pct": 27.1,
-                  "volume_24h_usd": 721765814,
-                  "market_cap_usd": 1525521397,
+                  "price_usd": 0.111966,
+                  "change_24h_pct": 27.2,
+                  "volume_24h_usd": 724904388,
+                  "market_cap_usd": 1522043805,
                   "image": "https://coin-images.coingecko.com/coins/images/36530/large/ethena.png?1711701436",
                   "sparkline": [
                         0.08827,
@@ -396,10 +399,10 @@
                   "symbol": "JOB",
                   "name": "DogWifJob",
                   "address": "dogwifjob",
-                  "price_usd": 0.00321575,
-                  "change_24h_pct": -23.5,
-                  "volume_24h_usd": 918921,
-                  "market_cap_usd": 3153311,
+                  "price_usd": 0.00320974,
+                  "change_24h_pct": -23.4,
+                  "volume_24h_usd": 919868,
+                  "market_cap_usd": 3126616,
                   "image": "https://coin-images.coingecko.com/coins/images/102179816/large/dogwifjob.jpg?1793164905",
                   "sparkline": [
                         0.004269,
@@ -433,10 +436,10 @@
                   "symbol": "FLOAT",
                   "name": "FLOAT",
                   "address": "float",
-                  "price_usd": 0.00104742,
-                  "change_24h_pct": -17.7,
-                  "volume_24h_usd": 1189414,
-                  "market_cap_usd": 863042,
+                  "price_usd": 0.00104537,
+                  "change_24h_pct": -17.2,
+                  "volume_24h_usd": 1189192,
+                  "market_cap_usd": 862000,
                   "image": "https://coin-images.coingecko.com/coins/images/102179914/large/b8o2ikjsmltstd4cpe8dd88pfdk1.?1793346521",
                   "sparkline": [
                         0.001224,
@@ -470,10 +473,10 @@
                   "symbol": "POIS",
                   "name": "Pois",
                   "address": "pois",
-                  "price_usd": 0.00163822,
-                  "change_24h_pct": -15.8,
-                  "volume_24h_usd": 656088,
-                  "market_cap_usd": 1635563,
+                  "price_usd": 0.00163651,
+                  "change_24h_pct": -16.9,
+                  "volume_24h_usd": 654813,
+                  "market_cap_usd": 1633845,
                   "image": "https://coin-images.coingecko.com/coins/images/102180479/large/18vhobd3fdm3lqkc24j7aardr33i.?1795935813",
                   "sparkline": [
                         0.001898,
@@ -507,10 +510,10 @@
                   "symbol": "BLESS",
                   "name": "Bless",
                   "address": "bless-2",
-                  "price_usd": 0.01592978,
-                  "change_24h_pct": -12.6,
-                  "volume_24h_usd": 8738211,
-                  "market_cap_usd": 29324982,
+                  "price_usd": 0.01592196,
+                  "change_24h_pct": -13.4,
+                  "volume_24h_usd": 8536173,
+                  "market_cap_usd": 29322937,
                   "image": "https://coin-images.coingecko.com/coins/images/69339/large/Layer_1_%284%29.png?1758523043",
                   "sparkline": [
                         0.018177,
@@ -544,10 +547,10 @@
                   "symbol": "ARC",
                   "name": "AI Rig Complex",
                   "address": "ai-rig-complex",
-                  "price_usd": 0.0294825,
-                  "change_24h_pct": -11.7,
-                  "volume_24h_usd": 2210461,
-                  "market_cap_usd": 29504931,
+                  "price_usd": 0.02938635,
+                  "change_24h_pct": -12.3,
+                  "volume_24h_usd": 2201919,
+                  "market_cap_usd": 29385814,
                   "image": "https://coin-images.coingecko.com/coins/images/52701/large/u312bPNA_400x400.jpg?1734044765",
                   "sparkline": [
                         0.033756,
@@ -583,10 +586,10 @@
                   "symbol": "NVDAB",
                   "name": "NVIDIA (bStocks Tokenized Stock)",
                   "address": "nvidia-bstocks",
-                  "price_usd": 130.47,
-                  "change_24h_pct": 0.1,
-                  "volume_24h_usd": 94382402,
-                  "market_cap_usd": 191623107,
+                  "price_usd": 130.18,
+                  "change_24h_pct": -0.0,
+                  "volume_24h_usd": 93940229,
+                  "market_cap_usd": 191229526,
                   "image": "https://coin-images.coingecko.com/coins/images/102173743/large/nvidia-tokenized-bStocks-nvdab.png?1781196662",
                   "sparkline": [
                         130.207664,
@@ -620,10 +623,10 @@
                   "symbol": "NVDAX",
                   "name": "NVIDIA xStock",
                   "address": "nvidia-xstock",
-                  "price_usd": 130.58,
+                  "price_usd": 130.34,
                   "change_24h_pct": -0.2,
-                  "volume_24h_usd": 9212494,
-                  "market_cap_usd": 121960630,
+                  "volume_24h_usd": 9165721,
+                  "market_cap_usd": 121732025,
                   "image": "https://coin-images.coingecko.com/coins/images/55633/large/Ticker_NVDA__Company_Name_NVIDIA_Corp__size_200x200_2x.png?1746862704",
                   "sparkline": [
                         130.40575,
@@ -657,10 +660,10 @@
                   "symbol": "SPCXB",
                   "name": "SpaceX (bStocks Tokenized Stock)",
                   "address": "spacex-bstocks-tokenized-stock",
-                  "price_usd": 134.32,
-                  "change_24h_pct": 4.3,
-                  "volume_24h_usd": 20985432,
-                  "market_cap_usd": 118228511,
+                  "price_usd": 134.01,
+                  "change_24h_pct": 4.1,
+                  "volume_24h_usd": 21612338,
+                  "market_cap_usd": 117962062,
                   "image": "https://coin-images.coingecko.com/coins/images/102173888/large/bstocks_spacex.png?1781280362",
                   "sparkline": [
                         127.963052,
@@ -694,10 +697,10 @@
                   "symbol": "CRCLB",
                   "name": "Circle Internet Group (bStocks Tokenized Stock)",
                   "address": "circle-internet-group-bstock",
-                  "price_usd": 46.58,
-                  "change_24h_pct": 2.6,
-                  "volume_24h_usd": 9467965,
-                  "market_cap_usd": 117355088,
+                  "price_usd": 46.48,
+                  "change_24h_pct": 2.3,
+                  "volume_24h_usd": 9448322,
+                  "market_cap_usd": 117108155,
                   "image": "https://coin-images.coingecko.com/coins/images/102173742/large/circle-internet-group-tokenized-bStocks-crclb.png?1781196448",
                   "sparkline": [
                         45.483977,
@@ -731,10 +734,10 @@
                   "symbol": "CRCLX",
                   "name": "Circle xStock",
                   "address": "circle-xstock",
-                  "price_usd": 46.62,
-                  "change_24h_pct": 2.5,
-                  "volume_24h_usd": 6099064,
-                  "market_cap_usd": 101160191,
+                  "price_usd": 46.5,
+                  "change_24h_pct": 2.2,
+                  "volume_24h_usd": 6188816,
+                  "market_cap_usd": 100897403,
                   "image": "https://coin-images.coingecko.com/coins/images/66918/large/CRCLx.png?1751052233",
                   "sparkline": [
                         45.542383,
@@ -772,8 +775,8 @@
                   "address": "figure-heloc",
                   "price_usd": 1.059,
                   "change_24h_pct": 3.9,
-                  "volume_24h_usd": 26394037,
-                  "market_cap_usd": 29428905376,
+                  "volume_24h_usd": 26394139,
+                  "market_cap_usd": 29429052802,
                   "image": "https://coin-images.coingecko.com/coins/images/68480/large/figure.png?1755863954",
                   "sparkline": [
                         1.019175,
@@ -809,8 +812,8 @@
                   "address": "chainlink",
                   "price_usd": 7.29,
                   "change_24h_pct": -1.1,
-                  "volume_24h_usd": 186412776,
-                  "market_cap_usd": 5592718278,
+                  "volume_24h_usd": 186161257,
+                  "market_cap_usd": 5592373694,
                   "image": "https://coin-images.coingecko.com/coins/images/877/large/Chainlink_Logo_500.png?1760023405",
                   "sparkline": [
                         7.421169,
@@ -844,10 +847,10 @@
                   "symbol": "XLM",
                   "name": "Stellar",
                   "address": "stellar",
-                  "price_usd": 0.121991,
-                  "change_24h_pct": -0.5,
-                  "volume_24h_usd": 94651829,
-                  "market_cap_usd": 4334317012,
+                  "price_usd": 0.122084,
+                  "change_24h_pct": -0.3,
+                  "volume_24h_usd": 94206001,
+                  "market_cap_usd": 4338902192,
                   "image": "https://coin-images.coingecko.com/coins/images/100/large/fmpFRHHQ_400x400.jpg?1735231350",
                   "sparkline": [
                         0.123507,
@@ -881,10 +884,10 @@
                   "symbol": "XAUT",
                   "name": "Tether Gold",
                   "address": "tether-gold",
-                  "price_usd": 3748.88,
-                  "change_24h_pct": 0.2,
-                  "volume_24h_usd": 295957474,
-                  "market_cap_usd": 3032724511,
+                  "price_usd": 3747.89,
+                  "change_24h_pct": 0.3,
+                  "volume_24h_usd": 294319012,
+                  "market_cap_usd": 3032023220,
                   "image": "https://coin-images.coingecko.com/coins/images/10481/large/logo.png?1774627372",
                   "sparkline": [
                         3752.543371,
@@ -918,10 +921,10 @@
                   "symbol": "USDY",
                   "name": "Ondo US Dollar Yield",
                   "address": "ondo-us-dollar-yield",
-                  "price_usd": 1.16,
-                  "change_24h_pct": -0.0,
-                  "volume_24h_usd": 4354500,
-                  "market_cap_usd": 2359570225,
+                  "price_usd": 1.15,
+                  "change_24h_pct": -0.2,
+                  "volume_24h_usd": 6508214,
+                  "market_cap_usd": 2358002520,
                   "image": "https://coin-images.coingecko.com/coins/images/31700/large/usdy_%281%29.png?1696530524",
                   "sparkline": [
                         1.155561,
@@ -951,132 +954,11 @@
                   ]
             }
       ],
-      "pools": [
-            {
-                  "pair": "NEW/SOL",
-                  "token_symbol": "NEW",
-                  "token_address": "8HkNSKmKhHU6kWtoMPgHf7tch3VwfR8es4fFHNPaxNoN",
-                  "pool_address": "6pR5jnG3VxtN59os99LjbPxPYvPRzLkgoHQRdySWK5Mj",
-                  "age_hours": 0.1,
-                  "pool_age_days": 0,
-                  "holders": null,
-                  "top10_holders_pct": null,
-                  "volume_vs_last_week_pct": null,
-                  "coingecko_score": null,
-                  "health": {
-                        "verdict": "Healthy",
-                        "sentence": "No red flags spotted in the basics"
-                  },
-                  "liquidity_usd": 11617,
-                  "volume_24h_usd": 91348,
-                  "price_change_24h_pct": 83.5,
-                  "txns_24h": 1658,
-                  "risk": {
-                        "grade": "B",
-                        "score": 75,
-                        "flags": [
-                              {
-                                    "code": "LOW_GT_SCORE",
-                                    "label": "Low GT score",
-                                    "severity": "medium"
-                              }
-                        ],
-                        "reasons": [
-                              "No mint authority - supply is fixed",
-                              "Liquidity $11,617 above $5,000 minimum",
-                              "1,658 transactions in 24h"
-                        ]
-                  },
-                  "links": {
-                        "dexscreener": "https://dexscreener.com/solana/6pR5jnG3VxtN59os99LjbPxPYvPRzLkgoHQRdySWK5Mj",
-                        "explorer": "https://solscan.io/token/8HkNSKmKhHU6kWtoMPgHf7tch3VwfR8es4fFHNPaxNoN"
-                  }
-            },
-            {
-                  "pair": "Debt/SOL",
-                  "token_symbol": "Debt",
-                  "token_address": "HQXCtCb31iCJBroZboVWztZ7WYcniwiuCxTtV7wtpump",
-                  "pool_address": "B79srK3moQyNyN1LRUF51SoP3U4rJmFUdU3BNCaRoBx2",
-                  "age_hours": 0.1,
-                  "pool_age_days": 0,
-                  "holders": null,
-                  "top10_holders_pct": null,
-                  "volume_vs_last_week_pct": null,
-                  "coingecko_score": 7.7,
-                  "health": {
-                        "verdict": "Healthy",
-                        "sentence": "No red flags spotted in the basics"
-                  },
-                  "liquidity_usd": 80760,
-                  "volume_24h_usd": 18415,
-                  "price_change_24h_pct": 57.5,
-                  "txns_24h": 154,
-                  "risk": {
-                        "grade": "B",
-                        "score": 75,
-                        "flags": [
-                              {
-                                    "code": "LOW_GT_SCORE",
-                                    "label": "Low GT score",
-                                    "severity": "medium"
-                              }
-                        ],
-                        "reasons": [
-                              "No mint authority - supply is fixed",
-                              "Liquidity $80,760 above $5,000 minimum",
-                              "154 transactions in 24h"
-                        ]
-                  },
-                  "links": {
-                        "dexscreener": "https://dexscreener.com/solana/B79srK3moQyNyN1LRUF51SoP3U4rJmFUdU3BNCaRoBx2",
-                        "explorer": "https://solscan.io/token/HQXCtCb31iCJBroZboVWztZ7WYcniwiuCxTtV7wtpump"
-                  }
-            },
-            {
-                  "pair": "Mio/SOL",
-                  "token_symbol": "Mio",
-                  "token_address": "HWEs1a4j6NKtZS3RArh84iA6jthjoJ8v5PzG6vTu2Fne",
-                  "pool_address": "2HnxZCTNKULxgAFzy6BoLTXCcwcSPeYpnfoiBBUvc9Qc",
-                  "age_hours": 0.1,
-                  "pool_age_days": 0,
-                  "holders": null,
-                  "top10_holders_pct": null,
-                  "volume_vs_last_week_pct": null,
-                  "coingecko_score": 5.4,
-                  "health": {
-                        "verdict": "Healthy",
-                        "sentence": "No red flags spotted in the basics"
-                  },
-                  "liquidity_usd": 30127,
-                  "volume_24h_usd": 115561,
-                  "price_change_24h_pct": 69.1,
-                  "txns_24h": 1016,
-                  "risk": {
-                        "grade": "B",
-                        "score": 75,
-                        "flags": [
-                              {
-                                    "code": "LOW_GT_SCORE",
-                                    "label": "Low GT score",
-                                    "severity": "medium"
-                              }
-                        ],
-                        "reasons": [
-                              "No mint authority - supply is fixed",
-                              "Liquidity $30,127 above $5,000 minimum",
-                              "1,016 transactions in 24h"
-                        ]
-                  },
-                  "links": {
-                        "dexscreener": "https://dexscreener.com/solana/2HnxZCTNKULxgAFzy6BoLTXCcwcSPeYpnfoiBBUvc9Qc",
-                        "explorer": "https://solscan.io/token/HWEs1a4j6NKtZS3RArh84iA6jthjoJ8v5PzG6vTu2Fne"
-                  }
-            }
-      ],
+      "pools": [],
       "movers": [],
       "brief": {
             "date": "2026-12-09",
-            "text": "Scanned 200 new Solana pools. 3 passed.\nSafest: NEW/SOL (B, liq $11.6k)."
+            "text": "Scanned 200 new Solana pools. 0 passed."
       }
 };
   </script>
@@ -3051,10 +2933,10 @@
       }
 
 
-      function renderCategoryMoversSection(tokenizedStocks, rwaAssets) {
-        const col = (items, label, chipBg, chipColor) => {
+      function renderCategoryMoversSection(tokenizedStocks, rwaAssets, offS = 0, offR = 0) {
+        const col = (items, label, chipBg, chipColor, off) => {
           const list = (Array.isArray(items) ? items : []).slice(0, 5);
-          const rows = list.length ? list.map((item) => {
+          const rows = list.length ? list.map((item, ri) => {
             const chg = Number(item.change_24h_pct) || 0;
             const up = chg >= 0;
             const changeColor = up ? 'text-emerald-600' : 'text-rose-600';
@@ -3062,7 +2944,7 @@
               ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.symbol)} logo" loading="lazy" onerror="this.style.display='none'" class="w-5 h-5 rounded-full border border-slate-200 bg-white shrink-0">`
               : '';
             return `
-              <div class="flex items-center gap-1.5 py-1.5">
+              <div class="flex items-center gap-1.5 py-1.5 cursor-pointer" role="button" data-detail="${off + ri}" data-search="${escapeHtml(String(item.symbol) + ' ' + String(item.name || ''))}" data-star-key="${escapeHtml(String(item.symbol) + '|' + String(item.address || ''))}">
                 ${logo}
                 <span class="font-bold text-xs text-slate-900 truncate min-w-0" title="${escapeHtml(item.name)}">${escapeHtml(item.symbol)}</span>
                 <div class="flex-1"></div>
@@ -3090,26 +2972,70 @@
               <p class="text-xs text-slate-500 mt-0.5">Top tokenized equities and real-world-asset tokens by market cap, with 24h change</p>
             </div>
             <div class="grid grid-cols-2 gap-3">
-              ${col(tokenizedStocks, 'Stocks', 'bg-sky-100 border-sky-200', 'text-sky-700')}
-              ${col(rwaAssets, 'RWA', 'bg-amber-100 border-amber-200', 'text-amber-700')}
+              ${col(tokenizedStocks, 'Stocks', 'bg-sky-100 border-sky-200', 'text-sky-700', offS)}
+              ${col(rwaAssets, 'RWA', 'bg-amber-100 border-amber-200', 'text-amber-700', offR)}
             </div>
           </section>
         `;
       }
 
-      function renderTopMoversSection(gainers, losers) {
-        const col = (items, isUp) => {
+
+      function renderLPSection(pools, offP = 0) {
+        const list = Array.isArray(pools) ? pools : [];
+        const rows = list.length ? list.map((pl, i) => {
+          const r = pl.risk || {};
+          const grade = String(r.grade || 'C').toUpperCase();
+          const gm = GRADE_META[grade] || GRADE_META.C;
+          const liq = Number(pl.liquidity_usd) || 0;
+          const vol = Number(pl.volume_24h_usd) || 0;
+          const ratio = liq > 0 ? vol / liq : 0;
+          const chg = Math.abs(Number(pl.price_change_24h_pct) || 0);
+          const lk = pl.links || {};
+          return `
+            <div class="flex items-center gap-2 py-2 cursor-pointer" role="button" data-detail="${offP + i}" data-search="${escapeHtml(String(pl.pair))}" data-star-key="${escapeHtml(String(pl.pair) + '|' + String(pl.token_address || ''))}">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-[11px] font-bold border ${gm.badgeBg} shrink-0">${grade}</span>
+              <div class="min-w-0">
+                <div class="font-bold text-xs text-slate-900 truncate">${escapeHtml(pl.pair)}</div>
+                <div class="num text-[10px] text-slate-500">Liq ${formatCompactUSD(liq)} · Vol ${formatCompactUSD(vol)}</div>
+              </div>
+              <div class="flex-1"></div>
+              <div class="text-right shrink-0">
+                <div class="num text-[11px] font-bold ${ratio >= 1 ? 'text-emerald-600' : ratio >= 0.3 ? 'text-amber-600' : 'text-slate-500'}" title="24h volume / liquidity: higher means more fee income per LP dollar, usually with more volatility">V/L ${ratio.toFixed(2)}</div>
+                <div class="num text-[10px] text-slate-500">swing ${chg.toFixed(1)}%</div>
+              </div>
+              ${lk.dexscreener ? `<a href="${escapeHtml(lk.dexscreener)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 border border-purple-200 text-[10px] font-semibold text-purple-800" data-no-detail>Open pool</a>` : ''}
+            </div>
+          `;
+        }).join('') : '<p class="text-xs text-slate-500 py-1.5">No pools passed the safety filter right now, so there is nothing LP-worthy to show. This panel updates on the next scan.</p>';
+
+        return `
+          <section id="section-lp" class="glass-card rounded-3xl p-4 sm:p-5 mb-6">
+            <div class="mb-3">
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">LP Helper</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Numbers Solana liquidity providers check first: liquidity, 24h volume, volume/liquidity ratio (fee-yield hint) and price swing, for pools that passed the safety filter</p>
+            </div>
+            <div class="divide-y divide-slate-200/70">${rows}</div>
+            <div class="mt-3.5 rounded-2xl bg-amber-50 border border-amber-200 p-3 text-[11px] leading-relaxed text-amber-900">
+              <strong>Impermanent loss:</strong> if one token in the pair moves a lot against the other, your LP position can be worth less than simply holding. High V/L ratios often come with the biggest swings. Only pass-filtered pools are shown, but a good grade is not a guarantee.
+            </div>
+            <p class="mt-2.5 text-[10px] text-slate-400">Display only: no wallet connection, no custody, no transactions. Not investment advice.</p>
+          </section>
+        `;
+      }
+
+      function renderTopMoversSection(gainers, losers, offG = 0, offL = 0) {
+        const col = (items, isUp, off) => {
           const list = Array.isArray(items) ? items : [];
           const headColor = isUp ? 'text-emerald-700' : 'text-rose-700';
           const headBg = isUp ? 'bg-emerald-100 border-emerald-200' : 'bg-rose-100 border-rose-200';
-          const rows = list.map((item) => {
+          const rows = list.map((item, ri) => {
             const chg = Number(item.change_24h_pct) || 0;
             const changeColor = isUp ? 'text-emerald-600' : 'text-rose-600';
             const logo = item.image
               ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.symbol)} logo" loading="lazy" onerror="this.style.display='none'" class="w-5 h-5 rounded-full border border-slate-200 bg-white shrink-0">`
               : '';
             return `
-              <div class="flex items-center gap-1.5 py-1.5">
+              <div class="flex items-center gap-1.5 py-1.5 cursor-pointer" role="button" data-detail="${off + ri}" data-search="${escapeHtml(String(item.symbol) + ' ' + String(item.name || ''))}" data-star-key="${escapeHtml(String(item.symbol) + '|' + String(item.address || ''))}">
                 ${logo}
                 <span class="font-bold text-xs text-slate-900 truncate min-w-0" title="${escapeHtml(item.name)}">${escapeHtml(item.symbol)}</span>
                 <div class="flex-1"></div>
@@ -3137,8 +3063,8 @@
               <p class="text-xs text-slate-500 mt-0.5">Biggest 24-hour climbers (Top Up) and pullbacks (Top Down) on Solana</p>
             </div>
             <div class="grid grid-cols-2 gap-3">
-              ${col(gainers, true)}
-              ${col(losers, false)}
+              ${col(gainers, true, offG)}
+              ${col(losers, false, offL)}
             </div>
           </section>
         `;
@@ -3213,6 +3139,37 @@
         const rwaAssets = Array.isArray(data.rwa_assets) ? data.rwa_assets : [];
         const brief = data.brief || {};
 
+        // Unified detail registry for tap-to-open rows (markets, movers, LP)
+        const DETAILS = [];
+        const regMarket = (it, kind) => DETAILS.push({
+          kind, symbol: it.symbol, name: it.name || it.symbol, image: it.image || null,
+          price: it.price_usd, chg: Number(it.change_24h_pct) || 0,
+          spark: it.sparkline || [], mcap: it.market_cap_usd, vol: it.volume_24h_usd,
+        }) - 1;
+        const offG = DETAILS.length; gainers.forEach((it) => regMarket(it, 'gainer'));
+        const offL = DETAILS.length; losers.forEach((it) => regMarket(it, 'loser'));
+        const offS = DETAILS.length; tokenizedStocks.forEach((it) => regMarket(it, 'stock'));
+        const offR = DETAILS.length; rwaAssets.forEach((it) => regMarket(it, 'rwa'));
+        const offM = DETAILS.length; movers.forEach((mv) => DETAILS.push({
+          kind: 'mover', symbol: mv.symbol, name: mv.name || mv.symbol, image: mv.image || null,
+          chg: Number(mv.change_1h_pct) || 0, chgLabel: '1h',
+          reasons: Array.isArray(mv.explanation) ? mv.explanation : [],
+          sources: Array.isArray(mv.sources) ? mv.sources : [],
+        }));
+        data.__DETAILS = DETAILS;
+        const offP = DETAILS.length; pools.forEach((pl) => {
+          const r = pl.risk || {}; const lk = pl.links || {};
+          const liq = Number(pl.liquidity_usd) || 0; const vol = Number(pl.volume_24h_usd) || 0;
+          DETAILS.push({
+            kind: 'pool', symbol: pl.pair, name: pl.pair, image: null,
+            grade: String(r.grade || 'C').toUpperCase(), score: Number(r.score) || 0,
+            liq, vol, ratio: liq > 0 ? vol / liq : 0,
+            chg: Number(pl.price_change_24h_pct) || 0, txns: pl.txns_24h,
+            age: pl.age_hours, top10: pl.top10_holders_pct, gt: pl.coingecko_score,
+            dexUrl: lk.dexscreener || null, explorerUrl: lk.explorer || null,
+          });
+        });
+
         const isOk = String(agent.status || '').toUpperCase() === 'OK';
         const statusBadgeClass = isOk
           ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
@@ -3257,6 +3214,7 @@
                   <div class="rounded-2xl bg-purple-50/70 border border-purple-200/70 px-3.5 py-2">
                     <div class="text-[11px] uppercase tracking-wider text-slate-500 font-medium">Last Run</div>
                     <div class="num text-xs sm:text-sm font-semibold text-slate-800 mt-0.5">${escapeHtml(formatTimeUTC(agent.last_run))}</div>
+                    <div id="updated-ago" class="text-[11px] text-teal-600 font-medium mt-0.5"></div>
                   </div>
                   <div class="rounded-2xl bg-purple-50/70 border border-purple-200/70 px-3.5 py-2">
                     <div class="text-[11px] uppercase tracking-wider text-slate-500 font-medium">Scanned &rarr; Passed</div>
@@ -3280,10 +3238,13 @@
           </header>
 
           <!-- TOP MOVERS: TOP UP (gainers) & TOP DOWN (losers) SIDE BY SIDE -->
-          ${renderTopMoversSection(gainers, losers)}
+          ${renderTopMoversSection(gainers, losers, offG, offL)}
 
           <!-- TOKENIZED STOCKS & RWA: ONE TWO-COLUMN COMPACT PANEL -->
-          ${renderCategoryMoversSection(tokenizedStocks, rwaAssets)}
+          ${renderCategoryMoversSection(tokenizedStocks, rwaAssets, offS, offR)}
+
+          <!-- LP HELPER: ADD-LIQUIDITY NUMBERS FOR SOLANA LPs -->
+          ${renderLPSection(pools, offP)}
 
           <!-- BEGINNER-FRIENDLY "HOW TO READ THIS" INTRO -->
           <section class="glass-card rounded-3xl p-4 sm:p-5 mb-7 border-purple-200/80">
@@ -3338,8 +3299,29 @@
                 </div>
               </div>
 
+              <div class="flex items-center gap-2">
+                <div class="relative flex-1">
+                  <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+                  <input id="token-search" type="search" placeholder="Search token name or symbol..." autocomplete="off"
+                    class="w-full min-h-[40px] pl-9 pr-3 rounded-2xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-400">
+                </div>
+                <button id="star-filter" type="button" aria-pressed="false"
+                  class="min-h-[40px] px-3 rounded-2xl bg-white border border-slate-200 text-xs font-semibold text-slate-600 inline-flex items-center gap-1.5 cursor-pointer">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6-5.4-2.9L6.6 19.7l1.1-6L3.2 9.4l6.1-.8L12 3z"/></svg>
+                  <span>Starred</span>
+                </button>
+              </div>
+              <p id="search-empty" class="hidden text-xs text-slate-500 px-1">No tokens match. Try another name or symbol, or clear the starred filter.</p>
+
               <div class="space-y-4" id="pools-list">
-                ${pools.map((pool, idx) => renderPoolCard(pool, idx)).join('')}
+                ${pools.length ? pools.map((pool, idx) => renderPoolCard(pool, idx)).join('') : `
+                  <div class="rounded-3xl bg-white border border-slate-200 p-5 text-center">
+                    <div class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-emerald-50 border border-emerald-200 mb-2.5">
+                      <svg class="w-5 h-5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.6 2A9.6 9.6 0 1112 2.4 9.6 9.6 0 0121.6 12z"/></svg>
+                    </div>
+                    <p class="text-sm font-bold text-slate-900">No new pools passed the safety bar in this scan</p>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">That is the filter doing its job: ${formatInt(Number(agent.pools_scanned) || 0)} pools were scanned and none met the liquidity, volume and holder-safety rules yet. New pools launch every few minutes, so check back after the next scan. The Movers and Markets panels below still show live Solana data.</p>
+                  </div>`}
               </div>
             </section>
 
@@ -3412,6 +3394,15 @@
             </aside>
           </div>
 
+          <!-- 5b. TOKEN DETAIL SHEET (tap a row) -->
+          <div id="detail-sheet" class="hidden fixed inset-0 z-50">
+            <div class="absolute inset-0 bg-slate-900/40" data-close-detail></div>
+            <div class="absolute left-0 right-0 bottom-0 max-w-md mx-auto bg-white rounded-t-3xl p-4 pb-6 max-h-[85vh] overflow-y-auto shadow-2xl" role="dialog" aria-modal="true">
+              <div class="w-10 h-1 rounded-full bg-slate-300 mx-auto mb-3.5"></div>
+              <div id="detail-content"></div>
+            </div>
+          </div>
+
           <!-- 6. BOTTOM TAB BAR (mobile) -->
           <nav class="tabbar" aria-label="Feature tabs">
             <button type="button" class="tab-item active" data-tab="section-pools">
@@ -3425,6 +3416,10 @@
             <button type="button" class="tab-item" data-tab="section-markets">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l5-5 4 4 7-8M15 8h6v6"/></svg>
               <span>Markets</span>
+            </button>
+            <button type="button" class="tab-item" data-tab="section-lp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3s6 6.6 6 11a6 6 0 11-12 0c0-4.4 6-11 6-11z"/></svg>
+              <span>LP</span>
             </button>
             <button type="button" class="tab-item" data-tab="section-brief">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a8 8 0 01-8 8H4l2-3a8 8 0 1115-5z"/></svg>
@@ -3463,7 +3458,7 @@
         const volWeekClass = volWeek >= 0 ? 'text-emerald-600' : 'text-red-600';
 
         return `
-          <article class="glass-card rounded-3xl p-4 sm:p-5">
+          <article class="glass-card rounded-3xl p-4 sm:p-5" data-search="${escapeHtml(String(pool.pair))}" data-star-key="${escapeHtml(String(pool.pair) + '|' + String(pool.token_address || ''))}">
             <!-- Colored Health Banner -->
             <div class="mb-4 px-3.5 py-2.5 rounded-2xl border ${healthStyle.banner} flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${healthStyle.badge} self-start sm:self-auto shrink-0">
@@ -3700,6 +3695,115 @@
       }
 
       function wireInteractions(data) {
+        // "Updated X min ago" under Last Run
+        const agoEl = document.getElementById('updated-ago');
+        const genAt = Date.parse((data && data.generated_at) || '');
+        const tickAgo = () => {
+          if (!agoEl || !genAt) return;
+          const mins = Math.max(0, Math.round((Date.now() - genAt) / 60000));
+          agoEl.textContent = mins < 1 ? 'Updated just now' : mins === 1 ? 'Updated 1 min ago' : mins < 60 ? `Updated ${mins} min ago` : `Updated ${Math.round(mins / 60)}h ago`;
+        };
+        tickAgo(); setInterval(tickAgo, 30000);
+
+        // Token search + starred filter across all [data-search] rows
+        const searchEl = document.getElementById('token-search');
+        const starBtn = document.getElementById('star-filter');
+        const emptyMsg = document.getElementById('search-empty');
+        let starOnly = false;
+        const getWatch = () => { try { return JSON.parse(localStorage.getItem('lts-watchlist') || '[]'); } catch { return []; } };
+        const setWatch = (v) => { try { localStorage.setItem('lts-watchlist', JSON.stringify(v)); } catch {} };
+        const paintStars = () => {
+          const w = new Set(getWatch());
+          document.querySelectorAll('[data-star-key]').forEach((el) => el.classList.toggle('starred', w.has(el.dataset.starKey)));
+        };
+        const applyFilter = () => {
+          const q = (searchEl && searchEl.value || '').trim().toLowerCase();
+          const w = new Set(getWatch());
+          let visible = 0;
+          document.querySelectorAll('[data-search]').forEach((el) => {
+            const okQ = !q || el.dataset.search.toLowerCase().includes(q);
+            const okS = !starOnly || w.has(el.dataset.starKey || '');
+            const show = okQ && okS;
+            el.style.display = show ? '' : 'none';
+            if (show) visible++;
+          });
+          if (emptyMsg) emptyMsg.classList.toggle('hidden', visible > 0 || (!q && !starOnly));
+        };
+        if (searchEl) searchEl.addEventListener('input', applyFilter);
+        if (starBtn) starBtn.addEventListener('click', () => {
+          starOnly = !starOnly;
+          starBtn.setAttribute('aria-pressed', String(starOnly));
+          starBtn.classList.toggle('bg-amber-50', starOnly);
+          starBtn.classList.toggle('border-amber-300', starOnly);
+          starBtn.classList.toggle('text-amber-800', starOnly);
+          applyFilter();
+        });
+        paintStars();
+
+        // Token detail sheet (tap a compact row)
+        const sheet = document.getElementById('detail-sheet');
+        const sheetBody = document.getElementById('detail-content');
+        const closeSheet = () => { if (sheet) sheet.classList.add('hidden'); };
+        const openDetail = (i, starKey = '') => {
+          const d = (data.__DETAILS || [])[i];
+          if (!d || !sheet || !sheetBody) return;
+          const gm = d.grade ? (GRADE_META[d.grade] || GRADE_META.C) : null;
+          const chgColor = (Number(d.chg) || 0) >= 0 ? 'text-emerald-600' : 'text-rose-600';
+          const stat = (label, val) => `<div class="rounded-xl bg-slate-50 border border-slate-200 px-2.5 py-2"><div class="text-[10px] uppercase tracking-wider text-slate-500">${label}</div><div class="num text-sm font-bold text-slate-900 mt-0.5">${val}</div></div>`;
+          sheetBody.innerHTML = `
+            <div class="flex items-center gap-3">
+              ${d.image ? `<img src="${escapeHtml(d.image)}" alt="${escapeHtml(d.symbol)} logo" class="w-10 h-10 rounded-full border border-slate-200 bg-white" onerror="this.style.display='none'">` : ''}
+              <div class="min-w-0">
+                <div class="text-base font-bold text-slate-900 truncate">${escapeHtml(d.symbol)}</div>
+                <div class="text-xs text-slate-500 truncate">${escapeHtml(d.name || '')}</div>
+              </div>
+              <div class="flex-1"></div>
+              ${gm ? `<span class="inline-flex items-center justify-center px-2.5 py-1 rounded-xl text-xs font-bold border ${gm.badgeBg}">Grade ${d.grade} · ${d.score}/100</span>` : `<span class="num text-lg font-bold ${chgColor}">${formatPct(Number(d.chg) || 0)}${d.chgLabel ? ' ' + d.chgLabel : ''}</span>`}
+            </div>
+            ${d.spark && d.spark.length > 2 ? `<div class="mt-3.5">${renderSparklineSVG(d.spark, (Number(d.chg) || 0) >= 0, 220, 48)}</div>` : ''}
+            <div class="grid grid-cols-2 gap-2 mt-3.5">
+              ${d.price != null ? stat('Price', formatTokenPrice(d.price)) : ''}
+              ${d.chg != null && d.grade ? stat('24h change', `<span class="${chgColor}">${formatPct(Number(d.chg) || 0)}</span>`) : ''}
+              ${d.liq != null ? stat('Liquidity', formatCompactUSD(d.liq)) : ''}
+              ${d.vol != null ? stat('24h volume', formatCompactUSD(d.vol)) : ''}
+              ${d.mcap != null ? stat('Market cap', formatCompactUSD(d.mcap)) : ''}
+              ${d.ratio != null ? stat('Vol/Liq (24h)', Number(d.ratio).toFixed(2)) : ''}
+              ${d.txns != null ? stat('24h trades', escapeHtml(String(d.txns))) : ''}
+              ${d.age != null ? stat('Pool age', escapeHtml(String(d.age)) + 'h') : ''}
+            </div>
+            ${Array.isArray(d.reasons) && d.reasons.length ? `<ul class="mt-3.5 space-y-1.5 text-xs text-slate-700">${d.reasons.map((r) => `<li class="flex items-start gap-2"><span class="text-purple-500 font-bold mt-0.5">&bull;</span><span>${escapeHtml(r)}</span></li>`).join('')}</ul>` : ''}
+            ${Array.isArray(d.sources) && d.sources.length ? `<div class="mt-3 flex flex-wrap gap-2">${d.sources.map((src) => `<a href="${escapeHtml(src.url || '#')}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2.5 py-1 rounded-xl bg-purple-50 border border-purple-200 text-[11px] font-medium text-purple-800">${escapeHtml(src.label)}</a>`).join('')}</div>` : ''}
+            ${d.dexUrl ? `<a href="${escapeHtml(d.dexUrl)}" target="_blank" rel="noopener noreferrer" class="mt-3.5 w-full min-h-[40px] rounded-2xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-xs font-semibold text-purple-900 inline-flex items-center justify-center gap-2">Open pool on DexScreener</a>` : ''}
+            ${d.explorerUrl ? `<a href="${escapeHtml(d.explorerUrl)}" target="_blank" rel="noopener noreferrer" class="mt-2 w-full min-h-[40px] rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 inline-flex items-center justify-center gap-2">Inspect token on Solscan</a>` : ''}
+          `;
+          sheet.classList.remove('hidden');
+          if (starKey) {
+            const starred = getWatch().includes(starKey);
+            const sb = document.createElement('button');
+            sb.type = 'button';
+            sb.className = 'watch-star mt-3 w-full min-h-[40px] rounded-2xl border text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer ' + (starred ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-white border-slate-200 text-slate-600');
+            sb.dataset.starKey = starKey;
+            sb.innerHTML = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="' + (starred ? '#f59e0b' : 'none') + '" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6-5.4-2.9L6.6 19.7l1.1-6L3.2 9.4l6.1-.8L12 3z"/></svg><span>' + (starred ? 'Starred in watchlist' : 'Add to watchlist') + '</span>';
+            sheetBody.appendChild(sb);
+          }
+        };
+        document.addEventListener('click', (ev) => {
+          if (ev.target.closest('[data-close-detail]')) { closeSheet(); return; }
+          if (ev.target.closest('[data-no-detail]')) return;
+          const star = ev.target.closest('.watch-star');
+          if (star) {
+            ev.stopPropagation();
+            const key = star.dataset.starKey || '';
+            const w = getWatch();
+            const i = w.indexOf(key);
+            if (i >= 0) w.splice(i, 1); else w.push(key);
+            setWatch(w); paintStars(); if (starOnly) applyFilter(); closeSheet();
+            return;
+          }
+          const row = ev.target.closest('[data-detail]');
+          if (row) openDetail(Number(row.dataset.detail), row.dataset.starKey || '');
+        });
+
         // Bottom tab bar: tap to jump to a feature section + scroll spy
         const tabBtns = [...document.querySelectorAll('.tab-item')];
         const setActiveTab = (id) => tabBtns.forEach((b) => b.classList.toggle('active', b.dataset.tab === id));
@@ -3711,7 +3815,7 @@
           const spy = new IntersectionObserver((entries) => {
             entries.forEach((en) => { if (en.isIntersecting) setActiveTab(en.target.id); });
           }, { rootMargin: '-30% 0px -55% 0px' });
-          ['section-pools', 'section-movers', 'section-markets', 'section-brief'].forEach((id) => {
+          ['section-pools', 'section-movers', 'section-markets', 'section-lp', 'section-brief'].forEach((id) => {
             const el = document.getElementById(id); if (el) spy.observe(el);
           });
         }

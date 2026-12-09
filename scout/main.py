@@ -169,6 +169,8 @@ def movers_panel(cg, valid_markets):
         chg1h = None
         out.append({
             "symbol": (c.get("symbol") or "").upper(),
+            "name": c.get("name"),
+            "image": c.get("image"),
             "address": c.get("id"),
             "change_1h_pct": round(c.get("price_change_percentage_1h_in_currency")
                                    or c.get("price_change_percentage_24h") or 0, 1),

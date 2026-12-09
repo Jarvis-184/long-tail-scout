@@ -1,0 +1,1 @@
+Every flag maps to a public rule you can read in the repo

@@ -46,22 +46,36 @@ def evaluate_pool(pool, token_info, top10_pct):
         deductions += 10
     if top10_pct is not None and top10_pct > config.TOP10_HOLDERS_WARN_PCT:
         flags.append({"code": "TOP10_CONCENTRATION", "label": f"Top 10 hold {top10_pct:.0f}%",
-                      "severity": "high" if top10_pct > 60 else "medium"})
+                      "severity": "high" if top10_pct > config.TOP10_HOLDERS_RED_PCT else "medium"})
         reasons.append(f"Top 10 holders own {top10_pct:.0f}% (above {config.TOP10_HOLDERS_WARN_PCT:.0f}% limit)")
-        deductions += 20
+        deductions += 25
     elif top10_pct is not None:
         reasons.append(f"Top 10 holders own {top10_pct:.0f}% (below {config.TOP10_HOLDERS_WARN_PCT:.0f}% limit)")
-    if gt is not None and gt < 30:
+    else:
+        flags.append({"code": "TOP10_UNKNOWN", "label": "Holder data unavailable",
+                      "severity": "low"})
+        reasons.append("Top holder concentration could not be verified")
+        deductions += config.TOP10_UNKNOWN_PENALTY
+    if gt is not None and gt < config.GT_SCORE_BAD:
         flags.append({"code": "LOW_GT_SCORE", "label": "Low GT score", "severity": "medium"})
         deductions += 25
-    elif gt is not None and gt < 50:
+    elif gt is not None and gt < config.GT_SCORE_WARN:
         flags.append({"code": "LOW_GT_SCORE", "label": "Low GT score", "severity": "medium"})
+        deductions += 15
+    elif gt is None:
+        flags.append({"code": "GT_SCORE_UNKNOWN", "label": "Token quality score unavailable",
+                      "severity": "low"})
+        deductions += config.GT_UNKNOWN_PENALTY
+    if tx_count and tx_count < config.MIN_TX_24H:
+        flags.append({"code": "LOW_ACTIVITY", "label": "Very few trades", "severity": "low"})
+        reasons.append(f"Only {tx_count:,} transactions in 24h")
         deductions += 10
-    if tx_count:
+    elif tx_count:
         reasons.append(f"{tx_count:,} transactions in 24h")
 
     score = max(0, min(100, 100 - deductions))
-    grade = "A" if score >= 85 else "B" if score >= 70 else "C" if score >= 50 else "D"
+    grade = ("A" if score >= config.GRADE_A_MIN else "B" if score >= config.GRADE_B_MIN
+             else "C" if score >= config.GRADE_C_MIN else "D")
 
     blocked = any(f["code"] in config.BLOCKED_FLAGS or f["code"] == "HONEYPOT" for f in flags)
     return {"grade": grade, "score": score, "flags": flags,
