@@ -42,8 +42,8 @@ class CoinGecko:
         return self._get(f"/onchain/networks/{network}/tokens/{address}/top_holders",
                          holders=holders)
 
-    def trending_pools(self, network="solana"):
-        return self._get(f"/onchain/networks/{network}/trending_pools")
+    def trending_pools(self, network="solana", **params):
+        return self._get(f"/onchain/networks/{network}/trending_pools", **params)
 
     # --- market data ---
     def insights(self, coin_id=None, **params):

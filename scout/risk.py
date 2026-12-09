@@ -12,9 +12,18 @@ def evaluate_pool(pool, token_info, top10_pct):
     tx_count = int(tx.get("buys", 0) + tx.get("sells", 0))
     gt = (token_info or {}).get("gt_score")
     holders = (token_info or {}).get("holders")
-    mint_auth = (token_info or {}).get("mint_authority")
-    freeze_auth = (token_info or {}).get("freeze_authority")
-    honeypot = (token_info or {}).get("is_honeypot")
+    def _flag_active(v):
+        # GeckoTerminal answers vary: true/false, "yes"/"no", an address, or null.
+        if v is True:
+            return True
+        if v in (None, False, "", 0):
+            return False
+        return str(v).strip().lower() not in ("no", "false", "none", "null", "0", "unknown")
+
+    mint_auth = _flag_active((token_info or {}).get("mint_authority"))
+    freeze_auth = _flag_active((token_info or {}).get("freeze_authority"))
+    honeypot_raw = (token_info or {}).get("is_honeypot")
+    honeypot = honeypot_raw is True or str(honeypot_raw).strip().lower() in ("yes", "true", "1")
 
     # hard blocks
     if mint_auth:

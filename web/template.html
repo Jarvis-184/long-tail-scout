@@ -2483,7 +2483,7 @@
       }
 
 
-      function renderLPSection(pools, offP = 0) {
+      function renderLPSection(pools, offP = 0, source = 'passed') {
         const list = Array.isArray(pools) ? pools : [];
         const rows = list.length ? list.map((pl, i) => {
           const r = pl.risk || {};
@@ -2494,9 +2494,16 @@
           const ratio = liq > 0 ? vol / liq : 0;
           const chg = Math.abs(Number(pl.price_change_24h_pct) || 0);
           const lk = pl.links || {};
+          const passBadge = source === 'trending'
+            ? (pl.passes_filter
+              ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[9px] font-bold text-emerald-700">Lolos filter</span>'
+              : '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[9px] font-bold text-slate-500">Trending saja</span>')
+            : '';
           return `
             <div class="flex items-center gap-2 py-2 cursor-pointer" role="button" data-detail="${offP + i}" data-search="${escapeHtml(String(pl.pair))}" data-star-key="${escapeHtml(String(pl.pair) + '|' + String(pl.token_address || ''))}">
               <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-[11px] font-bold border ${gm.badgeBg} shrink-0">${grade}</span>
+              ${pl.image ? `<img src="${escapeHtml(pl.image)}" alt="" class="w-6 h-6 rounded-full border border-slate-200 bg-white shrink-0" onerror="this.style.display='none'">` : ''}
+              ${passBadge}
               <div class="min-w-0">
                 <div class="font-bold text-xs text-slate-900 truncate">${escapeHtml(pl.pair)}</div>
                 <div class="num text-[10px] text-slate-500">Liq ${formatCompactUSD(liq)} · Vol ${formatCompactUSD(vol)}</div>
@@ -2509,17 +2516,19 @@
               ${lk.dexscreener ? `<a href="${escapeHtml(lk.dexscreener)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 border border-purple-200 text-[10px] font-semibold text-purple-800" data-no-detail>Open pool</a>` : ''}
             </div>
           `;
-        }).join('') : '<p class="text-xs text-slate-500 py-1.5">No pools passed the safety filter right now, so there is nothing LP-worthy to show. This panel updates on the next scan.</p>';
+        }).join('') : '<p class="text-xs text-slate-500 py-1.5">No pools to show right now. This panel updates on the next scan.</p>';
 
         return `
           <section id="section-lp" class="glass-card rounded-3xl p-4 sm:p-5 mb-6">
             <div class="mb-3">
-              <h2 class="text-base sm:text-lg font-bold text-slate-900">LP Helper</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Numbers Solana liquidity providers check first: liquidity, 24h volume, volume/liquidity ratio (fee-yield hint) and price swing, for pools that passed the safety filter</p>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">LP Helper${source === 'trending' ? ' · Trending 24h' : ''}</h2>
+              <p class="text-xs text-slate-500 mt-0.5">${source === 'trending'
+                ? 'No new pool passed the safety filter in this scan, so here are the 3 most traded Solana pools of the last 24 hours instead. "Lolos filter" means the pool also meets the safety numbers; "Trending saja" means popular but below the bar. Not the same as a safety pass.'
+                : 'Numbers Solana liquidity providers check first: liquidity, 24h volume, volume/liquidity ratio (fee-yield hint) and price swing, for pools that passed the safety filter'}</p>
             </div>
             <div class="divide-y divide-slate-200/70">${rows}</div>
             <div class="mt-3.5 rounded-2xl bg-amber-50 border border-amber-200 p-3 text-[11px] leading-relaxed text-amber-900">
-              <strong>Impermanent loss:</strong> if one token in the pair moves a lot against the other, your LP position can be worth less than simply holding. High V/L ratios often come with the biggest swings. Only pass-filtered pools are shown, but a good grade is not a guarantee.
+              <strong>Impermanent loss:</strong> if one token in the pair moves a lot against the other, your LP position can be worth less than simply holding. High V/L ratios often come with the biggest swings. ${source === 'trending' ? 'Trending pools are shown by activity, not safety - a good grade is never a guarantee.' : 'Only pass-filtered pools are shown, but a good grade is not a guarantee.'}
             </div>
             <p class="mt-2.5 text-[10px] text-slate-400">Display only: no wallet connection, no custody, no transactions. Not investment advice.</p>
           </section>
@@ -2635,6 +2644,7 @@
         const agent = data.agent || {};
         const filters = data.filters || {};
         const pools = Array.isArray(data.pools) ? data.pools : [];
+        const trending = Array.isArray(data.trending_pools) ? data.trending_pools : [];
         const movers = Array.isArray(data.movers) ? data.movers : [];
         const gainers = Array.isArray(data.top_gainers_24h) ? data.top_gainers_24h : [];
         const losers = Array.isArray(data.top_losers_24h) ? data.top_losers_24h : [];
@@ -2669,6 +2679,20 @@
             liq, vol, ratio: liq > 0 ? vol / liq : 0,
             chg: Number(pl.price_change_24h_pct) || 0, txns: pl.txns_24h,
             age: pl.age_hours, top10: pl.top10_holders_pct, gt: pl.coingecko_score,
+            dexUrl: lk.dexscreener || null, explorerUrl: lk.explorer || null,
+          });
+        });
+        const offT = DETAILS.length; trending.forEach((tp) => {
+          const r = tp.risk || {}; const lk = tp.links || {};
+          const liq = Number(tp.liquidity_usd) || 0; const vol = Number(tp.volume_24h_usd) || 0;
+          DETAILS.push({
+            kind: 'trending', symbol: tp.symbol || tp.pair, name: tp.pair, image: tp.image || null,
+            grade: String(r.grade || 'C').toUpperCase(), score: Number(r.score) || 0,
+            liq, vol, ratio: liq > 0 ? vol / liq : 0,
+            chg: Number(tp.price_change_24h_pct) || 0, txns: tp.txns_24h,
+            top10: tp.top10_holders_pct, gt: tp.coingecko_score,
+            passesFilter: !!tp.passes_filter,
+            reasons: Array.isArray(r.reasons) ? r.reasons : [],
             dexUrl: lk.dexscreener || null, explorerUrl: lk.explorer || null,
           });
         });
@@ -2747,7 +2771,7 @@
           ${renderCategoryMoversSection(tokenizedStocks, rwaAssets, offS, offR)}
 
           <!-- LP HELPER: ADD-LIQUIDITY NUMBERS FOR SOLANA LPs -->
-          ${renderLPSection(pools, offP)}
+          ${renderLPSection(pools.length ? pools : trending, pools.length ? offP : offT, pools.length ? 'passed' : 'trending')}
 
           <!-- BEGINNER-FRIENDLY "HOW TO READ THIS" INTRO -->
           <section class="glass-card rounded-3xl p-4 sm:p-5 mb-7 border-purple-200/80">
@@ -2826,6 +2850,38 @@
                     <p class="text-xs text-slate-600 mt-1 leading-relaxed">That is the filter doing its job: ${formatInt(Number(agent.pools_scanned) || 0)} pools were scanned and none met the liquidity, volume and holder-safety rules yet. New pools launch every few minutes, so check back after the next scan. The Movers and Markets panels below still show live Solana data.</p>
                   </div>`}
               </div>
+
+              ${trending.length ? `
+              <div class="rounded-3xl bg-white border border-slate-200 p-4">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <h3 class="text-sm font-bold text-slate-900">Trending on Solana (24h)</h3>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600">by activity, not safety</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mb-2">The 3 most traded Solana pools of the last 24 hours. These did not go through the new-pool safety scan - the badge shows each pool's live risk grade, and "Lolos filter" marks the ones that also meet the safety numbers.</p>
+                <div class="divide-y divide-slate-200/70">
+                  ${trending.map((tp, ti) => {
+                    const r = tp.risk || {};
+                    const grade = String(r.grade || 'C').toUpperCase();
+                    const gm = GRADE_META[grade] || GRADE_META.C;
+                    const liq = Number(tp.liquidity_usd) || 0;
+                    const vol = Number(tp.volume_24h_usd) || 0;
+                    const ratio = liq > 0 ? vol / liq : 0;
+                    return `
+                    <div class="flex items-center gap-2 py-2 cursor-pointer" role="button" data-detail="${offT + ti}" data-search="${escapeHtml(String(tp.pair))}" data-star-key="${escapeHtml(String(tp.pair) + '|' + String(tp.token_address || ''))}">
+                      ${tp.image ? `<img src="${escapeHtml(tp.image)}" alt="" class="w-6 h-6 rounded-full border border-slate-200 bg-white shrink-0" onerror="this.style.display='none'">` : ''}
+                      <div class="min-w-0">
+                        <div class="font-bold text-xs text-slate-900 truncate">${escapeHtml(tp.pair)}</div>
+                        <div class="num text-[10px] text-slate-500">Liq ${formatCompactUSD(liq)} · Vol ${formatCompactUSD(vol)} · V/L ${ratio.toFixed(2)}</div>
+                      </div>
+                      <div class="flex-1"></div>
+                      ${tp.passes_filter
+                        ? '<span class="shrink-0 inline-flex items-center px-1.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[9px] font-bold text-emerald-700">Lolos filter</span>'
+                        : '<span class="shrink-0 inline-flex items-center px-1.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[9px] font-bold text-slate-500">Trending saja</span>'}
+                      <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-[11px] font-bold border ${gm.badgeBg} shrink-0">${grade}</span>
+                    </div>`;
+                  }).join('')}
+                </div>
+              </div>` : ''}
             </section>
 
             <!-- RIGHT SIDEBAR (4 cols on desktop): WHY DID IT MOVE + DAILY BRIEF -->
@@ -3052,7 +3108,7 @@
               </div>
               <div class="rounded-2xl bg-purple-50/45 border border-purple-100 p-2.5">
                 <div class="text-[11px] text-slate-500">Holders</div>
-                <div class="num text-xs sm:text-sm font-semibold text-slate-900 mt-0.5">${formatInt(pool.holders)}</div>
+                <div class="num text-xs sm:text-sm font-semibold text-slate-900 mt-0.5">${pool.holders ? formatInt(pool.holders) : '&mdash;'}</div>
               </div>
               <div class="rounded-2xl bg-purple-50/45 border border-purple-100 p-2.5">
                 <div class="text-[11px] text-slate-500 flex items-center">
@@ -3261,7 +3317,12 @@
                 <div class="text-xs text-slate-500 truncate">${escapeHtml(d.name || '')}</div>
               </div>
               <div class="flex-1"></div>
+              <span class="flex flex-col items-end gap-1">
               ${gm ? `<span class="inline-flex items-center justify-center px-2.5 py-1 rounded-xl text-xs font-bold border ${gm.badgeBg}">Grade ${d.grade} · ${d.score}/100</span>` : `<span class="num text-lg font-bold ${chgColor}">${formatPct(Number(d.chg) || 0)}${d.chgLabel ? ' ' + d.chgLabel : ''}</span>`}
+              ${d.kind === 'trending' ? (d.passesFilter
+                ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[9px] font-bold text-emerald-700">Lolos filter</span>'
+                : '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[9px] font-bold text-slate-500">Trending saja, belum lolos filter</span>') : ''}
+              </span>
             </div>
             ${d.spark && d.spark.length > 2 ? `<div class="mt-3.5">${renderSparklineSVG(d.spark, (Number(d.chg) || 0) >= 0, 220, 48)}</div>` : ''}
             <div class="grid grid-cols-2 gap-2 mt-3.5">

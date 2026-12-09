@@ -31,6 +31,7 @@ def explain_mover(coin, sol_category_chg, new_pool_names):
         bullets.append(f"New {sym}/SOL pool activity spotted in the last 48h")
     vol = coin.get("total_volume") or 0
     mcap = coin.get("market_cap") or 0
+    ratio = None
     if mcap:
         ratio = vol / mcap
         if ratio > 0.5:

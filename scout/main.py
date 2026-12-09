@@ -9,6 +9,8 @@ from .coingecko import CoinGecko
 
 SCAN_PAGES = 10          # 10 x 20 = 200 newest pools scanned per run
 MAX_CANDIDATES = 8       # deep-checked pools per run
+TRENDING_MIN_LIQ = 25_000   # floor for the Trending 24h list (not a safety pass)
+TRENDING_COUNT = 3          # trending pools shown
 MOVER_THRESHOLD = 15.0   # |1h| % for the why-did-it-move panel
 
 
@@ -114,6 +116,73 @@ def scan_pools(cg):
     return scanned, passed
 
 
+def trending_panel(cg):
+    """Most active Solana pools in the last 24h. Honestly labeled as trending -
+    these did NOT pass the new-pool safety scan; hard blocks still applied."""
+    try:
+        resp = cg.trending_pools(network="solana", include="base_token")
+    except Exception:
+        try:
+            resp = cg.megafilter_pools(networks="solana", sort="h24_volume_usd_desc",
+                                       page=1, include="base_token")
+        except Exception:
+            return []
+    data = resp.get("data") or []
+    tokens = {t["id"]: t for t in resp.get("included", []) if t.get("type") == "token"}
+    out = []
+    for p in data:
+        a = p.get("attributes") or {}
+        liq = float(a.get("reserve_in_usd") or 0)
+        vol = float((a.get("volume_usd") or {}).get("h24") or 0)
+        if liq < TRENDING_MIN_LIQ or vol <= 0:
+            continue
+        pool_addr = a.get("address")
+        rel = ((p.get("relationships") or {}).get("base_token") or {}).get("data") or {}
+        token_addr = (tokens.get(rel.get("id"), {}).get("attributes", {}) or {}).get("address")
+        info = {}
+        if token_addr:
+            try:
+                info = cg.token_info(token_addr).get("data", {}).get("attributes", {})
+            except Exception:
+                info = {}
+        top10 = None
+        dist = (info.get("holders") or {}).get("distribution_percentage")
+        if dist:
+            top10 = float(dist.get("top_10", 0) or 0) or None
+        ev = risk.evaluate_pool(a, info, top10)
+        if ev["blocked"]:
+            continue
+        tx = (a.get("transactions") or {}).get("h24") or {}
+        chg = (a.get("price_change_percentage") or {}).get("h24")
+        pair = a.get("name") or "?"
+        if any(ord(ch) > 126 or ord(ch) < 32 for ch in pair):
+            continue  # skip lookalike-unicode spoof tickers
+        symbol = pair.split("/")[0].strip()
+        out.append({
+            "pair": pair,
+            "symbol": symbol,
+            "token_address": token_addr,
+            "pool_address": pool_addr,
+            "image": info.get("image_url") or None,
+            "liquidity_usd": round(liq),
+            "volume_24h_usd": round(vol),
+            "vol_liq_ratio": round(vol / liq, 2) if liq else None,
+            "txns_24h": int(tx.get("buys", 0) + tx.get("sells", 0)),
+            "price_change_24h_pct": round(float(chg), 1) if chg is not None else 0,
+            "coingecko_score": round(info.get("gt_score"), 1) if info.get("gt_score") else None,
+            "top10_holders_pct": round(top10, 1) if top10 is not None else None,
+            "passes_filter": bool(liq >= config.MIN_LIQUIDITY_USD
+                                  and vol >= config.MIN_VOLUME_USD),
+            "risk": {"grade": ev["grade"], "score": ev["score"],
+                     "flags": ev["flags"], "reasons": ev["reasons"]},
+            "links": {"dexscreener": f"https://dexscreener.com/solana/{pool_addr}",
+                      "explorer": f"https://solscan.io/token/{token_addr}" if token_addr else None},
+        })
+        if len(out) >= TRENDING_COUNT:
+            break
+    return out
+
+
 def _panel(items):
     out = []
     for i, c in enumerate(items, 1):
@@ -195,6 +264,7 @@ def run(render_site=True, template="web/template.html", out="dist/index.html"):
     valid, gainers, losers = market_panels(cg)
     categories = category_panels(cg)
     mvrs = movers_panel(cg, valid)
+    trending = trending_panel(cg)
     now = dt.datetime.now(dt.timezone.utc)
     stats = {"status": "OK", "last_run": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
              "pools_scanned": scanned, "pools_passed": len(passed)}
@@ -211,6 +281,7 @@ def run(render_site=True, template="web/template.html", out="dist/index.html"):
         "tokenized_stocks": categories["tokenized_stocks"],
         "rwa_assets": categories["rwa_assets"],
         "pools": passed,
+        "trending_pools": trending,
         "movers": mvrs,
         "brief": {"date": now.date().isoformat(), "text": brief_text},
     }
