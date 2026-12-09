@@ -2389,6 +2389,53 @@
         `;
       }
 
+
+      function renderCategoryMoversSection(tokenizedStocks, rwaAssets) {
+        const col = (items, label, chipBg, chipColor) => {
+          const list = (Array.isArray(items) ? items : []).slice(0, 5);
+          const rows = list.length ? list.map((item) => {
+            const chg = Number(item.change_24h_pct) || 0;
+            const up = chg >= 0;
+            const changeColor = up ? 'text-emerald-600' : 'text-rose-600';
+            const logo = item.image
+              ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.symbol)} logo" loading="lazy" onerror="this.style.display='none'" class="w-5 h-5 rounded-full border border-slate-200 bg-white shrink-0">`
+              : '';
+            return `
+              <div class="flex items-center gap-1.5 py-1.5">
+                ${logo}
+                <span class="font-bold text-xs text-slate-900 truncate min-w-0" title="${escapeHtml(item.name)}">${escapeHtml(item.symbol)}</span>
+                <div class="flex-1"></div>
+                <div class="shrink-0 hidden min-[420px]:block">
+                  ${renderSparklineSVG(item.sparkline, up, 40, 16)}
+                </div>
+                <span class="num text-[11px] font-bold ${changeColor} shrink-0">${formatPct(chg)}</span>
+              </div>
+            `;
+          }).join('') : '<p class="text-[11px] text-slate-500 py-1.5">No data right now. Updates on the next scan.</p>';
+          return `
+            <div class="min-w-0">
+              <div class="mb-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${chipBg} ${chipColor}">${label}</span>
+              </div>
+              <div class="divide-y divide-slate-200/70">${rows}</div>
+            </div>
+          `;
+        };
+
+        return `
+          <section class="glass-card rounded-3xl p-4 sm:p-5 mb-6">
+            <div class="mb-3">
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">Tokenized Stocks &amp; RWA</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Top tokenized equities and real-world-asset tokens by market cap, with 24h change</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              ${col(tokenizedStocks, 'Stocks', 'bg-sky-100 border-sky-200', 'text-sky-700')}
+              ${col(rwaAssets, 'RWA', 'bg-amber-100 border-amber-200', 'text-amber-700')}
+            </div>
+          </section>
+        `;
+      }
+
       function renderTopMoversSection(gainers, losers) {
         const col = (items, isUp) => {
           const list = Array.isArray(items) ? items : [];
@@ -2568,11 +2615,8 @@
           <!-- TOP MOVERS: TOP UP (gainers) & TOP DOWN (losers) SIDE BY SIDE -->
           ${renderTopMoversSection(gainers, losers)}
 
-          <!-- TOKENIZED STOCKS & RWA CATEGORY PANELS -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
-            ${renderCategorySection('Tokenized Stocks (xStocks)', 'Top tokenized equities by market cap, via the CoinGecko Tokenized Stocks category', tokenizedStocks)}
-            ${renderCategorySection('Real-World Assets (RWA)', 'Top RWA tokens by market cap, via the CoinGecko RWA category', rwaAssets)}
-          </div>
+          <!-- TOKENIZED STOCKS & RWA: ONE TWO-COLUMN COMPACT PANEL -->
+          ${renderCategoryMoversSection(tokenizedStocks, rwaAssets)}
 
           <!-- BEGINNER-FRIENDLY "HOW TO READ THIS" INTRO -->
           <section class="glass-card rounded-3xl p-4 sm:p-5 mb-7 border-purple-200/80">
