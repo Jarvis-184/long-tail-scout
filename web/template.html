@@ -839,10 +839,12 @@
             <div class="flex items-center gap-1.5 py-1.5 cursor-pointer" role="button" data-detail="${offX + i}" data-search="${escapeHtml(String(it.symbol) + ' ' + String(it.name || ''))}" data-star-key="${escapeHtml(String(it.symbol) + '|' + String(it.address || ''))}">
               ${logo}
               <span class="font-bold text-xs text-slate-900 truncate min-w-0" title="${escapeHtml(it.name || '')}">${escapeHtml(it.symbol)}</span>
-              <span class="num text-[9px] text-slate-400 shrink-0 hidden min-[380px]:inline">${escapeHtml(formatTokenPrice(it.price_usd))}</span>
               <div class="flex-1"></div>
               <div class="shrink-0 hidden min-[420px]:block">${renderSparklineSVG(it.sparkline, up, 40, 16)}</div>
-              <span class="num text-[11px] font-bold ${changeColor} shrink-0">${formatPct(chg)}</span>
+              <div class="text-right shrink-0 leading-tight">
+                <div class="num text-[11px] font-bold ${changeColor}">${formatPct(chg)}</div>
+                <div class="num text-[9px] text-slate-400">${escapeHtml(formatTokenPrice(it.price_usd))}</div>
+              </div>
             </div>
           `;
         }).join('');
@@ -880,10 +882,13 @@
                 ${logo}
                 <span class="font-bold text-xs text-slate-900 truncate min-w-0" title="${escapeHtml(item.name)}">${escapeHtml(item.symbol)}</span>
                 <div class="flex-1"></div>
-                <div class="shrink-0 hidden min-[420px]:block">
+                <div class="shrink-0 hidden min-[480px]:block">
                   ${renderSparklineSVG(item.sparkline, up, 40, 16)}
                 </div>
-                <span class="num text-[11px] font-bold ${changeColor} shrink-0">${formatPct(chg)}</span>
+                <div class="text-right shrink-0 leading-tight">
+                  <div class="num text-[11px] font-bold ${changeColor}">${formatPct(chg)}</div>
+                  <div class="num text-[9px] text-slate-400">${escapeHtml(formatTokenPrice(item.price_usd))}</div>
+                </div>
               </div>
             `;
           }).join('') : '<p class="text-[11px] text-slate-500 py-1.5">No data right now. Updates on the next scan.</p>';
@@ -993,10 +998,13 @@
                 ${logo}
                 <span class="font-bold text-xs text-slate-900 truncate min-w-0" title="${escapeHtml(item.name)}">${escapeHtml(item.symbol)}</span>
                 <div class="flex-1"></div>
-                <div class="shrink-0 hidden min-[420px]:block">
+                <div class="shrink-0 hidden min-[480px]:block">
                   ${renderSparklineSVG(item.sparkline, isUp, 40, 16)}
                 </div>
-                <span class="num text-[11px] font-bold ${changeColor} shrink-0">${formatPct(chg)}</span>
+                <div class="text-right shrink-0 leading-tight">
+                  <div class="num text-[11px] font-bold ${changeColor}">${formatPct(chg)}</div>
+                  <div class="num text-[9px] text-slate-400">${escapeHtml(formatTokenPrice(item.price_usd))}</div>
+                </div>
               </div>
             `;
           }).join('');
