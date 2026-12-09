@@ -3039,6 +3039,8 @@
                     <div class="flex items-center gap-1.5 mt-0.5">
                       <span data-live-dot class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
                       <span data-live-text class="num whitespace-nowrap text-xs sm:text-sm font-semibold text-slate-800">connecting</span>
+                      <button id="live-toggle" type="button" role="switch" aria-checked="true" title="Turn live prices on or off"
+                        class="ml-1 shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-md border border-emerald-300 bg-emerald-50 text-emerald-700">On</button>
                     </div>
                   </div>
                   <div class="rounded-2xl bg-purple-50/70 border border-purple-200/70 px-3.5 py-2">
@@ -3310,7 +3312,7 @@
               Snapshot generated: <span class="num text-slate-700 font-medium">${escapeHtml(formatTimeUTC(data.generated_at))}</span>
             </div>
             <div class="mt-1">
-              Token prices update live while this page is open: Coinbase websocket for the majors, DexScreener every 20s for on-chain tokens. Pool safety data comes from the last scan.
+              Token prices update live while this page is open: Coinbase websocket (batched) for the majors, DexScreener every 60s for on-chain tokens, about 3 MB per hour. Turn Live off in the header to stop all of it. Pool safety data comes from the last scan.
             </div>
           </footer>
         `;
@@ -3933,6 +3935,10 @@
           el.className = 'rounded-2xl bg-amber-50/80 border border-amber-200/80 px-3.5 py-2';
           dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse';
           txt.textContent = 'connecting';
+        } else if (state === 'off') {
+          el.className = 'rounded-2xl bg-slate-50/85 border border-slate-200/80 px-3.5 py-2';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-300';
+          txt.textContent = 'off';
         } else {
           el.className = 'rounded-2xl bg-slate-50/85 border border-slate-200/80 px-3.5 py-2';
           dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400';
@@ -3950,6 +3956,7 @@
       }
 
       function liveWs(syms) {
+        if (!liveEnabled()) return;
         const key = syms.join(',');
         if (LIVE.wsKey === key && LIVE.ws && LIVE.ws.readyState <= 1) return;
         LIVE.wsKey = key;
@@ -3958,14 +3965,24 @@
         let ws;
         try { ws = new WebSocket('wss://ws-feed.exchange.coinbase.com'); } catch (e) { return; }
         LIVE.ws = ws;
+        const products = syms.map((s) => s + '-USD');
         ws.onopen = () => {
           try {
-            ws.send(JSON.stringify({ type: 'subscribe', product_ids: syms.map((s) => s + '-USD'), channels: ['ticker'] }));
+            ws.send(JSON.stringify({ type: 'subscribe', product_ids: products, channels: ['ticker_batch'] }));
           } catch (e) {}
         };
         ws.onmessage = (ev) => {
           let m;
           try { m = JSON.parse(ev.data); } catch (e) { return; }
+          if (m.type === 'error' && /not a valid product/.test(m.reason || '')) {
+            const bad = String(m.reason).split(' ')[0];
+            const idx = products.indexOf(bad);
+            if (idx >= 0) {
+              products.splice(idx, 1);
+              try { ws.send(JSON.stringify({ type: 'subscribe', product_ids: products, channels: ['ticker_batch'] })); } catch (e) {}
+            }
+            return;
+          }
           if (m.type !== 'ticker' || !m.product_id || !m.price) return;
           const sym = String(m.product_id).split('-')[0];
           const p = parseFloat(m.price);
@@ -3977,18 +3994,19 @@
         };
         ws.onclose = () => {
           LIVE.ws = null;
-          if (LIVE.wsKey === key) setTimeout(() => liveWs(syms), 5000);
+          if (LIVE.wsKey === key && liveEnabled()) setTimeout(() => liveWs(syms), 5000);
         };
         ws.onerror = () => { try { ws.close(); } catch (e) {} };
       }
 
       async function livePoll() {
+        if (!liveEnabled()) return;
         const nodes = Array.from(document.querySelectorAll('[data-live-price]'));
         if (!nodes.length) { LIVE.timer = setTimeout(livePoll, 5000); return; }
         if (document.hidden) { LIVE.timer = setTimeout(livePoll, 1000); return; }
         const now = Date.now();
         const jobs = [];
-        if (now - LIVE.lastDex >= 20000) {
+        if (now - LIVE.lastDex >= 60000) {
           const byChain = {};
           nodes.forEach((n) => {
             if (n.dataset.lk !== 'dex') return;
@@ -4014,7 +4032,7 @@
               }));
           });
         }
-        if (now - LIVE.lastCb >= 60000) {
+        if (now - LIVE.lastCb >= 300000) {
           const syms = [...new Set(nodes.filter((n) => n.dataset.lk === 'cb').map((n) => n.dataset.li))];
           if (syms.length) {
             LIVE.lastCb = now;
@@ -4041,8 +4059,40 @@
         LIVE.timer = setTimeout(livePoll, 1000);
       }
 
+      function liveEnabled() {
+        try { return localStorage.getItem('lts-live-on') !== '0'; } catch (e) { return true; }
+      }
+
+      function liveToggleUi(on) {
+        const btn = document.getElementById('live-toggle');
+        if (!btn) return;
+        btn.setAttribute('aria-checked', on ? 'true' : 'false');
+        btn.textContent = on ? 'On' : 'Off';
+        btn.className = on
+          ? 'ml-1 shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-md border border-emerald-300 bg-emerald-50 text-emerald-700'
+          : 'ml-1 shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-md border border-slate-300 bg-white text-slate-500';
+      }
+
+      function liveStop() {
+        if (LIVE.timer) { clearTimeout(LIVE.timer); LIVE.timer = null; }
+        try { if (LIVE.ws) LIVE.ws.close(); } catch (e) {}
+        LIVE.ws = null;
+        LIVE.wsKey = '';
+      }
+
       function startLive() {
         window.__LIVE = LIVE;
+        const btn = document.getElementById('live-toggle');
+        if (btn && !btn.dataset.wired) {
+          btn.dataset.wired = '1';
+          btn.addEventListener('click', () => {
+            const on = !liveEnabled();
+            try { localStorage.setItem('lts-live-on', on ? '1' : '0'); } catch (e) {}
+            if (on) { startLive(); } else { liveStop(); liveToggleUi(false); liveBadge('off', 0); }
+          });
+        }
+        liveToggleUi(liveEnabled());
+        if (!liveEnabled()) { liveStop(); liveBadge('off', 0); return; }
         if (LIVE.timer) { clearTimeout(LIVE.timer); LIVE.timer = null; }
         LIVE.fails = 0;
         livePaint();
@@ -4051,7 +4101,7 @@
         liveWs(syms);
         if (!LIVE.age) {
           LIVE.age = setInterval(() => {
-            if (LIVE.lastOk) liveBadge('ok', Date.now() - LIVE.lastOk);
+            if (LIVE.lastOk && liveEnabled()) liveBadge('ok', Date.now() - LIVE.lastOk);
           }, 1000);
         }
         livePoll();
