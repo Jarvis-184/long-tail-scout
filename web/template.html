@@ -656,7 +656,7 @@
       function liveAttr(item) {
         const lv = (item && item.live) || {};
         if (!lv.k || !lv.id) return '';
-        return ` data-live-price data-lk="${escapeHtml(String(lv.k))}" data-li="${escapeHtml(String(lv.id))}"`;
+        return ` data-live-price data-lk="${escapeHtml(String(lv.k))}" data-li="${escapeHtml(String(lv.id))}" data-lc="${escapeHtml(String(lv.ch || 'solana'))}"`;
       }
 
       function formatPct(n) {
@@ -1481,7 +1481,7 @@
               Snapshot generated: <span class="num text-slate-700 font-medium">${escapeHtml(formatTimeUTC(data.generated_at))}</span>
             </div>
             <div class="mt-1">
-              Token prices in the panels above refresh live every second from DexScreener &amp; Coinbase while this page is open. Pool safety data comes from the last scan.
+              Token prices update live while this page is open: Coinbase websocket for the majors, DexScreener every 20s for on-chain tokens. Pool safety data comes from the last scan.
             </div>
           </footer>
         `;
@@ -2075,12 +2075,15 @@
         });
       }
 
-      // ---------- Live prices: keyless public feeds, polled every second ----------
-      const LIVE = { timer: null, age: null, last: {}, lastOk: 0, fails: 0 };
+      // ---------- Live prices (no API key ever reaches the page) ----------
+      // Coinbase public websocket (ticker channel) pushes the majors instantly;
+      // DexScreener is polled every 20s for on-chain tokens. Both are keyless.
+      const LIVE = { ws: null, wsKey: '', wsRetry: null, last: {}, lastOk: 0,
+                     timer: null, age: null, fails: 0, lastDex: 0, lastCb: 0 };
 
       function fetchJson(url, ms) {
         const ctrl = new AbortController();
-        const to = setTimeout(() => ctrl.abort(), ms || 5000);
+        const to = setTimeout(() => ctrl.abort(), ms || 6000);
         return fetch(url, { signal: ctrl.signal, cache: 'no-store' })
           .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
           .finally(() => clearTimeout(to));
@@ -2093,9 +2096,10 @@
         const txt = el.querySelector('[data-live-text]');
         if (!dot || !txt) return;
         if (state === 'ok') {
+          const secs = Math.max(0, Math.round((ageMs || 0) / 1000));
           el.className = 'rounded-2xl bg-emerald-50/80 border border-emerald-200/80 px-3.5 py-2';
           dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse';
-          txt.textContent = ageMs < 1500 ? 'every 1s' : Math.round(ageMs / 1000) + 's ago';
+          txt.textContent = secs < 2 ? 'live · just now' : secs < 60 ? 'live · ' + secs + 's ago' : 'live · ' + Math.round(secs / 60) + 'm ago';
         } else if (state === 'wait') {
           el.className = 'rounded-2xl bg-amber-50/80 border border-amber-200/80 px-3.5 py-2';
           dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse';
@@ -2116,68 +2120,112 @@
         });
       }
 
-      async function liveTick() {
+      function liveWs(syms) {
+        const key = syms.join(',');
+        if (LIVE.wsKey === key && LIVE.ws && LIVE.ws.readyState <= 1) return;
+        LIVE.wsKey = key;
+        try { if (LIVE.ws) LIVE.ws.close(); } catch (e) {}
+        if (!syms.length) return;
+        let ws;
+        try { ws = new WebSocket('wss://ws-feed.exchange.coinbase.com'); } catch (e) { return; }
+        LIVE.ws = ws;
+        ws.onopen = () => {
+          try {
+            ws.send(JSON.stringify({ type: 'subscribe', product_ids: syms.map((s) => s + '-USD'), channels: ['ticker'] }));
+          } catch (e) {}
+        };
+        ws.onmessage = (ev) => {
+          let m;
+          try { m = JSON.parse(ev.data); } catch (e) { return; }
+          if (m.type !== 'ticker' || !m.product_id || !m.price) return;
+          const sym = String(m.product_id).split('-')[0];
+          const p = parseFloat(m.price);
+          if (!isFinite(p) || p <= 0) return;
+          LIVE.last['cb:' + sym] = p;
+          LIVE.lastOk = Date.now();
+          livePaint();
+          liveBadge('ok', 0);
+        };
+        ws.onclose = () => {
+          LIVE.ws = null;
+          if (LIVE.wsKey === key) setTimeout(() => liveWs(syms), 5000);
+        };
+        ws.onerror = () => { try { ws.close(); } catch (e) {} };
+      }
+
+      async function livePoll() {
         const nodes = Array.from(document.querySelectorAll('[data-live-price]'));
-        if (!nodes.length) { LIVE.timer = setTimeout(liveTick, 5000); return; }
-        if (document.hidden) { LIVE.timer = setTimeout(liveTick, 1000); return; }
-        const dex = [...new Set(nodes.filter((n) => n.dataset.lk === 'dex').map((n) => n.dataset.li))];
-        const cb = [...new Set(nodes.filter((n) => n.dataset.lk === 'cb').map((n) => n.dataset.li))];
+        if (!nodes.length) { LIVE.timer = setTimeout(livePoll, 5000); return; }
+        if (document.hidden) { LIVE.timer = setTimeout(livePoll, 1000); return; }
+        const now = Date.now();
         const jobs = [];
-        if (dex.length) {
-          jobs.push(fetchJson('https://api.dexscreener.com/latest/dex/tokens/' + dex.slice(0, 30).join(','))
-            .then((j) => {
-              const best = {};
-              for (const p of (j.pairs || [])) {
-                const a = (p.baseToken || {}).address;
-                const pr = parseFloat(p.priceUsd);
-                if (!a || !isFinite(pr)) continue;
-                const liq = (p.liquidity || {}).usd || 0;
-                if (!best[a] || liq > best[a].liq) best[a] = { pr, liq };
-              }
-              return ['dex', best];
-            }));
+        if (now - LIVE.lastDex >= 20000) {
+          const byChain = {};
+          nodes.forEach((n) => {
+            if (n.dataset.lk !== 'dex') return;
+            const ch = n.dataset.lc || 'solana';
+            (byChain[ch] = byChain[ch] || new Set()).add(n.dataset.li);
+          });
+          const chains = Object.keys(byChain);
+          if (chains.length) LIVE.lastDex = now;
+          chains.forEach((ch) => {
+            const addrs = Array.from(byChain[ch]).slice(0, 30);
+            if (!addrs.length) return;
+            jobs.push(fetchJson('https://api.dexscreener.com/tokens/v1/' + ch + '/' + addrs.join(','))
+              .then((pairs) => {
+                const best = {};
+                for (const p of (pairs || [])) {
+                  const a = (p.baseToken || {}).address;
+                  const pr = parseFloat(p.priceUsd);
+                  if (!a || !isFinite(pr)) continue;
+                  const liq = (p.liquidity || {}).usd || 0;
+                  if (!best[a] || liq > best[a].liq) best[a] = { pr, liq };
+                }
+                for (const a in best) LIVE.last['dex:' + a] = best[a].pr;
+              }));
+          });
         }
-        if (cb.length) {
-          jobs.push(fetchJson('https://api.coinbase.com/v2/exchange-rates?currency=USD')
-            .then((j) => {
+        if (now - LIVE.lastCb >= 60000) {
+          const syms = [...new Set(nodes.filter((n) => n.dataset.lk === 'cb').map((n) => n.dataset.li))];
+          if (syms.length) {
+            LIVE.lastCb = now;
+            jobs.push(fetchJson('https://api.coinbase.com/v2/exchange-rates?currency=USD').then((j) => {
               const rates = ((j || {}).data || {}).rates || {};
-              const m = {};
-              for (const s of cb) {
+              for (const s of syms) {
                 const v = parseFloat(rates[s]);
-                if (isFinite(v) && v > 0) m[s] = { pr: 1 / v };
+                if (isFinite(v) && v > 0) LIVE.last['cb:' + s] = 1 / v;
               }
-              return ['cb', m];
             }));
+          }
         }
-        try {
-          const res = await Promise.all(jobs);
-          for (const pair of res) {
-            const kind = pair[0];
-            const map = pair[1];
-            for (const id in map) LIVE.last[kind + ':' + id] = map[id].pr;
+        if (jobs.length) {
+          try {
+            await Promise.all(jobs);
+            LIVE.fails = 0;
+            LIVE.lastOk = Date.now();
+          } catch (err) {
+            LIVE.fails += 1;
           }
           livePaint();
-          LIVE.fails = 0;
-          LIVE.lastOk = Date.now();
-          liveBadge('ok', 0);
-        } catch (err) {
-          LIVE.fails += 1;
-          liveBadge(LIVE.lastOk ? 'paused' : 'wait');
         }
-        const delay = LIVE.fails ? Math.min(1000 * Math.pow(2, LIVE.fails), 20000) : 1000;
-        LIVE.timer = setTimeout(liveTick, delay);
+        liveBadge(LIVE.lastOk ? 'ok' : (LIVE.fails ? 'paused' : 'wait'), Date.now() - LIVE.lastOk);
+        LIVE.timer = setTimeout(livePoll, 1000);
       }
 
       function startLive() {
+        window.__LIVE = LIVE;
         if (LIVE.timer) { clearTimeout(LIVE.timer); LIVE.timer = null; }
         LIVE.fails = 0;
         livePaint();
+        const syms = [...new Set(Array.from(document.querySelectorAll('[data-live-price]'))
+          .filter((n) => n.dataset.lk === 'cb').map((n) => n.dataset.li))];
+        liveWs(syms);
         if (!LIVE.age) {
           LIVE.age = setInterval(() => {
             if (LIVE.lastOk) liveBadge('ok', Date.now() - LIVE.lastOk);
           }, 1000);
         }
-        liveTick();
+        livePoll();
       }
 
       document.addEventListener('DOMContentLoaded', renderDashboard);

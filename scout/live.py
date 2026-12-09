@@ -112,12 +112,13 @@ def annotate(items, plats, cb, dex):
             continue
         sym = (it.get("symbol") or "").upper()
         m = plats.get(it.get("address")) or {}
-        addr = m.get("solana") or next((m[ch] for ch in CHAINS if m.get(ch)), None)
+        chain = next((ch for ch in CHAINS if m.get(ch)), None)
+        addr = m.get(chain) if chain else None
         live = None
         if addr and addr in dex:
             p = dex[addr]
             if p and abs(p / ref - 1) <= LIVE_TOLERANCE:
-                live = {"k": "dex", "id": addr}
+                live = {"k": "dex", "id": addr, "ch": chain}
         if not live and sym in cb:
             p = cb[sym]
             if p and abs(p / ref - 1) <= LIVE_TOLERANCE:
