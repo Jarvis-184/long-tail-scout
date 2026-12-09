@@ -2389,6 +2389,53 @@
         `;
       }
 
+      function renderTopMoversSection(gainers, losers) {
+        const col = (items, isUp) => {
+          const list = Array.isArray(items) ? items : [];
+          const headColor = isUp ? 'text-emerald-700' : 'text-rose-700';
+          const headBg = isUp ? 'bg-emerald-100 border-emerald-200' : 'bg-rose-100 border-rose-200';
+          const rows = list.map((item) => {
+            const chg = Number(item.change_24h_pct) || 0;
+            const changeColor = isUp ? 'text-emerald-600' : 'text-rose-600';
+            const logo = item.image
+              ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.symbol)} logo" loading="lazy" onerror="this.style.display='none'" class="w-5 h-5 rounded-full border border-slate-200 bg-white shrink-0">`
+              : '';
+            return `
+              <div class="flex items-center gap-1.5 py-1.5">
+                ${logo}
+                <span class="font-bold text-xs text-slate-900 truncate min-w-0" title="${escapeHtml(item.name)}">${escapeHtml(item.symbol)}</span>
+                <div class="flex-1"></div>
+                <div class="shrink-0 hidden min-[420px]:block">
+                  ${renderSparklineSVG(item.sparkline, isUp, 40, 16)}
+                </div>
+                <span class="num text-[11px] font-bold ${changeColor} shrink-0">${formatPct(chg)}</span>
+              </div>
+            `;
+          }).join('');
+          return `
+            <div class="min-w-0">
+              <div class="mb-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${headBg} ${headColor}">${isUp ? 'Top Up' : 'Top Down'}</span>
+              </div>
+              <div class="divide-y divide-slate-200/70">${rows}</div>
+            </div>
+          `;
+        };
+
+        return `
+          <section class="glass-card rounded-3xl p-4 sm:p-5 mb-6">
+            <div class="mb-3">
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">Top 5 Movers (24h)</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Biggest 24-hour climbers (Top Up) and pullbacks (Top Down) on Solana</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              ${col(gainers, true)}
+              ${col(losers, false)}
+            </div>
+          </section>
+        `;
+      }
+
       function renderLeaderboardSection(title, subtitle, items, isGainer) {
         const list = Array.isArray(items) ? items : [];
         const headerBadgeClass = isGainer
@@ -2518,11 +2565,8 @@
             </div>
           </header>
 
-          <!-- NEW SECTIONS RIGHT UNDER HEADER: TOP 5 GAINERS & TOP 5 LOSERS (24h) -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
-            ${renderLeaderboardSection('Top 5 Gainers (24h)', 'Biggest 24-hour price climbers on Solana', gainers, true)}
-            ${renderLeaderboardSection('Top 5 Losers (24h)', 'Biggest 24-hour price pullbacks on Solana', losers, false)}
-          </div>
+          <!-- TOP MOVERS: TOP UP (gainers) & TOP DOWN (losers) SIDE BY SIDE -->
+          ${renderTopMoversSection(gainers, losers)}
 
           <!-- TOKENIZED STOCKS & RWA CATEGORY PANELS -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
