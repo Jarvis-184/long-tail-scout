@@ -9,7 +9,7 @@ import requests
 from . import brief, config, live, movers, render, risk, solana_rpc
 from .coingecko import CoinGecko
 
-SCAN_PAGES = 10          # 10 x 20 = 200 newest pools scanned per run
+SCAN_PAGES = 10         # 10 x 20 = 200 newest pools scanned per run
 MAX_CANDIDATES = 8       # deep-checked pools per run
 TRENDING_MIN_LIQ = 25_000   # floor for the Trending 24h list (not a safety pass)
 TRENDING_COUNT = 3          # trending pools shown
@@ -309,8 +309,6 @@ def movers_panel(cg, valid_markets):
 
 def run(render_site=True, template="web/template.html", out="dist/index.html"):
     cg = CoinGecko()
-    if not config.COINGECKO_API_KEY:
-        raise SystemExit("COINGECKO_API_KEY is not set. Copy .env.example to .env and add your key.")
     try:
         scanned, passed = scan_pools(cg)
     except Exception as e:
