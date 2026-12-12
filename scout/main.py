@@ -7,6 +7,7 @@ import os
 import requests
 
 from . import brief, config, live, movers, render, risk, solana_rpc
+from . import fallback
 from .coingecko import CoinGecko
 
 SCAN_PAGES = 10          # 10 x 20 = 200 newest pools scanned per run
@@ -202,11 +203,25 @@ def _panel(items):
     return out
 
 
+MARKET_SOURCE = {"panels": "CoinGecko", "top": "CoinGecko"}
+
+
 def market_panels(cg):
-    mkts = cg.solana_market_page()
-    valid = [c for c in mkts if c.get("price_change_percentage_24h") is not None]
-    gainers = _panel(sorted(valid, key=lambda c: -c["price_change_percentage_24h"])[:5])
-    losers = _panel(sorted(valid, key=lambda c: c["price_change_percentage_24h"])[:5])
+    try:
+        mkts = cg.solana_market_page()
+        valid = [c for c in mkts if c.get("price_change_percentage_24h") is not None]
+    except Exception:
+        MARKET_SOURCE["panels"] = "GeckoTerminal (keyless fallback)"
+        rows = fallback.gt_solana_markets()
+        valid = [c for c in rows
+                 if (c.get("total_volume") or 0) >= 50_000
+                 and abs(c.get("price_change_percentage_24h") or 0) <= 300
+                 and " " not in (c.get("symbol") or "")
+                 and 0 < len(c.get("symbol") or "") <= 12]
+    up = [c for c in valid if (c.get("price_change_percentage_24h") or 0) > 0]
+    down = [c for c in valid if (c.get("price_change_percentage_24h") or 0) < 0]
+    gainers = _panel(sorted(up, key=lambda c: -c["price_change_percentage_24h"])[:5])
+    losers = _panel(sorted(down, key=lambda c: c["price_change_percentage_24h"])[:5])
     return valid, gainers, losers
 
 
@@ -262,7 +277,13 @@ def top_market_panel(cg, limit=10, exclude_ids=()):
                  and c.get("id") not in ex]
         return _panel(valid[:limit])
     except Exception:
-        return []
+        MARKET_SOURCE["top"] = "CoinPaprika (keyless fallback)"
+        try:
+            rows = fallback.paprika_markets(limit + 15)
+        except Exception:
+            return []
+        valid = [c for c in rows if c.get("price_change_percentage_24h") is not None]
+        return _panel(valid[:limit])
 
 
 def category_panels(cg, limit=10):
@@ -280,7 +301,10 @@ def category_panels(cg, limit=10):
 
 
 def movers_panel(cg, valid_markets):
-    cats = cg.coin_categories()
+    try:
+        cats = cg.coin_categories()
+    except Exception:
+        cats = []
     sol_chg = movers.category_change(cats)
     picked = movers.find_movers(valid_markets, MOVER_THRESHOLD, limit=2)
     new_syms = set()
@@ -351,6 +375,7 @@ def run(render_site=True, template="web/template.html", out="dist/index.html"):
         "movers": mvrs,
         "brief": {"date": now.date().isoformat(), "text": brief_text},
         "live": {"interval_ms": 1000, "sources": ["DexScreener", "Coinbase"]},
+        "market_source": dict(MARKET_SOURCE),
     }
     if render_site and os.path.exists(template):
         render.render(template, out, data)
