@@ -988,7 +988,13 @@
         `;
       }
 
-      function renderTopMoversSection(gainers, losers, offG = 0, offL = 0) {
+      function renderTopMoversSection(gainers, losers, offG = 0, offL = 0, status = {}, source = 'CoinGecko') {
+        const emptyMsg = (isUp) => {
+          const st = (status || {})[isUp ? 'gainers' : 'losers'];
+          if (st === 'unavailable') return isUp ? 'Gainer data unavailable.' : 'Decliner data unavailable.';
+          if (source !== 'CoinGecko') return isUp ? 'No gainers in this fallback snapshot.' : 'No decliners in this fallback snapshot.';
+          return isUp ? 'No gainers right now.' : 'No decliners right now.';
+        };
         const col = (items, isUp, off) => {
           const list = Array.isArray(items) ? items : [];
           const headColor = isUp ? 'text-emerald-700' : 'text-rose-700';
@@ -1019,7 +1025,7 @@
               <div class="mb-1.5">
                 <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${headBg} ${headColor}">${isUp ? 'Top Up' : 'Top Down'}</span>
               </div>
-              <div class="divide-y divide-slate-200/70">${rows || `<p class="text-[11px] text-slate-500 py-1.5">${isUp ? 'Nothing is up right now.' : 'Nothing is down right now.'}</p>`}</div>
+              <div class="divide-y divide-slate-200/70">${rows || `<p class="text-[11px] text-slate-500 py-1.5">${emptyMsg(isUp)}</p>`}</div>
             </div>
           `;
         };
@@ -1247,7 +1253,7 @@
           <!-- TOP 10 CRYPTO BY MARKET CAP (first panel) -->
           ${renderTopMarketSection(topMarket, offX)}
 
-          ${renderTopMoversSection(gainers, losers, offG, offL)}
+          ${renderTopMoversSection(gainers, losers, offG, offL, data.market_status || {}, (data.market_source && data.market_source.panels) || 'CoinGecko')}
 
           <!-- TOKENIZED STOCKS & RWA: ONE TWO-COLUMN COMPACT PANEL -->
           ${renderCategoryMoversSection(tokenizedStocks, rwaAssets, offS, offR)}

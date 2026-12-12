@@ -204,15 +204,31 @@ def _panel(items):
 
 
 MARKET_SOURCE = {"panels": "CoinGecko", "top": "CoinGecko"}
+# How each movers column got its rows: ok, empty (a valid answer with nothing to
+# show) or unavailable (the request itself failed). The page words these
+# differently so an empty column is never read as "nothing moved".
+MARKET_STATUS = {"gainers": "ok", "losers": "ok", "top": "ok"}
+
+
+def _status(rows):
+    return "ok" if rows else "empty"
 
 
 def market_panels(cg):
     try:
         mkts = cg.solana_market_page()
         valid = [c for c in mkts if c.get("price_change_percentage_24h") is not None]
+        source = "CoinGecko"
     except Exception:
         MARKET_SOURCE["panels"] = "GeckoTerminal"
-        rows = fallback.gt_solana_markets()
+        source = "fallback"
+        try:
+            rows = fallback.gt_solana_markets()
+        except Exception as e:
+            print(f"movers fallback failed: {e}")
+            MARKET_STATUS["gainers"] = "unavailable"
+            MARKET_STATUS["losers"] = "unavailable"
+            return [], [], []
         valid = [c for c in rows
                  if (c.get("total_volume") or 0) >= 50_000
                  and abs(c.get("price_change_percentage_24h") or 0) <= 300
@@ -222,6 +238,8 @@ def market_panels(cg):
     down = [c for c in valid if (c.get("price_change_percentage_24h") or 0) < 0]
     gainers = _panel(sorted(up, key=lambda c: -c["price_change_percentage_24h"])[:5])
     losers = _panel(sorted(down, key=lambda c: c["price_change_percentage_24h"])[:5])
+    MARKET_STATUS["gainers"] = _status(gainers)
+    MARKET_STATUS["losers"] = _status(losers)
     return valid, gainers, losers
 
 
@@ -281,6 +299,7 @@ def top_market_panel(cg, limit=10, exclude_ids=()):
         try:
             rows = fallback.paprika_markets(limit + 15)
         except Exception:
+            MARKET_STATUS["top"] = "unavailable"
             return []
         valid = [c for c in rows if c.get("price_change_percentage_24h") is not None]
         return _panel(valid[:limit])
@@ -376,6 +395,7 @@ def run(render_site=True, template="web/template.html", out="dist/index.html"):
         "brief": {"date": now.date().isoformat(), "text": brief_text},
         "live": {"interval_ms": 1000, "sources": ["DexScreener", "Coinbase"]},
         "market_source": dict(MARKET_SOURCE),
+        "market_status": dict(MARKET_STATUS),
     }
     if render_site and os.path.exists(template):
         render.render(template, out, data)
