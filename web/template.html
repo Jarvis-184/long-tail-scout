@@ -903,7 +903,7 @@
               <div class="mb-1.5">
                 <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${chipBg} ${chipColor}">${label}</span>
               </div>
-              <div class="divide-y divide-slate-200/70">${rows}</div>
+              <div class="divide-y divide-slate-200/70">${rows || `<p class="text-[11px] text-slate-500 py-1.5">${isUp ? 'Nothing is up right now.' : 'Nothing is down right now.'}</p>`}</div>
             </div>
           `;
         };
