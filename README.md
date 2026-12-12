@@ -37,8 +37,9 @@ Built for the CoinGecko Long Tail Hackathon — *AI Agents with CoinGecko Data* 
    `window.SCOUT_DATA`) and a daily brief (printed, or sent to Telegram when a
    bot token is configured).
 7. **Keeps itself current**: prices stream live in the browser from free keyless
-   feeds, and the pool scan re-runs every hour, so the safety data is never more
-   than an hour old.
+   feeds. The pool safety scan is refreshed hourly by the author's scheduler,
+   which commits the new data; the dashboard always shows when the last scan ran
+   ("Updated X min ago"), so the age of the safety data is visible, never hidden.
 
 ## Dashboard features
 
@@ -135,5 +136,8 @@ docs/             latest published dashboard (GitHub Pages)
   can still go to zero.
 - Live prices cover the tokens that have a free keyless public feed. Rows without
   one keep the scan price and are not labelled live.
-- The hourly refresh runs outside the browser; opening the page never triggers a
-  rescan, so a static host is enough.
+- The hourly refresh runs outside the browser, on the author's scheduler, which
+  commits the new scan to the repo. Opening the page never triggers a rescan, so a
+  static host is enough. It is not a server that runs inside the repo: if the
+  scheduler has not run, the data is older, and the "Updated X min ago" label says
+  so instead of pretending otherwise.
