@@ -903,7 +903,7 @@
               <div class="mb-1.5">
                 <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${chipBg} ${chipColor}">${label}</span>
               </div>
-              <div class="divide-y divide-slate-200/70">${rows}</div>
+              <div class="divide-y divide-slate-200/70">${rows || `<p class="text-[11px] text-slate-500 py-1.5">${isUp ? 'Nothing is up right now.' : 'Nothing is down right now.'}</p>`}</div>
             </div>
           `;
         };
@@ -1482,6 +1482,10 @@
             <div>
               Snapshot generated: <span class="num text-slate-700 font-medium">${escapeHtml(formatTimeUTC(data.generated_at))}</span>
             </div>
+            ${(data.market_source && (data.market_source.panels !== 'CoinGecko' || data.market_source.top !== 'CoinGecko')) ? `
+            <div class="mt-1 text-amber-700">
+              Market panels for this snapshot came from a keyless fallback (${escapeHtml(data.market_source.panels)}, ${escapeHtml(data.market_source.top)}) because CoinGecko could not serve them. Pool safety data still comes from the scan above.
+            </div>` : ''}
             <div class="mt-1">
               Token prices update live while this page is open: Coinbase websocket (batched) for the majors, DexScreener every 60s for on-chain tokens, about 3 MB per hour. Turn Live off in the header to stop all of it. Pool safety data comes from the last scan.
             </div>
