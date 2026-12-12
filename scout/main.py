@@ -211,7 +211,7 @@ def market_panels(cg):
         mkts = cg.solana_market_page()
         valid = [c for c in mkts if c.get("price_change_percentage_24h") is not None]
     except Exception:
-        MARKET_SOURCE["panels"] = "GeckoTerminal (keyless fallback)"
+        MARKET_SOURCE["panels"] = "GeckoTerminal"
         rows = fallback.gt_solana_markets()
         valid = [c for c in rows
                  if (c.get("total_volume") or 0) >= 50_000
@@ -277,7 +277,7 @@ def top_market_panel(cg, limit=10, exclude_ids=()):
                  and c.get("id") not in ex]
         return _panel(valid[:limit])
     except Exception:
-        MARKET_SOURCE["top"] = "CoinPaprika (keyless fallback)"
+        MARKET_SOURCE["top"] = "CoinPaprika"
         try:
             rows = fallback.paprika_markets(limit + 15)
         except Exception:
